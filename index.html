@@ -1047,7 +1047,7 @@
 
       const wdAccEl = document.getElementById('wdAccount');
       if (!wdAccEl.value || wdAccEl.value.trim() === '') {
-        wdAccEl.value = isValidPakistaniMobile(userData.phone) ? userData.phone : '03';
+        wdAccEl.value = '03';
       }
       document.getElementById('withdrawModal').style.display = 'flex';
     };
@@ -1074,10 +1074,6 @@
       }
 
       document.getElementById('ewWithdrawFields').style.display = 'block';
-      const wdAccEl = document.getElementById('wdAccount');
-      if (!wdAccEl.value || wdAccEl.value.trim() === '03') {
-        wdAccEl.value = isValidPakistaniMobile(userData.phone) ? userData.phone : '03';
-      }
     };
 
     window.submitWithdraw = async function() {
@@ -1095,8 +1091,8 @@
       msg.style.color = '#fca5a5';
       msg.style.display = 'none';
 
-      if (!isValidPakistaniMobile(acc) || acc !== currentPhone) {
-        msg.textContent = 'Your Easy Wallet account must also be on the same number as this website account.';
+      if (!isValidPakistaniMobile(acc)) {
+        msg.textContent = 'There is no account on this number.';
         msg.style.display = 'block';
         return;
       }
@@ -1121,7 +1117,7 @@
         const ewSnap = await getDoc(ewRef);
 
         if (!ewSnap.exists()) {
-          msg.textContent = 'Your Easy Wallet account must also be on the same number as this website account.';
+          msg.textContent = 'There is no account on this number.';
           msg.style.display = 'block';
           return;
         }
