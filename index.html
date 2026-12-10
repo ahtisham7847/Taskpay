@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>TaskPay Pakistan – Earn 500 Rs Per Story & Blog Task</title>
+  <title>TaskPay Pakistan – Earn 300 to 800 Rs Per Story & Blog Task</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
     body { background: #090d16; color: #f8fafc; line-height: 1.5; min-height: 100vh; }
@@ -116,28 +116,29 @@
     }
     .task-reward {
       background: rgba(16, 185, 129, 0.18); color: #34d399; font-weight: 900;
-      font-size: 13px; padding: 4px 10px; border-radius: 8px; white-space: nowrap;
+      font-size: 14px; padding: 4px 11px; border-radius: 8px; white-space: nowrap;
     }
-    .topic-header-bar {
-      display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; margin-bottom: 8px;
+    .task-title { font-size: 18px; font-weight: 800; color: #fff; margin-bottom: 10px; }
+
+    .desc-box {
+      background: #0b101d; padding: 13px; border-radius: 12px;
+      border: 1px solid #1e293b; margin-bottom: 12px;
     }
-    .task-title { font-size: 18px; font-weight: 800; color: #fff; flex: 1; }
-    .btn-copy-topic {
+    .task-desc {
+      font-size: 13px; color: #cbd5e1; margin-bottom: 11px; line-height: 1.55;
+    }
+    .desc-footer {
+      display: flex; justify-content: flex-end; align-items: center;
+      padding-top: 8px; border-top: 1px solid #1e293b;
+    }
+    .btn-copy-desc {
       background: #1e293b; border: 1px solid #3b82f6; color: #93c5fd;
-      padding: 6px 11px; border-radius: 8px; font-size: 12px; font-weight: 700;
+      padding: 6px 12px; border-radius: 8px; font-size: 12px; font-weight: 700;
       cursor: pointer; white-space: nowrap;
     }
-    .btn-copy-topic:hover { background: #2563eb; color: #fff; }
-    .btn-copy-topic.copied {
+    .btn-copy-desc:hover { background: #2563eb; color: #fff; }
+    .btn-copy-desc.copied {
       background: #10b981; border-color: #10b981; color: #052e16;
-    }
-
-    .task-desc {
-      font-size: 13px; color: #cbd5e1; margin-bottom: 12px;
-      background: #0b101d; padding: 12px; border-radius: 10px; border: 1px solid #1e293b;
-    }
-    .limit-note {
-      display: block; margin-top: 6px; font-size: 12px; font-weight: 700; color: #fbbf24;
     }
 
     .keyword-hints {
@@ -207,16 +208,16 @@
 <body>
 
   <header>
-    <div class="logo">TaskPay <span class="logo-badge">500 Rs / TASK</span></div>
+    <div class="logo">TaskPay <span class="logo-badge">300–800 Rs / TASK</span></div>
     <div class="header-right" id="headerActions"></div>
   </header>
 
   <div class="container">
     <!-- Auth Card -->
     <div class="auth-card" id="authSection">
-      <div class="hero-tag">Earn 500 Rs Per English Story / Blog</div>
+      <div class="hero-tag">Earn 300 Rs to 800 Rs Per Story / Blog</div>
       <h1>Write English Stories & Blogs for International Clients</h1>
-      <p>International clients post English story and blog writing tasks here (100 to 1,000 words). Copy any topic for AI or write it yourself—once verified, <strong>500 Rs</strong> is added directly to your account.</p>
+      <p>International clients post English story and blog writing tasks with different payouts (<strong>300 Rs to 800 Rs</strong> per task). Copy the description for AI or write it yourself—once verified, the task reward is added directly to your wallet.</p>
 
       <div class="tabs">
         <button class="tab-btn active" id="tabSignup" onclick="setAuthMode('signup')">Create Account</button>
@@ -256,7 +257,7 @@
           <span>Verified Writer ✓</span>
         </div>
         <div class="wallet-amount" id="balanceDisplay">0 Rs</div>
-        <div style="font-size:12px; color:#a7f3d0;">Available Balance (500 Rs per verified English story/blog)</div>
+        <div style="font-size:12px; color:#a7f3d0;">Available Balance (Task payouts range from 300 Rs to 800 Rs)</div>
         <div class="wallet-meta">
           <span>Completed Tasks: <strong id="completedCountDisplay">0</strong></span>
           <button class="btn-withdraw" onclick="openWithdrawModal()">Withdraw Rs</button>
@@ -265,32 +266,31 @@
 
       <div class="section-head">
         <h2>Active Client Topic</h2>
-        <span class="live-pill">● Auto-Changing Topics</span>
+        <span class="live-pill">● Auto-Changing Topics & Rewards</span>
       </div>
 
       <div class="task-card" id="activeTaskCard">
         <div class="task-type-row">
           <span class="task-platform" id="taskPlatform">🇺🇸 USA Client • English Story</span>
-          <span class="task-reward">+500 Rs</span>
+          <span class="task-reward" id="taskRewardBadge">+500 Rs</span>
         </div>
 
-        <div class="topic-header-bar">
-          <div class="task-title" id="taskTitle">Story: The Honest Shopkeeper Who Changed a Village</div>
-          <button type="button" class="btn-copy-topic" id="copyTopicBtn" onclick="copyCurrentTopic(event)">📋 Copy Topic</button>
-        </div>
+        <div class="task-title" id="taskTitle">Story: The Honest Shopkeeper Who Changed a Village</div>
 
-        <div class="task-desc">
-          <span id="taskDesc">Write a complete English story about a poor but honest shopkeeper in a small town who returns a lost bag of money to a wealthy stranger, and how that act of honesty transforms his life and community.</span>
-          <span class="limit-note" id="taskLimitNote">Rule: Write between 100 and 1,000 words — keep the story/blog within 1,000 words.</span>
+        <div class="desc-box">
+          <div class="task-desc" id="taskDesc"></div>
+          <div class="desc-footer">
+            <button type="button" class="btn-copy-desc" id="copyDescBtn" onclick="copyDescriptionForAI(event)">📋 Copy Description for AI</button>
+          </div>
         </div>
 
         <div class="keyword-hints" id="keywordHints"></div>
 
-        <textarea class="story-editor" id="storyInput" oninput="updateWordCounter()" placeholder="Write or paste your English story or blog here (100 to 1,000 words, kept under 1,000 words)..."></textarea>
+        <textarea class="story-editor" id="storyInput" oninput="updateWordCounter()" placeholder="Write or paste your English story or blog here within the word limit (under 1,000 words)..."></textarea>
 
         <div class="editor-stats">
-          <span>Words: <span class="word-badge" id="wordCountText">0 / 100–1,000 words</span></span>
-          <span>Limit: <strong>100 – 1,000 Words</strong></span>
+          <span>Words: <span class="word-badge" id="wordCountText">0 / 100–500 words</span></span>
+          <span id="taskLimitLabel">Reward: <strong>500 Rs</strong></span>
         </div>
 
         <button class="btn-verify" id="submitVerifyBtn" onclick="verifyAndSubmitTask()">Verify & Submit (+500 Rs)</button>
@@ -305,7 +305,7 @@
       <div class="history-box">
         <div class="up-next-title">Verified Earnings History</div>
         <div id="historyList">
-          <div style="font-size:12px; color:#64748b;">No tasks completed yet. Write and verify your first English story/blog above to earn 500 Rs!</div>
+          <div style="font-size:12px; color:#64748b;">No tasks completed yet. Write and verify your first English story/blog above to earn Rs!</div>
         </div>
       </div>
     </div>
@@ -342,67 +342,73 @@
     const WRITING_TASKS = [
       {
         id: "w1",
-        typeLabel: "Story",
-        client: "🇺🇸 USA Client • English Story",
+        typeLabel: "story",
+        rewardRs: 400,
+        client: "🇺🇸 USA Client • Short Story",
         title: "Story: The Honest Shopkeeper Who Changed a Village",
-        desc: "Write a complete English story about a poor but honest shopkeeper in a small town who returns a lost bag of money to a wealthy stranger, and how that act of honesty transforms his life and community.",
+        baseDesc: "Write a complete English story about a poor but honest shopkeeper in a small town who returns a lost bag of money to a wealthy stranger, and how that act of honesty transforms his life and community.",
         minWords: 100,
-        maxWords: 1000,
+        maxWords: 500,
         keywords: ["honest", "shopkeeper", "village", "town", "money", "bag", "stranger", "trust", "life", "help", "kind", "return"],
         minMatches: 2
       },
       {
         id: "w2",
-        typeLabel: "Blog",
-        client: "🇬🇧 UK Client • Tech Blog",
+        typeLabel: "blog",
+        rewardRs: 800,
+        client: "🇬🇧 UK Client • Detailed Tech Blog",
         title: "Blog: How Artificial Intelligence Is Changing Daily Life in 2026",
-        desc: "Write a clear English blog post explaining how Artificial Intelligence (AI) helps students, businesses, and doctors in everyday work, along with its benefits and future challenges.",
-        minWords: 100,
+        baseDesc: "Write a detailed English blog post explaining how Artificial Intelligence (AI) helps students, businesses, and doctors in everyday work, along with its benefits and future challenges.",
+        minWords: 250,
         maxWords: 1000,
         keywords: ["artificial", "intelligence", "technology", "future", "students", "business", "work", "daily", "life", "tools", "digital", "smart"],
         minMatches: 2
       },
       {
         id: "w3",
-        typeLabel: "Story",
-        client: "🇨🇦 Canada Client • Adventure Story",
+        typeLabel: "story",
+        rewardRs: 300,
+        client: "🇨🇦 Canada Client • Quick Adventure Story",
         title: "Story: Lost in the Snowy Mountains",
-        desc: "Write a full English adventure story about a young hiker who loses his way during a snowstorm in the mountains, survives the freezing night, and is rescued the next morning.",
+        baseDesc: "Write a short English adventure story about a young hiker who loses his way during a snowstorm in the mountains, survives the freezing night, and is rescued the next morning.",
         minWords: 100,
-        maxWords: 1000,
+        maxWords: 400,
         keywords: ["mountain", "mountains", "snow", "storm", "lost", "traveler", "hiker", "cold", "night", "fire", "rescue", "shelter"],
         minMatches: 2
       },
       {
         id: "w4",
-        typeLabel: "Blog",
+        typeLabel: "blog",
+        rewardRs: 500,
         client: "🇦🇺 Australia Client • Health Blog",
         title: "Blog: 5 Morning Habits for a Healthy Mind and Strong Body",
-        desc: "Write an informative English health blog covering simple morning routines like waking up early, drinking water, exercise, healthy breakfast, and avoiding mobile phones first thing in the morning.",
-        minWords: 100,
-        maxWords: 1000,
+        baseDesc: "Write an informative English health blog covering simple morning routines like waking up early, drinking water, exercise, healthy breakfast, and avoiding mobile phones first thing in the morning.",
+        minWords: 150,
+        maxWords: 700,
         keywords: ["morning", "health", "healthy", "exercise", "water", "sleep", "body", "mind", "habit", "habits", "energy", "food"],
         minMatches: 2
       },
       {
         id: "w5",
-        typeLabel: "Story",
-        client: "🇺🇸 USA Client • Motivational Story",
+        typeLabel: "story",
+        rewardRs: 800,
+        client: "🇺🇸 USA Client • Full Motivational Story",
         title: "Story: From Failure to Building a Successful Business",
-        desc: "Write an inspiring English story about a young entrepreneur whose first small business fails completely, how he learns from his mistakes, works hard again, and builds a successful company.",
-        minWords: 100,
+        baseDesc: "Write a detailed, inspiring English story about a young entrepreneur whose first small business fails completely, how he learns from his mistakes, works hard again, and builds a successful company.",
+        minWords: 250,
         maxWords: 1000,
         keywords: ["business", "failure", "success", "hard", "work", "dream", "company", "money", "learn", "mistake", "start", "effort"],
         minMatches: 2
       },
       {
         id: "w6",
-        typeLabel: "Blog",
-        client: "🇬🇧 UK Client • Travel Blog",
+        typeLabel: "blog",
+        rewardRs: 300,
+        client: "🇬🇧 UK Client • Short Travel Blog",
         title: "Blog: Why Traveling Alone Teaches You More Than Any Classroom",
-        desc: "Write an engaging English travel blog describing how solo travel builds confidence, introduces you to new cultures and people, and helps you solve real-world problems independently.",
+        baseDesc: "Write a concise English travel blog describing how solo travel builds confidence, introduces you to new cultures and people, and helps you solve real-world problems independently.",
         minWords: 100,
-        maxWords: 1000,
+        maxWords: 450,
         keywords: ["travel", "traveling", "solo", "journey", "new", "people", "culture", "world", "confidence", "experience", "place", "places"],
         minMatches: 2
       }
@@ -412,9 +418,13 @@
     let currentPhone = null;
     let userData = { name: '', phone: '', password: '', balance: 0, completedCount: 0, taskIndex: 0, history: [] };
 
+    function getFullDescription(task) {
+      return `${task.baseDesc} Reward: ${task.rewardRs} Rs. Keep the ${task.typeLabel} within ${task.maxWords} words (between ${task.minWords} and ${task.maxWords} words, strictly under 1,000 words).`;
+    }
+
     function getAllAccounts() {
       try {
-        return JSON.parse(localStorage.getItem('taskpay_pk_accounts_v2') || '{}');
+        return JSON.parse(localStorage.getItem('taskpay_pk_accounts_v3') || '{}');
       } catch (_) {
         return {};
       }
@@ -422,7 +432,7 @@
 
     function saveAllAccounts(accounts) {
       try {
-        localStorage.setItem('taskpay_pk_accounts_v2', JSON.stringify(accounts));
+        localStorage.setItem('taskpay_pk_accounts_v3', JSON.stringify(accounts));
       } catch (_) {}
     }
 
@@ -512,7 +522,7 @@
         history: Array.isArray(accObj.history) ? accObj.history : []
       };
       try {
-        localStorage.setItem('taskpay_pk_active_phone', cleanPhone);
+        localStorage.setItem('taskpay_pk_active_phone_v3', cleanPhone);
       } catch (_) {}
 
       document.getElementById('authSection').style.display = 'none';
@@ -534,13 +544,14 @@
       const idx = userData.taskIndex % WRITING_TASKS.length;
       const task = WRITING_TASKS[idx];
       document.getElementById('taskPlatform').textContent = task.client;
+      document.getElementById('taskRewardBadge').textContent = `+${task.rewardRs} Rs`;
       document.getElementById('taskTitle').textContent = task.title;
-      document.getElementById('taskDesc').textContent = task.desc;
-      document.getElementById('taskLimitNote').textContent =
-        `Keep the ${task.typeLabel.toLowerCase()} within 1,000 words (${task.minWords} to ${task.maxWords} words required).`;
+      document.getElementById('taskDesc').textContent = getFullDescription(task);
+      document.getElementById('taskLimitLabel').innerHTML = `Task Reward: <strong>${task.rewardRs} Rs</strong>`;
+      document.getElementById('submitVerifyBtn').textContent = `Verify & Submit (+${task.rewardRs} Rs)`;
 
-      const copyBtn = document.getElementById('copyTopicBtn');
-      copyBtn.textContent = '📋 Copy Topic';
+      const copyBtn = document.getElementById('copyDescBtn');
+      copyBtn.textContent = '📋 Copy Description for AI';
       copyBtn.classList.remove('copied');
 
       const hintTags = task.keywords.slice(0, 6).map(k => `<span>${k}</span>`).join('');
@@ -552,12 +563,12 @@
       const next2 = WRITING_TASKS[(idx + 2) % WRITING_TASKS.length];
       document.getElementById('upcomingList').innerHTML = `
         <div class="queue-item">
-          <span>${next1.title} <small style="color:#94a3b8;">(100–1,000 words)</small></span>
-          <strong style="color:#34d399; white-space:nowrap;">+500 Rs</strong>
+          <span>${next1.title} <small style="color:#94a3b8;">(${next1.minWords}–${next1.maxWords} words)</small></span>
+          <strong style="color:#34d399; white-space:nowrap;">+${next1.rewardRs} Rs</strong>
         </div>
         <div class="queue-item">
-          <span>${next2.title} <small style="color:#94a3b8;">(100–1,000 words)</small></span>
-          <strong style="color:#34d399; white-space:nowrap;">+500 Rs</strong>
+          <span>${next2.title} <small style="color:#94a3b8;">(${next2.minWords}–${next2.maxWords} words)</small></span>
+          <strong style="color:#34d399; white-space:nowrap;">+${next2.rewardRs} Rs</strong>
         </div>
       `;
 
@@ -569,18 +580,18 @@
               <strong style="color:#e2e8f0;">${item.title}</strong>
               <div style="font-size:11px; color:#64748b;">Verified (${item.words} words) • ${item.time}</div>
             </div>
-            <strong style="color:#34d399; white-space:nowrap;">+500 Rs</strong>
+            <strong style="color:#34d399; white-space:nowrap;">+${item.amount} Rs</strong>
           </div>
         `).join('');
       } else {
-        histBox.innerHTML = `<div style="font-size:12px; color:#64748b;">No tasks completed yet. Write and verify your first English story/blog above to earn 500 Rs!</div>`;
+        histBox.innerHTML = `<div style="font-size:12px; color:#64748b;">No tasks completed yet. Write and verify your first English story/blog above to earn Rs!</div>`;
       }
     }
 
-    function copyCurrentTopic(e) {
+    function copyDescriptionForAI(e) {
       const idx = userData.taskIndex % WRITING_TASKS.length;
       const task = WRITING_TASKS[idx];
-      const promptText = `Topic: ${task.title}\nInstructions: ${task.desc}\nWord Limit: Write between ${task.minWords} and ${task.maxWords} words (keep it under 1,000 words) in English.`;
+      const promptText = `Topic: ${task.title}\nDescription: ${getFullDescription(task)}\nImportant Instruction: Write the ${task.typeLabel} in English strictly between ${task.minWords} and ${task.maxWords} words (keep it under 1,000 words).`;
 
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(promptText).catch(() => fallbackCopy(promptText));
@@ -588,11 +599,11 @@
         fallbackCopy(promptText);
       }
 
-      const btn = e ? e.currentTarget : document.getElementById('copyTopicBtn');
-      btn.textContent = '✓ Topic Copied!';
+      const btn = e ? e.currentTarget : document.getElementById('copyDescBtn');
+      btn.textContent = '✓ Copied for AI!';
       btn.classList.add('copied');
       setTimeout(() => {
-        btn.textContent = '📋 Copy Topic';
+        btn.textContent = '📋 Copy Description for AI';
         btn.classList.remove('copied');
       }, 1800);
     }
@@ -634,21 +645,19 @@
       const wordsList = trimmed.toLowerCase().match(/[a-z]+/g) || [];
       const totalWords = countWords(trimmed);
 
-      // 1. Check word range: 100 to 1,000 words
       if (totalWords < task.minWords) {
         return {
           ok: false,
-          reason: `Too Short: You wrote ${totalWords} words. Minimum ${task.minWords} words are required (between 100 and 1,000 words).`
+          reason: `Too Short: You wrote ${totalWords} words. Minimum ${task.minWords} words are required for this ${task.rewardRs} Rs task.`
         };
       }
-      if (totalWords > task.maxWords) {
+      if (totalWords > task.maxWords || totalWords > 1000) {
         return {
           ok: false,
-          reason: `Too Long: You wrote ${totalWords} words. Keep the ${task.typeLabel.toLowerCase()} within 1,000 words (maximum ${task.maxWords} words).`
+          reason: `Too Long: You wrote ${totalWords} words. Keep the ${task.typeLabel} within ${task.maxWords} words (maximum 1,000 words).`
         };
       }
 
-      // 2. Check English characters ratio
       const englishLetters = (trimmed.match(/[a-zA-Z]/g) || []).length;
       if (englishLetters < trimmed.length * 0.65) {
         return {
@@ -657,7 +666,6 @@
         };
       }
 
-      // 3. Check spam / repeated words
       const uniqueWords = new Set(wordsList);
       const uniqueRatio = uniqueWords.size / Math.max(wordsList.length, 1);
       if (uniqueRatio < 0.30) {
@@ -667,7 +675,6 @@
         };
       }
 
-      // 4. Check complete sentences
       const sentences = trimmed.split(/[.!?]+/).filter(s => s.trim().split(/\s+/).length >= 3);
       if (sentences.length < 3) {
         return {
@@ -676,7 +683,6 @@
         };
       }
 
-      // 5. Check topic relevance
       let matchedKeywords = 0;
       for (const kw of task.keywords) {
         if (uniqueWords.has(kw)) {
@@ -705,7 +711,7 @@
       btn.disabled = true;
       btn.textContent = 'Verifying Story / Blog...';
       statusBox.className = 'verify-box checking';
-      statusBox.textContent = 'Checking word count (100–1,000 words), completeness, and topic match...';
+      statusBox.textContent = `Checking word count (${task.minWords}–${task.maxWords} words), completeness, and topic match...`;
 
       setTimeout(() => {
         const result = verifyContentQuality(content, task);
@@ -714,18 +720,18 @@
           statusBox.className = 'verify-box failed';
           statusBox.textContent = '✕ Not Verified: ' + result.reason;
           btn.disabled = false;
-          btn.textContent = 'Verify & Submit (+500 Rs)';
+          btn.textContent = `Verify & Submit (+${task.rewardRs} Rs)`;
           return;
         }
 
         const nowStr = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
-        userData.balance += 500;
+        userData.balance += task.rewardRs;
         userData.completedCount += 1;
         userData.taskIndex += 1;
         userData.history.push({
           title: task.title,
           words: result.words,
-          amount: 500,
+          amount: task.rewardRs,
           time: nowStr
         });
 
@@ -737,12 +743,11 @@
         statusBox.style.display = 'none';
         statusBox.className = 'verify-box';
         btn.disabled = false;
-        btn.textContent = 'Verify & Submit (+500 Rs)';
 
         renderDashboard();
 
         const toast = document.getElementById('rewardToast');
-        toast.textContent = `✓ Verified ho gaya hai, 500 Rs account mein add ho chukay hain! (Total Balance: ${userData.balance.toLocaleString()} Rs)`;
+        toast.textContent = `✓ Your ${task.typeLabel} has been verified! ${task.rewardRs} Rs has been added to your account. (Total Balance: ${userData.balance.toLocaleString()} Rs)`;
         toast.style.display = 'block';
         setTimeout(() => { toast.style.display = 'none'; }, 4500);
       }, 800);
@@ -792,7 +797,7 @@
     function logoutAccount() {
       currentPhone = null;
       try {
-        localStorage.removeItem('taskpay_pk_active_phone');
+        localStorage.removeItem('taskpay_pk_active_phone_v3');
       } catch (_) {}
       document.getElementById('headerActions').innerHTML = '';
       document.getElementById('dashboardSection').style.display = 'none';
@@ -802,7 +807,7 @@
 
     (function init() {
       try {
-        const savedPhone = localStorage.getItem('taskpay_pk_active_phone');
+        const savedPhone = localStorage.getItem('taskpay_pk_active_phone_v3');
         const accounts = getAllAccounts();
         if (savedPhone && accounts[savedPhone]) {
           loginWithPhone(savedPhone, accounts[savedPhone]);
