@@ -10,7 +10,7 @@
 
     header {
       display: flex; justify-content: space-between; align-items: center;
-      padding: 14px 20px; background: rgba(15, 23, 42, 0.9);
+      padding: 14px 20px; background: rgba(15, 23, 42, 0.95);
       border-bottom: 1px solid #1e293b; position: sticky; top: 0; z-index: 30; backdrop-filter: blur(10px);
     }
     .logo { font-size: 20px; font-weight: 800; color: #fff; display: flex; align-items: center; gap: 8px; }
@@ -18,21 +18,21 @@
       background: linear-gradient(135deg, #10b981, #059669); color: #fff;
       font-size: 11px; padding: 2px 8px; border-radius: 999px; font-weight: 800;
     }
-    .header-right { display: flex; align-items: center; gap: 10px; }
+    .header-right { display: flex; align-items: center; gap: 8px; }
     .balance-chip {
       background: rgba(16, 185, 129, 0.15); border: 1px solid rgba(16, 185, 129, 0.45);
       color: #34d399; padding: 6px 12px; border-radius: 999px; font-weight: 800; font-size: 13px;
     }
     .btn-logout {
-      background: #1e293b; border: 1px solid #334155; color: #cbd5e1;
-      padding: 6px 12px; border-radius: 8px; font-size: 12px; font-weight: 600; cursor: pointer;
+      background: #ef4444; border: none; color: #fff;
+      padding: 7px 12px; border-radius: 8px; font-size: 12px; font-weight: 700; cursor: pointer;
     }
 
     .container { max-width: 520px; margin: 0 auto; padding: 20px 16px 60px; }
 
     .auth-card {
       background: #111827; border: 1px solid #1f2937; border-radius: 20px;
-      padding: 24px 20px; margin-top: 24px; box-shadow: 0 20px 40px rgba(0,0,0,0.45);
+      padding: 24px 20px; margin-top: 20px; box-shadow: 0 20px 40px rgba(0,0,0,0.45);
     }
     .hero-tag {
       display: inline-block; background: rgba(16, 185, 129, 0.14); color: #34d399;
@@ -132,6 +132,7 @@
       background: linear-gradient(135deg, #f59e0b, #d97706); color: #fff;
       font-size: 14px; font-weight: 800; cursor: pointer; display: none; margin-top: 8px;
     }
+    .btn-claim:disabled { opacity: 0.65; cursor: not-allowed; }
     .task-status-note {
       font-size: 12px; color: #fbbf24; text-align: center; margin-top: 10px; display: none; font-weight: 600;
     }
@@ -168,6 +169,7 @@
   </header>
 
   <div class="container">
+    <!-- Auth Card (Signup / Login) -->
     <div class="auth-card" id="authSection">
       <div class="hero-tag">Instant $1.00 Reward Per Task</div>
       <h1>Complete Simple Tasks & Earn Dollars</h1>
@@ -201,6 +203,7 @@
       <button class="btn-main" id="authBtn" onclick="handleAuthSubmit()">Create Account & Start Earning</button>
     </div>
 
+    <!-- Dashboard -->
     <div id="dashboardSection" style="display:none;">
       <div class="msg-success" id="rewardToast"></div>
       <div class="msg-error" id="dbErrorBox"></div>
@@ -231,7 +234,6 @@
         <div class="task-title" id="taskTitle">Follow Creator on TikTok</div>
         <div class="task-desc" id="taskDesc">Tap the button below to open TikTok, follow the profile, and come back to claim $1.00.</div>
 
-        <!-- Direct link so mobile/desktop never blocks popup -->
         <a class="btn-task" id="startTaskLink" href="https://www.tiktok.com/" target="_blank" rel="noopener noreferrer" onclick="markTaskStarted()">
           Open TikTok & Follow (+$1.00)
         </a>
@@ -254,6 +256,7 @@
     </div>
   </div>
 
+  <!-- Withdraw Modal -->
   <div class="modal-bg" id="withdrawModal">
     <div class="modal-box">
       <button class="modal-close" onclick="closeWithdrawModal()">✕</button>
@@ -290,19 +293,17 @@
       onAuthStateChanged
     } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js";
     import {
-      getDatabase,
-      ref,
-      set,
-      get,
-      update,
-      onValue
-    } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-database.js";
+      getFirestore,
+      doc,
+      getDoc,
+      setDoc,
+      onSnapshot
+    } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
 
     const firebaseConfig = {
       apiKey: "AIzaSyAZjCJaAaylXRrQWnq2irOkSJF1DJZinrg",
       authDomain: "vidmake-cd0a7.firebaseapp.com",
       projectId: "vidmake-cd0a7",
-      databaseURL: "https://vidmake-cd0a7-default-rtdb.firebaseio.com",
       storageBucket: "vidmake-cd0a7.firebasestorage.app",
       messagingSenderId: "293113725482",
       appId: "1:293113725482:web:4e27b17df69b0301827953"
@@ -310,7 +311,7 @@
 
     const app = initializeApp(firebaseConfig);
     const auth = getAuth(app);
-    const db = getDatabase(app);
+    const db = getFirestore(app);
 
     const TASK_POOL = [
       { id: "t1", platform: "🎵 TikTok Follow", title: "Follow Official Creator Account", desc: "Tap below to open TikTok, follow the profile, and come back to claim $1.00.", btn: "Open TikTok & Follow (+$1.00)", url: "https://www.tiktok.com/" },
@@ -327,6 +328,13 @@
     let taskStarted = false;
     let unsubscribeUser = null;
 
+    function withTimeout(promise, ms = 6000) {
+      return Promise.race([
+        promise,
+        new Promise((_, reject) => setTimeout(() => reject(new Error('Database timeout — Enable Firestore Database in Firebase Console (Test Mode).')), ms))
+      ]);
+    }
+
     function normalizePhone(raw) {
       let digits = raw.replace(/\D/g, '');
       if (digits.startsWith('92')) digits = digits.slice(2);
@@ -334,294 +342,3 @@
       return digits;
     }
 
-    function phoneToInternalEmail(cleanPhone) {
-      return `pk_${cleanPhone}@taskpay.local`;
-    }
-
-    function showDbError(text) {
-      const box = document.getElementById('dbErrorBox');
-      box.textContent = text;
-      box.style.display = 'block';
-    }
-
-    function setAuthMode(mode) {
-      authMode = mode;
-      document.getElementById('authError').style.display = 'none';
-      document.getElementById('tabSignup').classList.toggle('active', mode === 'signup');
-      document.getElementById('tabLogin').classList.toggle('active', mode === 'login');
-      document.getElementById('fullNameWrap').style.display = mode === 'signup' ? 'block' : 'none';
-      document.getElementById('authBtn').textContent = mode === 'signup'
-        ? 'Create Account & Start Earning'
-        : 'Log In to My Account';
-    }
-
-    async function handleAuthSubmit() {
-      const name = document.getElementById('userNameInput').value.trim();
-      const rawPhone = document.getElementById('phoneInput').value.trim();
-      const password = document.getElementById('passInput').value;
-      const errBox = document.getElementById('authError');
-      const btn = document.getElementById('authBtn');
-
-      errBox.style.display = 'none';
-      const cleanPhone = normalizePhone(rawPhone);
-
-      if (cleanPhone.length < 10) {
-        errBox.textContent = 'Please enter a valid 10-digit mobile number (e.g. 3001234567).';
-        errBox.style.display = 'block';
-        return;
-      }
-      if (!password || password.length < 6) {
-        errBox.textContent = 'Password must be at least 6 characters.';
-        errBox.style.display = 'block';
-        return;
-      }
-      if (authMode === 'signup' && !name) {
-        errBox.textContent = 'Please enter your name.';
-        errBox.style.display = 'block';
-        return;
-      }
-
-      const internalEmail = phoneToInternalEmail(cleanPhone);
-      btn.disabled = true;
-      btn.textContent = authMode === 'signup' ? 'Creating account...' : 'Logging in...';
-
-      try {
-        if (authMode === 'signup') {
-          const cred = await createUserWithEmailAndPassword(auth, internalEmail, password);
-          try {
-            await set(ref(db, `users/${cred.user.uid}`), {
-              name: name,
-              phone: `+92${cleanPhone}`,
-              balance: 0,
-              completedCount: 0,
-              taskIndex: 0,
-              history: []
-            });
-          } catch (dbErr) {
-            console.warn('Initial DB write issue:', dbErr);
-          }
-        } else {
-          await signInWithEmailAndPassword(auth, internalEmail, password);
-        }
-      } catch (e) {
-        if (e.code === 'auth/email-already-in-use') {
-          errBox.textContent = 'This phone number is already registered. Switch to Log In.';
-        } else if (e.code === 'auth/invalid-credential' || e.code === 'auth/user-not-found' || e.code === 'auth/wrong-password') {
-          errBox.textContent = 'Phone number not found or wrong password.';
-        } else {
-          errBox.textContent = 'Error: ' + e.message;
-        }
-        errBox.style.display = 'block';
-      } finally {
-        btn.disabled = false;
-        btn.textContent = authMode === 'signup' ? 'Create Account & Start Earning' : 'Log In to My Account';
-      }
-    }
-
-    onAuthStateChanged(auth, async (user) => {
-      if (unsubscribeUser) {
-        unsubscribeUser();
-        unsubscribeUser = null;
-      }
-
-      if (user) {
-        currentUser = user;
-        document.getElementById('authSection').style.display = 'none';
-        document.getElementById('dashboardSection').style.display = 'block';
-        document.getElementById('dbErrorBox').style.display = 'none';
-
-        const userRef = ref(db, `users/${user.uid}`);
-        try {
-          const snap = await get(userRef);
-          if (!snap.exists()) {
-            const fallbackPhone = user.email ? user.email.replace('pk_', '+92').replace('@taskpay.local', '') : 'User';
-            await set(userRef, {
-              name: 'Member',
-              phone: fallbackPhone,
-              balance: 0,
-              completedCount: 0,
-              taskIndex: 0,
-              history: []
-            });
-          }
-
-          unsubscribeUser = onValue(userRef, (snapshot) => {
-            const val = snapshot.val() || {};
-            userData = {
-              name: val.name || 'Member',
-              phone: val.phone || '',
-              balance: Number(val.balance || 0),
-              completedCount: Number(val.completedCount || 0),
-              taskIndex: Number(val.taskIndex || 0),
-              history: Array.isArray(val.history) ? val.history : []
-            };
-            renderDashboard();
-          });
-        } catch (err) {
-          showDbError('Firebase Realtime Database is not enabled yet. Go to Firebase Console -> Build -> Realtime Database -> Create Database (Test Mode).');
-          renderDashboard();
-        }
-      } else {
-        currentUser = null;
-        document.getElementById('authSection').style.display = 'block';
-        document.getElementById('dashboardSection').style.display = 'none';
-        document.getElementById('headerActions').innerHTML = '';
-      }
-    });
-
-    function renderDashboard() {
-      const formattedBal = `$${userData.balance.toFixed(2)}`;
-      document.getElementById('balanceDisplay').textContent = formattedBal;
-      document.getElementById('completedCountDisplay').textContent = userData.completedCount;
-      document.getElementById('userDisplayPhone').textContent = `📱 ${userData.phone} (${userData.name})`;
-
-      document.getElementById('headerActions').innerHTML = `
-        <div class="balance-chip">${formattedBal}</div>
-        <button class="btn-logout" onclick="logoutAccount()">Log Out</button>
-      `;
-
-      const idx = userData.taskIndex % TASK_POOL.length;
-      const task = TASK_POOL[idx];
-      document.getElementById('taskPlatform').textContent = task.platform;
-      document.getElementById('taskTitle').textContent = task.title;
-      document.getElementById('taskDesc').textContent = task.desc;
-
-      const linkEl = document.getElementById('startTaskLink');
-      linkEl.href = task.url;
-      linkEl.textContent = task.btn;
-
-      const next1 = TASK_POOL[(idx + 1) % TASK_POOL.length];
-      const next2 = TASK_POOL[(idx + 2) % TASK_POOL.length];
-      document.getElementById('upcomingList').innerHTML = `
-        <div class="queue-item">
-          <span>${next1.title}</span>
-          <strong style="color:#34d399;">+$1.00</strong>
-        </div>
-        <div class="queue-item">
-          <span>${next2.title}</span>
-          <strong style="color:#34d399;">+$1.00</strong>
-        </div>
-      `;
-
-      const histBox = document.getElementById('historyList');
-      if (userData.history.length > 0) {
-        histBox.innerHTML = userData.history.slice().reverse().slice(0, 8).map(item => `
-          <div class="hist-item">
-            <div>
-              <strong style="color:#e2e8f0;">${item.title}</strong>
-              <div style="font-size:11px; color:#64748b;">${item.time}</div>
-            </div>
-            <strong style="color:#34d399;">+$1.00</strong>
-          </div>
-        `).join('');
-      }
-    }
-
-    function markTaskStarted() {
-      taskStarted = true;
-      document.getElementById('taskWaitNote').style.display = 'block';
-      document.getElementById('claimTaskBtn').style.display = 'block';
-    }
-
-    document.addEventListener('visibilitychange', () => {
-      if (!document.hidden && taskStarted) {
-        document.getElementById('claimTaskBtn').style.display = 'block';
-      }
-    });
-
-    async function claimTaskReward() {
-      if (!currentUser) return;
-
-      const idx = userData.taskIndex % TASK_POOL.length;
-      const task = TASK_POOL[idx];
-      const claimBtn = document.getElementById('claimTaskBtn');
-      claimBtn.disabled = true;
-      claimBtn.textContent = 'Adding $1.00 to your wallet...';
-
-      const newBalance = Number((userData.balance + 1).toFixed(2));
-      const newCount = userData.completedCount + 1;
-      const newIndex = userData.taskIndex + 1;
-      const nowStr = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
-
-      const updatedHistory = [
-        ...userData.history,
-        { title: task.title, amount: 1, time: nowStr }
-      ];
-
-      try {
-        await update(ref(db, `users/${currentUser.uid}`), {
-          balance: newBalance,
-          completedCount: newCount,
-          taskIndex: newIndex,
-          history: updatedHistory
-        });
-
-        taskStarted = false;
-        document.getElementById('dbErrorBox').style.display = 'none';
-        document.getElementById('taskWaitNote').style.display = 'none';
-        document.getElementById('claimTaskBtn').style.display = 'none';
-
-        const toast = document.getElementById('rewardToast');
-        toast.textContent = `🎉 +$1.00 added! New balance: $${newBalance.toFixed(2)}. Next task loaded!`;
-        toast.style.display = 'block';
-        setTimeout(() => { toast.style.display = 'none'; }, 3500);
-      } catch (e) {
-        showDbError('Balance save nahi ho saka: ' + e.message + ' — Firebase Console mein Realtime Database (Test Mode) on karein.');
-      } finally {
-        claimBtn.disabled = false;
-        claimBtn.textContent = '✓ I Have Done It — Collect $1.00';
-      }
-    }
-
-    function openWithdrawModal() {
-      document.getElementById('wdMsg').style.display = 'none';
-      document.getElementById('withdrawModal').style.display = 'flex';
-    }
-
-    function closeWithdrawModal() {
-      document.getElementById('withdrawModal').style.display = 'none';
-    }
-
-    function submitWithdraw() {
-      const acc = document.getElementById('wdAccount').value.trim();
-      const amt = Number(document.getElementById('wdAmount').value);
-      const msg = document.getElementById('wdMsg');
-
-      if (!acc || acc.length < 10) {
-        msg.textContent = 'Please enter a valid EasyPaisa or JazzCash account number.';
-        msg.style.display = 'block';
-        return;
-      }
-      if (!amt || amt < 100) {
-        msg.textContent = 'Minimum withdrawal limit is $100.00.';
-        msg.style.display = 'block';
-        return;
-      }
-      if (amt > userData.balance) {
-        msg.textContent = `Insufficient balance. Your current balance is $${userData.balance.toFixed(2)}.`;
-        msg.style.display = 'block';
-        return;
-      }
-
-      msg.style.background = 'rgba(16, 185, 129, 0.16)';
-      msg.style.borderColor = '#10b981';
-      msg.style.color = '#6ee7b7';
-      msg.textContent = 'Withdrawal request submitted! Processing within 24 hours.';
-      msg.style.display = 'block';
-    }
-
-    async function logoutAccount() {
-      await signOut(auth);
-    }
-
-    window.setAuthMode = setAuthMode;
-    window.handleAuthSubmit = handleAuthSubmit;
-    window.markTaskStarted = markTaskStarted;
-    window.claimTaskReward = claimTaskReward;
-    window.openWithdrawModal = openWithdrawModal;
-    window.closeWithdrawModal = closeWithdrawModal;
-    window.submitWithdraw = submitWithdraw;
-    window.logoutAccount = logoutAccount;
-  </script>
-</body>
-</html>
