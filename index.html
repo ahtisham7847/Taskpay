@@ -235,10 +235,10 @@
       </div>
 
       <div class="field">
-        <label>Mobile Number</label>
+        <label>Mobile Number (03 + 9 digits)</label>
         <div class="phone-wrap">
-          <span class="phone-prefix">📱 +92</span>
-          <input type="tel" id="phoneInput" placeholder="3001234567" maxlength="11" />
+          <span class="phone-prefix">📱 PK</span>
+          <input type="tel" id="phoneInput" value="03" placeholder="03001234567" maxlength="11" oninput="enforcePakistaniPhoneInput(this)" />
         </div>
       </div>
 
@@ -256,7 +256,7 @@
 
       <div class="wallet-banner">
         <div class="wallet-top">
-          <span id="userDisplayPhone">📱 +92 3000000000</span>
+          <span id="userDisplayPhone">📱 03000000000</span>
           <span>Verified Writer ✓</span>
         </div>
         <div class="wallet-amount" id="balanceDisplay">0 Rs</div>
@@ -275,7 +275,7 @@
       <div class="task-card" id="activeTaskCard">
         <div class="task-type-row">
           <span class="task-platform" id="taskPlatform">🇺🇸 USA Client • Standard Story</span>
-          <span class="task-reward" id="taskRewardBadge">+$2.25 USD (630 Rs)</span>
+          <span class="task-reward" id="taskRewardBadge">+$1.75 USD (490 Rs)</span>
         </div>
 
         <div class="task-title" id="taskTitle">Story: The Honest Shopkeeper Who Changed a Village</div>
@@ -293,10 +293,10 @@
 
         <div class="editor-stats">
           <span>Words: <span class="word-badge" id="wordCountText">0 / 100–500 words</span></span>
-          <span id="taskLimitLabel">Payout: <strong>$2.25 USD (630 Rs)</strong></span>
+          <span id="taskLimitLabel">Payout: <strong>$1.75 USD (490 Rs)</strong></span>
         </div>
 
-        <button class="btn-verify" id="submitVerifyBtn" onclick="verifyAndSubmitTask()">Verify & Submit (+$2.25 USD / 630 Rs)</button>
+        <button class="btn-verify" id="submitVerifyBtn" onclick="verifyAndSubmitTask()">Verify & Submit (+$1.75 USD (490 Rs))</button>
         <div class="verify-box" id="verifyStatusBox"></div>
       </div>
 
@@ -329,8 +329,8 @@
         </select>
       </div>
       <div class="field">
-        <label>Account Number</label>
-        <input type="tel" class="std-input" id="wdAccount" placeholder="03XXXXXXXXX" />
+        <label>Account Number (03 + 9 digits)</label>
+        <input type="tel" class="std-input" id="wdAccount" value="03" placeholder="03001234567" maxlength="11" oninput="enforcePakistaniPhoneInput(this)" />
       </div>
       <div class="field">
         <label>Amount (PKR / Rs)</label>
@@ -494,10 +494,6 @@
     }
 
     function computeRewardForTierAndClient(tier, client, seedIndex, cycle) {
-      const steps = ["00", "25", "50", "75"];
-      const stepStr = steps[(seedIndex + cycle) % steps.length];
-
-      // Find a foreign amount whose PKR equivalent lands cleanly inside [tier.minRs, tier.maxRs] and [310, 875]
       const lowRs = Math.max(MIN_REWARD_RS, tier.minRs);
       const highRs = Math.min(MAX_REWARD_RS, tier.maxRs);
 
@@ -582,17 +578,38 @@
     let userData = { name: '', phone: '', password: '', balance: 0, completedCount: 0, taskIndex: 0, history: [] };
     let toastTimer = null;
 
+    function enforcePakistaniPhoneInput(inputEl) {
+      let digits = (inputEl.value || '').replace(/\D/g, '');
+      if (digits.startsWith('92')) {
+        digits = '0' + digits.slice(2);
+      }
+      if (!digits.startsWith('03')) {
+        if (digits.length === 0 || digits === '0') {
+          digits = '03';
+        } else if (digits.startsWith('3')) {
+          digits = '0' + digits;
+        } else {
+          digits = '03';
+        }
+      }
+      inputEl.value = digits.slice(0, 11);
+    }
+
+    function isValidPakistaniMobile(val) {
+      return /^03\d{9}$/.test((val || '').trim());
+    }
+
     function formatRewardLabel(task) {
       return `${task.foreignReward} (${task.rewardRs} Rs)`;
     }
 
     function getFullDescription(task) {
-      return `${task.baseDesc} Reward: ${formatRewardLabel(task)}. Keep the ${task.typeLabel} within ${task.maxWords} words (between ${task.minWords} and ${task.maxWords} words, strictly under 1,000 words).`;
+      return `${task.baseDesc} Keep the ${task.typeLabel} within ${task.maxWords} words (between ${task.minWords} and ${task.maxWords} words, strictly under 1,000 words).`;
     }
 
     function getAllAccounts() {
       try {
-        return JSON.parse(localStorage.getItem('taskpay_pk_accounts_v6') || '{}');
+        return JSON.parse(localStorage.getItem('taskpay_pk_accounts_v8') || '{}');
       } catch (_) {
         return {};
       }
@@ -600,15 +617,8 @@
 
     function saveAllAccounts(accounts) {
       try {
-        localStorage.setItem('taskpay_pk_accounts_v6', JSON.stringify(accounts));
+        localStorage.setItem('taskpay_pk_accounts_v8', JSON.stringify(accounts));
       } catch (_) {}
-    }
-
-    function normalizePhone(raw) {
-      let digits = (raw || '').replace(/\D/g, '');
-      if (digits.startsWith('92')) digits = digits.slice(2);
-      if (digits.startsWith('0')) digits = digits.slice(1);
-      return digits;
     }
 
     function setAuthMode(mode) {
@@ -620,19 +630,24 @@
       document.getElementById('authBtn').textContent = mode === 'signup'
         ? 'Create Account & Start Writing'
         : 'Log In to My Account';
+      const phoneInput = document.getElementById('phoneInput');
+      if (!phoneInput.value || phoneInput.value.trim() === '') {
+        phoneInput.value = '03';
+      }
     }
 
     function handleAuthSubmit() {
       const name = document.getElementById('userNameInput').value.trim();
-      const rawPhone = document.getElementById('phoneInput').value.trim();
+      const phoneInputEl = document.getElementById('phoneInput');
+      enforcePakistaniPhoneInput(phoneInputEl);
+      const cleanPhone = phoneInputEl.value.trim();
       const password = document.getElementById('passInput').value;
       const errBox = document.getElementById('authError');
 
       errBox.style.display = 'none';
-      const cleanPhone = normalizePhone(rawPhone);
 
-      if (cleanPhone.length < 10) {
-        errBox.textContent = 'Please enter a valid 10-digit mobile number (e.g. 3001234567).';
+      if (!isValidPakistaniMobile(cleanPhone)) {
+        errBox.textContent = 'Please enter a valid 11-digit Pakistani mobile number starting with 03 (03 followed by 9 digits, e.g. 03001234567).';
         errBox.style.display = 'block';
         return;
       }
@@ -651,13 +666,13 @@
           return;
         }
         if (accounts[cleanPhone]) {
-          errBox.textContent = 'This phone number is already registered. Tap "Log In" above.';
+          errBox.textContent = 'This mobile number is already registered. Tap "Log In" above.';
           errBox.style.display = 'block';
           return;
         }
         const newAccount = {
           name: name,
-          phone: `+92${cleanPhone}`,
+          phone: cleanPhone,
           password: password,
           balance: 0,
           completedCount: 0,
@@ -670,7 +685,7 @@
       } else {
         const existing = accounts[cleanPhone];
         if (!existing || existing.password !== password) {
-          errBox.textContent = 'Phone number not found or incorrect password.';
+          errBox.textContent = 'Mobile number not found or incorrect password.';
           errBox.style.display = 'block';
           return;
         }
@@ -682,7 +697,7 @@
       currentPhone = cleanPhone;
       userData = {
         name: accObj.name || 'Writer',
-        phone: accObj.phone || `+92${cleanPhone}`,
+        phone: isValidPakistaniMobile(accObj.phone) ? accObj.phone : cleanPhone,
         password: accObj.password,
         balance: Number(accObj.balance || 0),
         completedCount: Number(accObj.completedCount || 0),
@@ -690,7 +705,7 @@
         history: Array.isArray(accObj.history) ? accObj.history : []
       };
       try {
-        localStorage.setItem('taskpay_pk_active_phone_v6', cleanPhone);
+        localStorage.setItem('taskpay_pk_active_phone_v8', cleanPhone);
       } catch (_) {}
 
       document.getElementById('authSection').style.display = 'none';
@@ -935,6 +950,10 @@
 
     function openWithdrawModal() {
       document.getElementById('wdMsg').style.display = 'none';
+      const wdAccEl = document.getElementById('wdAccount');
+      if (!wdAccEl.value || wdAccEl.value.trim() === '') {
+        wdAccEl.value = isValidPakistaniMobile(userData.phone) ? userData.phone : '03';
+      }
       document.getElementById('withdrawModal').style.display = 'flex';
     }
 
@@ -943,7 +962,9 @@
     }
 
     function submitWithdraw() {
-      const acc = document.getElementById('wdAccount').value.trim();
+      const wdAccEl = document.getElementById('wdAccount');
+      enforcePakistaniPhoneInput(wdAccEl);
+      const acc = wdAccEl.value.trim();
       const amt = Number(document.getElementById('wdAmount').value);
       const msg = document.getElementById('wdMsg');
 
@@ -951,8 +972,8 @@
       msg.style.borderColor = '#ef4444';
       msg.style.color = '#fca5a5';
 
-      if (!acc || acc.length < 10) {
-        msg.textContent = 'Please enter a valid EasyPaisa or JazzCash account number.';
+      if (!isValidPakistaniMobile(acc)) {
+        msg.textContent = 'Please enter a valid 11-digit EasyPaisa or JazzCash number starting with 03 (e.g. 03001234567).';
         msg.style.display = 'block';
         return;
       }
@@ -977,17 +998,18 @@
     function logoutAccount() {
       currentPhone = null;
       try {
-        localStorage.removeItem('taskpay_pk_active_phone_v6');
+        localStorage.removeItem('taskpay_pk_active_phone_v8');
       } catch (_) {}
       document.getElementById('headerActions').innerHTML = '';
       document.getElementById('dashboardSection').style.display = 'none';
       document.getElementById('authSection').style.display = 'block';
+      document.getElementById('phoneInput').value = '03';
       document.getElementById('passInput').value = '';
     }
 
     (function init() {
       try {
-        const savedPhone = localStorage.getItem('taskpay_pk_active_phone_v6');
+        const savedPhone = localStorage.getItem('taskpay_pk_active_phone_v8');
         const accounts = getAllAccounts();
         if (savedPhone && accounts[savedPhone]) {
           loginWithPhone(savedPhone, accounts[savedPhone]);
