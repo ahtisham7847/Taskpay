@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>TaskPay Pakistan – Earn 300 to 800 Rs Per Story & Blog Task</title>
+  <title>TaskPay Pakistan – Multi-Currency Story & Blog Tasks</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
     body { background: #090d16; color: #f8fafc; line-height: 1.5; min-height: 100vh; }
@@ -109,14 +109,14 @@
       background: #111827; border: 1px solid #1f2937; border-radius: 18px;
       padding: 18px; margin-bottom: 16px;
     }
-    .task-type-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; gap: 8px; }
+    .task-type-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; gap: 8px; flex-wrap: wrap; }
     .task-platform {
       display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 700;
       padding: 4px 10px; border-radius: 8px; background: #1e293b; color: #93c5fd;
     }
     .task-reward {
       background: rgba(16, 185, 129, 0.18); color: #34d399; font-weight: 900;
-      font-size: 14px; padding: 4px 11px; border-radius: 8px; white-space: nowrap;
+      font-size: 13px; padding: 4px 11px; border-radius: 8px; white-space: nowrap;
     }
     .task-title { font-size: 18px; font-weight: 800; color: #fff; margin-bottom: 10px; }
 
@@ -211,16 +211,16 @@
 <body>
 
   <header>
-    <div class="logo">TaskPay <span class="logo-badge">300–800 Rs / TASK</span></div>
+    <div class="logo">TaskPay <span class="logo-badge">GLOBAL PAYOUTS</span></div>
     <div class="header-right" id="headerActions"></div>
   </header>
 
   <div class="container">
     <!-- Auth Card -->
     <div class="auth-card" id="authSection">
-      <div class="hero-tag">Earn 300 Rs to 800 Rs Per Story / Blog</div>
-      <h1>Write English Stories & Blogs for International Clients</h1>
-      <p>International clients post English story and blog writing tasks with different payouts (<strong>300 Rs to 800 Rs</strong> per task). Copy the description for AI or write it yourself—once verified, the task reward is added directly to your wallet.</p>
+      <div class="hero-tag">USD • CAD • GBP • AUD Client Rewards</div>
+      <h1>Write English Stories & Blogs for Global Clients</h1>
+      <p>Clients from the USA, Canada, UK, and Australia post story and blog tasks in their own currency—with exact Pakistani Rupees <strong>(Rs)</strong> shown in brackets.</p>
 
       <div class="tabs">
         <button class="tab-btn active" id="tabSignup" onclick="setAuthMode('signup')">Create Account</button>
@@ -260,7 +260,7 @@
           <span>Verified Writer ✓</span>
         </div>
         <div class="wallet-amount" id="balanceDisplay">0 Rs</div>
-        <div style="font-size:12px; color:#a7f3d0;">Available Balance (Task payouts range from 300 Rs to 800 Rs)</div>
+        <div style="font-size:12px; color:#a7f3d0;">Available Balance in Pakistani Rupees (Client currency shown per task)</div>
         <div class="wallet-meta">
           <span>Completed Tasks: <strong id="completedCountDisplay">0</strong></span>
           <button class="btn-withdraw" onclick="openWithdrawModal()">Withdraw Rs</button>
@@ -269,13 +269,13 @@
 
       <div class="section-head">
         <h2>Active Client Topic</h2>
-        <span class="live-pill">● Auto-Changing Topics & Rewards</span>
+        <span class="live-pill">● Client Currency + Rs</span>
       </div>
 
       <div class="task-card" id="activeTaskCard">
         <div class="task-type-row">
-          <span class="task-platform" id="taskPlatform">🇺🇸 USA Client • English Story</span>
-          <span class="task-reward" id="taskRewardBadge">+500 Rs</span>
+          <span class="task-platform" id="taskPlatform">🇺🇸 USA Client • Short Story</span>
+          <span class="task-reward" id="taskRewardBadge">+$2.00 USD (560 Rs)</span>
         </div>
 
         <div class="task-title" id="taskTitle">Story: The Honest Shopkeeper Who Changed a Village</div>
@@ -293,10 +293,10 @@
 
         <div class="editor-stats">
           <span>Words: <span class="word-badge" id="wordCountText">0 / 100–500 words</span></span>
-          <span id="taskLimitLabel">Reward: <strong>500 Rs</strong></span>
+          <span id="taskLimitLabel">Payout: <strong>$2.00 USD (560 Rs)</strong></span>
         </div>
 
-        <button class="btn-verify" id="submitVerifyBtn" onclick="verifyAndSubmitTask()">Verify & Submit (+500 Rs)</button>
+        <button class="btn-verify" id="submitVerifyBtn" onclick="verifyAndSubmitTask()">Verify & Submit (+$2.00 USD / 560 Rs)</button>
         <div class="verify-box" id="verifyStatusBox"></div>
       </div>
 
@@ -308,7 +308,7 @@
       <div class="history-box">
         <div class="up-next-title">Verified Earnings History</div>
         <div id="historyList">
-          <div style="font-size:12px; color:#64748b;">No tasks completed yet. Write and verify your first English story/blog above to earn Rs!</div>
+          <div style="font-size:12px; color:#64748b;">No tasks completed yet. Write and verify your first English story/blog above to earn!</div>
         </div>
       </div>
     </div>
@@ -346,7 +346,8 @@
       {
         id: "w1",
         typeLabel: "story",
-        rewardRs: 400,
+        foreignReward: "$2.00 USD",
+        rewardRs: 560,
         client: "🇺🇸 USA Client • Short Story",
         title: "Story: The Honest Shopkeeper Who Changed a Village",
         baseDesc: "Write a complete English story about a poor but honest shopkeeper in a small town who returns a lost bag of money to a wealthy stranger, and how that act of honesty transforms his life and community.",
@@ -358,7 +359,8 @@
       {
         id: "w2",
         typeLabel: "blog",
-        rewardRs: 800,
+        foreignReward: "£2.20 GBP",
+        rewardRs: 780,
         client: "🇬🇧 UK Client • Detailed Tech Blog",
         title: "Blog: How Artificial Intelligence Is Changing Daily Life in 2026",
         baseDesc: "Write a detailed English blog post explaining how Artificial Intelligence (AI) helps students, businesses, and doctors in everyday work, along with its benefits and future challenges.",
@@ -370,7 +372,8 @@
       {
         id: "w3",
         typeLabel: "story",
-        rewardRs: 300,
+        foreignReward: "$1.50 CAD",
+        rewardRs: 310,
         client: "🇨🇦 Canada Client • Quick Adventure Story",
         title: "Story: Lost in the Snowy Mountains",
         baseDesc: "Write a short English adventure story about a young hiker who loses his way during a snowstorm in the mountains, survives the freezing night, and is rescued the next morning.",
@@ -382,6 +385,7 @@
       {
         id: "w4",
         typeLabel: "blog",
+        foreignReward: "$2.70 AUD",
         rewardRs: 500,
         client: "🇦🇺 Australia Client • Health Blog",
         title: "Blog: 5 Morning Habits for a Healthy Mind and Strong Body",
@@ -394,7 +398,8 @@
       {
         id: "w5",
         typeLabel: "story",
-        rewardRs: 800,
+        foreignReward: "$3.00 USD",
+        rewardRs: 840,
         client: "🇺🇸 USA Client • Full Motivational Story",
         title: "Story: From Failure to Building a Successful Business",
         baseDesc: "Write a detailed, inspiring English story about a young entrepreneur whose first small business fails completely, how he learns from his mistakes, works hard again, and builds a successful company.",
@@ -406,8 +411,9 @@
       {
         id: "w6",
         typeLabel: "blog",
-        rewardRs: 300,
-        client: "🇬🇧 UK Client • Short Travel Blog",
+        foreignReward: "$1.60 CAD",
+        rewardRs: 330,
+        client: "🇨🇦 Canada Client • Short Travel Blog",
         title: "Blog: Why Traveling Alone Teaches You More Than Any Classroom",
         baseDesc: "Write a concise English travel blog describing how solo travel builds confidence, introduces you to new cultures and people, and helps you solve real-world problems independently.",
         minWords: 100,
@@ -422,13 +428,17 @@
     let userData = { name: '', phone: '', password: '', balance: 0, completedCount: 0, taskIndex: 0, history: [] };
     let toastTimer = null;
 
+    function formatRewardLabel(task) {
+      return `${task.foreignReward} (${task.rewardRs} Rs)`;
+    }
+
     function getFullDescription(task) {
-      return `${task.baseDesc} Reward: ${task.rewardRs} Rs. Keep the ${task.typeLabel} within ${task.maxWords} words (between ${task.minWords} and ${task.maxWords} words, strictly under 1,000 words).`;
+      return `${task.baseDesc} Reward: ${formatRewardLabel(task)}. Keep the ${task.typeLabel} within ${task.maxWords} words (between ${task.minWords} and ${task.maxWords} words, strictly under 1,000 words).`;
     }
 
     function getAllAccounts() {
       try {
-        return JSON.parse(localStorage.getItem('taskpay_pk_accounts_v3') || '{}');
+        return JSON.parse(localStorage.getItem('taskpay_pk_accounts_v4') || '{}');
       } catch (_) {
         return {};
       }
@@ -436,7 +446,7 @@
 
     function saveAllAccounts(accounts) {
       try {
-        localStorage.setItem('taskpay_pk_accounts_v3', JSON.stringify(accounts));
+        localStorage.setItem('taskpay_pk_accounts_v4', JSON.stringify(accounts));
       } catch (_) {}
     }
 
@@ -526,7 +536,7 @@
         history: Array.isArray(accObj.history) ? accObj.history : []
       };
       try {
-        localStorage.setItem('taskpay_pk_active_phone_v3', cleanPhone);
+        localStorage.setItem('taskpay_pk_active_phone_v4', cleanPhone);
       } catch (_) {}
 
       document.getElementById('authSection').style.display = 'none';
@@ -547,12 +557,14 @@
 
       const idx = userData.taskIndex % WRITING_TASKS.length;
       const task = WRITING_TASKS[idx];
+      const rewardStr = formatRewardLabel(task);
+
       document.getElementById('taskPlatform').textContent = task.client;
-      document.getElementById('taskRewardBadge').textContent = `+${task.rewardRs} Rs`;
+      document.getElementById('taskRewardBadge').textContent = `+${rewardStr}`;
       document.getElementById('taskTitle').textContent = task.title;
       document.getElementById('taskDesc').textContent = getFullDescription(task);
-      document.getElementById('taskLimitLabel').innerHTML = `Task Reward: <strong>${task.rewardRs} Rs</strong>`;
-      document.getElementById('submitVerifyBtn').textContent = `Verify & Submit (+${task.rewardRs} Rs)`;
+      document.getElementById('taskLimitLabel').innerHTML = `Payout: <strong>${rewardStr}</strong>`;
+      document.getElementById('submitVerifyBtn').textContent = `Verify & Submit (+${rewardStr})`;
 
       const copyBtn = document.getElementById('copyDescBtn');
       copyBtn.textContent = '📋 Copy';
@@ -568,11 +580,11 @@
       document.getElementById('upcomingList').innerHTML = `
         <div class="queue-item">
           <span>${next1.title} <small style="color:#94a3b8;">(${next1.minWords}–${next1.maxWords} words)</small></span>
-          <strong style="color:#34d399; white-space:nowrap;">+${next1.rewardRs} Rs</strong>
+          <strong style="color:#34d399; white-space:nowrap;">+${formatRewardLabel(next1)}</strong>
         </div>
         <div class="queue-item">
           <span>${next2.title} <small style="color:#94a3b8;">(${next2.minWords}–${next2.maxWords} words)</small></span>
-          <strong style="color:#34d399; white-space:nowrap;">+${next2.rewardRs} Rs</strong>
+          <strong style="color:#34d399; white-space:nowrap;">+${formatRewardLabel(next2)}</strong>
         </div>
       `;
 
@@ -584,11 +596,11 @@
               <strong style="color:#e2e8f0;">${item.title}</strong>
               <div style="font-size:11px; color:#64748b;">Verified (${item.words} words) • ${item.time}</div>
             </div>
-            <strong style="color:#34d399; white-space:nowrap;">+${item.amount} Rs</strong>
+            <strong style="color:#34d399; white-space:nowrap;">+${item.rewardLabel}</strong>
           </div>
         `).join('');
       } else {
-        histBox.innerHTML = `<div style="font-size:12px; color:#64748b;">No tasks completed yet. Write and verify your first English story/blog above to earn Rs!</div>`;
+        histBox.innerHTML = `<div style="font-size:12px; color:#64748b;">No tasks completed yet. Write and verify your first English story/blog above to earn!</div>`;
       }
     }
 
@@ -648,11 +660,12 @@
       const trimmed = text.trim();
       const wordsList = trimmed.toLowerCase().match(/[a-z]+/g) || [];
       const totalWords = countWords(trimmed);
+      const rewardStr = formatRewardLabel(task);
 
       if (totalWords < task.minWords) {
         return {
           ok: false,
-          reason: `Too Short: You wrote ${totalWords} words. Minimum ${task.minWords} words are required for this ${task.rewardRs} Rs task.`
+          reason: `Too Short: You wrote ${totalWords} words. Minimum ${task.minWords} words are required for this ${rewardStr} task.`
         };
       }
       if (totalWords > task.maxWords || totalWords > 1000) {
@@ -708,6 +721,7 @@
 
       const idx = userData.taskIndex % WRITING_TASKS.length;
       const task = WRITING_TASKS[idx];
+      const rewardStr = formatRewardLabel(task);
       const content = document.getElementById('storyInput').value;
       const btn = document.getElementById('submitVerifyBtn');
       const statusBox = document.getElementById('verifyStatusBox');
@@ -724,7 +738,7 @@
           statusBox.className = 'verify-box failed';
           statusBox.textContent = '✕ Not Verified: ' + result.reason;
           btn.disabled = false;
-          btn.textContent = `Verify & Submit (+${task.rewardRs} Rs)`;
+          btn.textContent = `Verify & Submit (+${rewardStr})`;
           return;
         }
 
@@ -735,7 +749,7 @@
         userData.history.push({
           title: task.title,
           words: result.words,
-          amount: task.rewardRs,
+          rewardLabel: rewardStr,
           time: nowStr
         });
 
@@ -748,7 +762,7 @@
 
         renderDashboard();
 
-        const verifiedMsg = `✓ Your ${task.typeLabel} has been verified! ${task.rewardRs} Rs has been added to your account.`;
+        const verifiedMsg = `✓ Your ${task.typeLabel} has been verified! ${rewardStr} has been added to your account.`;
 
         statusBox.className = 'verify-box verified';
         statusBox.textContent = `${verifiedMsg} (Total Balance: ${userData.balance.toLocaleString()} Rs)`;
@@ -809,7 +823,7 @@
     function logoutAccount() {
       currentPhone = null;
       try {
-        localStorage.removeItem('taskpay_pk_active_phone_v3');
+        localStorage.removeItem('taskpay_pk_active_phone_v4');
       } catch (_) {}
       document.getElementById('headerActions').innerHTML = '';
       document.getElementById('dashboardSection').style.display = 'none';
@@ -819,7 +833,7 @@
 
     (function init() {
       try {
-        const savedPhone = localStorage.getItem('taskpay_pk_active_phone_v3');
+        const savedPhone = localStorage.getItem('taskpay_pk_active_phone_v4');
         const accounts = getAllAccounts();
         if (savedPhone && accounts[savedPhone]) {
           loginWithPhone(savedPhone, accounts[savedPhone]);
