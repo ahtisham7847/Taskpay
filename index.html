@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>TaskPay Pakistan – 500+ Global Story & Blog Tasks</title>
+  <title>TaskPay Pakistan – Global Story & Blog Tasks</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
     body { background: #090d16; color: #f8fafc; line-height: 1.5; min-height: 100vh; }
@@ -211,16 +211,16 @@
 <body>
 
   <header>
-    <div class="logo">TaskPay <span class="logo-badge">504 GLOBAL TASKS</span></div>
+    <div class="logo">TaskPay <span class="logo-badge">GLOBAL PAYOUTS</span></div>
     <div class="header-right" id="headerActions"></div>
   </header>
 
   <div class="container">
     <!-- Auth Card -->
     <div class="auth-card" id="authSection">
-      <div class="hero-tag">504 Unique USA • UK • Canada • Australia Tasks</div>
+      <div class="hero-tag">USD • CAD • GBP • AUD Client Rewards</div>
       <h1>Write English Stories & Blogs for Global Clients</h1>
-      <p>Over 500 unique story and blog topics from clients in the USA, UK, Canada, and Australia—each showing client currency and exact Pakistani Rupees <strong>(Rs)</strong> in brackets.</p>
+      <p>Clients from the USA, UK, Canada, and Australia post story and blog topics in their own currency—with exact Pakistani Rupees <strong>(Rs)</strong> shown in brackets.</p>
 
       <div class="tabs">
         <button class="tab-btn active" id="tabSignup" onclick="setAuthMode('signup')">Create Account</button>
@@ -260,7 +260,7 @@
           <span>Verified Writer ✓</span>
         </div>
         <div class="wallet-amount" id="balanceDisplay">0 Rs</div>
-        <div style="font-size:12px; color:#a7f3d0;">Available Balance in Pakistani Rupees (504 unique tasks available)</div>
+        <div style="font-size:12px; color:#a7f3d0;">Available Balance in Pakistani Rupees (310 Rs – 875 Rs per task)</div>
         <div class="wallet-meta">
           <span>Completed Tasks: <strong id="completedCountDisplay">0</strong></span>
           <button class="btn-withdraw" onclick="openWithdrawModal()">Withdraw Rs</button>
@@ -268,14 +268,14 @@
       </div>
 
       <div class="section-head">
-        <h2 id="taskCounterHeading">Active Client Topic (#1 of 504)</h2>
-        <span class="live-pill">● 504 Unique Topics</span>
+        <h2>Active Client Topic</h2>
+        <span class="live-pill">● Auto-Changing Tasks</span>
       </div>
 
       <div class="task-card" id="activeTaskCard">
         <div class="task-type-row">
-          <span class="task-platform" id="taskPlatform">🇺🇸 USA Client • Short Story</span>
-          <span class="task-reward" id="taskRewardBadge">+$2.00 USD (560 Rs)</span>
+          <span class="task-platform" id="taskPlatform">🇺🇸 USA Client • Standard Story</span>
+          <span class="task-reward" id="taskRewardBadge">+$2.25 USD (630 Rs)</span>
         </div>
 
         <div class="task-title" id="taskTitle">Story: The Honest Shopkeeper Who Changed a Village</div>
@@ -293,10 +293,10 @@
 
         <div class="editor-stats">
           <span>Words: <span class="word-badge" id="wordCountText">0 / 100–500 words</span></span>
-          <span id="taskLimitLabel">Payout: <strong>$2.00 USD (560 Rs)</strong></span>
+          <span id="taskLimitLabel">Payout: <strong>$2.25 USD (630 Rs)</strong></span>
         </div>
 
-        <button class="btn-verify" id="submitVerifyBtn" onclick="verifyAndSubmitTask()">Verify & Submit (+$2.00 USD / 560 Rs)</button>
+        <button class="btn-verify" id="submitVerifyBtn" onclick="verifyAndSubmitTask()">Verify & Submit (+$2.25 USD / 630 Rs)</button>
         <div class="verify-box" id="verifyStatusBox"></div>
       </div>
 
@@ -342,6 +342,9 @@
   </div>
 
   <script>
+    const MIN_REWARD_RS = 310;
+    const MAX_REWARD_RS = 875;
+
     const CLIENT_PROFILES = [
       { country: "USA", flag: "🇺🇸", code: "USD", symbol: "$", rate: 280 },
       { country: "UK", flag: "🇬🇧", code: "GBP", symbol: "£", rate: 355 },
@@ -350,10 +353,10 @@
     ];
 
     const PAYOUT_TIERS = [
-      { label: "Short", foreignAmt: 1.5, minWords: 100, maxWords: 400 },
-      { label: "Standard", foreignAmt: 2.0, minWords: 100, maxWords: 500 },
-      { label: "Medium", foreignAmt: 2.5, minWords: 150, maxWords: 700 },
-      { label: "Detailed", foreignAmt: 3.0, minWords: 250, maxWords: 1000 }
+      { label: "Short", minWords: 100, maxWords: 400, minRs: 310, maxRs: 420 },
+      { label: "Standard", minWords: 100, maxWords: 500, minRs: 430, maxRs: 560 },
+      { label: "Medium", minWords: 150, maxWords: 700, minRs: 570, maxRs: 710 },
+      { label: "Detailed", minWords: 250, maxWords: 1000, minRs: 720, maxRs: 875 }
     ];
 
     const STORY_SEEDS = [
@@ -486,25 +489,54 @@
       ["How to Prepare a Clear Summary From Long Information", "extracting main points, key numbers, and essential conclusions in concise paragraphs", ["summary", "information", "clear", "points", "concise", "read"]]
     ];
 
+    function clampRewardRs(rs) {
+      return Math.max(MIN_REWARD_RS, Math.min(MAX_REWARD_RS, rs));
+    }
+
+    function computeRewardForTierAndClient(tier, client, seedIndex, cycle) {
+      const steps = ["00", "25", "50", "75"];
+      const stepStr = steps[(seedIndex + cycle) % steps.length];
+
+      // Find a foreign amount whose PKR equivalent lands cleanly inside [tier.minRs, tier.maxRs] and [310, 875]
+      const lowRs = Math.max(MIN_REWARD_RS, tier.minRs);
+      const highRs = Math.min(MAX_REWARD_RS, tier.maxRs);
+
+      const minForeign = Math.ceil((lowRs / client.rate) * 4) / 4;
+      const maxForeign = Math.floor((highRs / client.rate) * 4) / 4;
+
+      let chosenForeign = minForeign;
+      if (maxForeign >= minForeign) {
+        const countQuarters = Math.round((maxForeign - minForeign) * 4) + 1;
+        const offset = (seedIndex * 3 + cycle) % countQuarters;
+        chosenForeign = minForeign + (offset * 0.25);
+      }
+
+      const rawRs = Math.round((chosenForeign * client.rate) / 5) * 5;
+      const rewardRs = clampRewardRs(rawRs);
+
+      return {
+        foreignReward: `${client.symbol}${chosenForeign.toFixed(2)} ${client.code}`,
+        rewardRs
+      };
+    }
+
     function buildWritingTasks() {
       const tasks = [];
       let idCounter = 1;
 
-      // 252 unique Story tasks + 252 unique Blog tasks = 504 tasks across USA, UK, Canada, Australia
       for (let cycle = 0; cycle < 4; cycle++) {
         for (let i = 0; i < STORY_SEEDS.length; i++) {
           const [baseTitle, promptIdea, keywords] = STORY_SEEDS[i];
           const client = CLIENT_PROFILES[(idCounter - 1) % CLIENT_PROFILES.length];
           const tier = PAYOUT_TIERS[(idCounter + cycle) % PAYOUT_TIERS.length];
-          const foreignAmt = (tier.foreignAmt + ((idCounter % 3) * 0.25)).toFixed(2);
-          const rewardRs = Math.round((Number(foreignAmt) * client.rate) / 10) * 10;
+          const payout = computeRewardForTierAndClient(tier, client, i, cycle);
 
           const angleSuffix = cycle === 0 ? "" : cycle === 1 ? " (Lessons Learned)" : cycle === 2 ? " (Turning Point)" : " (Long-Term Impact)";
           tasks.push({
             id: `w${idCounter}`,
             typeLabel: "story",
-            foreignReward: `${client.symbol}${foreignAmt} ${client.code}`,
-            rewardRs,
+            foreignReward: payout.foreignReward,
+            rewardRs: payout.rewardRs,
             client: `${client.flag} ${client.country} Client • ${tier.label} Story`,
             title: `Story: ${baseTitle}${angleSuffix}`,
             baseDesc: `Write a ${tier.label.toLowerCase()} English story about how ${promptIdea}.`,
@@ -520,15 +552,14 @@
           const [baseTitle, promptIdea, keywords] = BLOG_SEEDS[i];
           const client = CLIENT_PROFILES[(idCounter - 1) % CLIENT_PROFILES.length];
           const tier = PAYOUT_TIERS[(idCounter + cycle + 1) % PAYOUT_TIERS.length];
-          const foreignAmt = (tier.foreignAmt + ((idCounter % 3) * 0.25)).toFixed(2);
-          const rewardRs = Math.round((Number(foreignAmt) * client.rate) / 10) * 10;
+          const payout = computeRewardForTierAndClient(tier, client, i, cycle);
 
           const angleSuffix = cycle === 0 ? "" : cycle === 1 ? " (Practical Guide)" : cycle === 2 ? " (Key Tips)" : " (Complete Overview)";
           tasks.push({
             id: `w${idCounter}`,
             typeLabel: "blog",
-            foreignReward: `${client.symbol}${foreignAmt} ${client.code}`,
-            rewardRs,
+            foreignReward: payout.foreignReward,
+            rewardRs: payout.rewardRs,
             client: `${client.flag} ${client.country} Client • ${tier.label} Blog`,
             title: `Blog: ${baseTitle}${angleSuffix}`,
             baseDesc: `Write a ${tier.label.toLowerCase()} English blog post covering ${promptIdea}.`,
@@ -561,7 +592,7 @@
 
     function getAllAccounts() {
       try {
-        return JSON.parse(localStorage.getItem('taskpay_pk_accounts_v5') || '{}');
+        return JSON.parse(localStorage.getItem('taskpay_pk_accounts_v6') || '{}');
       } catch (_) {
         return {};
       }
@@ -569,7 +600,7 @@
 
     function saveAllAccounts(accounts) {
       try {
-        localStorage.setItem('taskpay_pk_accounts_v5', JSON.stringify(accounts));
+        localStorage.setItem('taskpay_pk_accounts_v6', JSON.stringify(accounts));
       } catch (_) {}
     }
 
@@ -659,7 +690,7 @@
         history: Array.isArray(accObj.history) ? accObj.history : []
       };
       try {
-        localStorage.setItem('taskpay_pk_active_phone_v5', cleanPhone);
+        localStorage.setItem('taskpay_pk_active_phone_v6', cleanPhone);
       } catch (_) {}
 
       document.getElementById('authSection').style.display = 'none';
@@ -681,9 +712,7 @@
       const idx = userData.taskIndex % WRITING_TASKS.length;
       const task = WRITING_TASKS[idx];
       const rewardStr = formatRewardLabel(task);
-      const taskNumberInCycle = (userData.taskIndex % WRITING_TASKS.length) + 1;
 
-      document.getElementById('taskCounterHeading').textContent = `Active Client Topic (#${taskNumberInCycle} of ${WRITING_TASKS.length})`;
       document.getElementById('taskPlatform').textContent = task.client;
       document.getElementById('taskRewardBadge').textContent = `+${rewardStr}`;
       document.getElementById('taskTitle').textContent = task.title;
@@ -948,7 +977,7 @@
     function logoutAccount() {
       currentPhone = null;
       try {
-        localStorage.removeItem('taskpay_pk_active_phone_v5');
+        localStorage.removeItem('taskpay_pk_active_phone_v6');
       } catch (_) {}
       document.getElementById('headerActions').innerHTML = '';
       document.getElementById('dashboardSection').style.display = 'none';
@@ -958,7 +987,7 @@
 
     (function init() {
       try {
-        const savedPhone = localStorage.getItem('taskpay_pk_active_phone_v5');
+        const savedPhone = localStorage.getItem('taskpay_pk_active_phone_v6');
         const accounts = getAllAccounts();
         if (savedPhone && accounts[savedPhone]) {
           loginWithPhone(savedPhone, accounts[savedPhone]);
