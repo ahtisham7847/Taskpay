@@ -3,45 +3,76 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>TaskPay — Writing & Payouts</title>
+  <title>TaskPay — Writing & Payouts Platform</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-    body { background: #070b14; color: #f8fafc; min-height: 100vh; line-height: 1.5; }
+    body {
+      background: radial-gradient(circle at top right, #112240 0%, #070b14 55%, #05080f 100%);
+      color: #f8fafc; min-height: 100vh; line-height: 1.5;
+    }
 
-    .tp-nav {
-      position: sticky; top: 0; z-index: 30;
-      display: flex; align-items: center; justify-content: space-between;
-      padding: 14px 18px; background: rgba(10, 15, 28, 0.92); backdrop-filter: blur(12px);
+    /* Header */
+    .tp-header {
+      position: sticky; top: 0; z-index: 40;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 14px 20px;
+      background: rgba(8, 13, 24, 0.9); backdrop-filter: blur(14px);
       border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+    }
+    .tp-brand-wrap { display: flex; align-items: center; gap: 10px; }
+    .tp-brand-badge {
+      width: 34px; height: 34px; border-radius: 10px;
+      background: linear-gradient(135deg, #0284c7, #22c55e);
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 900; font-size: 14px; color: #fff;
     }
     .tp-brand { font-size: 18px; font-weight: 800; color: #fff; letter-spacing: -0.3px; }
     .tp-brand span { color: #38bdf8; }
-    .tp-nav-right { display: flex; align-items: center; gap: 10px; }
-    .tp-bal-chip {
+    .tp-sub-tag { font-size: 11px; color: #94a3b8; }
+
+    .tp-nav-right { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .tp-bal-pill {
       background: rgba(34, 197, 94, 0.14); border: 1px solid rgba(34, 197, 94, 0.35);
-      color: #86efac; padding: 6px 12px; border-radius: 999px; font-size: 12.5px; font-weight: 800;
+      color: #86efac; padding: 6px 13px; border-radius: 999px; font-size: 12.5px; font-weight: 800;
     }
-    .tp-logout {
+    .tp-logout-btn {
       background: rgba(239, 68, 68, 0.14); border: 1px solid rgba(239, 68, 68, 0.4);
-      color: #fca5a5; padding: 6px 11px; border-radius: 9px; font-size: 12px; font-weight: 700; cursor: pointer;
+      color: #fca5a5; padding: 6px 12px; border-radius: 10px; font-size: 12px; font-weight: 700; cursor: pointer;
     }
 
-    .tp-container { max-width: 720px; margin: 0 auto; padding: 20px 16px 60px; }
+    .tp-shell { max-width: 920px; margin: 0 auto; padding: 22px 16px 70px; }
 
     .tp-card {
-      background: #0f172a; border: 1px solid rgba(148, 163, 184, 0.16);
-      border-radius: 20px; padding: 20px; margin-bottom: 16px;
+      background: rgba(15, 23, 42, 0.92);
+      border: 1px solid rgba(148, 163, 184, 0.16);
+      border-radius: 22px; padding: 22px; margin-bottom: 18px;
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.35);
     }
-    .tp-card h2 { font-size: 18px; font-weight: 800; margin-bottom: 6px; color: #fff; }
+    .tp-card h2 { font-size: 19px; font-weight: 800; color: #fff; margin-bottom: 6px; }
     .tp-muted { font-size: 13px; color: #94a3b8; margin-bottom: 14px; }
 
-    .tp-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
-    .tp-big-bal { font-size: 30px; font-weight: 900; color: #4ade80; }
+    /* Stats Grid */
+    .tp-stats-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 14px 0 6px;
+    }
+    @media (max-width: 640px) {
+      .tp-stats-grid { grid-template-columns: 1fr; }
+    }
+    .tp-stat-box {
+      background: rgba(8, 13, 26, 0.85);
+      border: 1px solid rgba(148, 163, 184, 0.14);
+      border-radius: 16px; padding: 14px;
+    }
+    .tp-stat-label { font-size: 11.5px; color: #94a3b8; font-weight: 600; margin-bottom: 4px; }
+    .tp-stat-val { font-size: 22px; font-weight: 900; color: #fff; }
+    .tp-stat-val.green { color: #4ade80; }
+    .tp-stat-val.sky { color: #38bdf8; }
 
-    .tp-field { margin-bottom: 12px; }
-    .tp-field label { display: block; font-size: 12px; font-weight: 700; color: #cbd5e1; margin-bottom: 6px; }
+    /* Form Controls */
+    .tp-field { margin-bottom: 14px; }
+    .tp-field label { display: block; font-size: 12.5px; font-weight: 700; color: #cbd5e1; margin-bottom: 6px; }
     .tp-input {
-      width: 100%; padding: 11px 13px; border-radius: 12px;
+      width: 100%; padding: 12px 14px; border-radius: 12px;
       border: 1px solid #334155; background: #080d1a; color: #fff; font-size: 14px; outline: none;
     }
     .tp-input:focus { border-color: #38bdf8; }
@@ -52,20 +83,26 @@
     }
     .tp-pk-wrap:focus-within { border-color: #38bdf8; }
     .tp-pk-tag {
-      padding: 11px 12px; background: #1e293b; color: #e2e8f0;
+      padding: 12px 13px; background: #1e293b; color: #e2e8f0;
       font-size: 12.5px; font-weight: 800; border-right: 1px solid #334155;
     }
     .tp-pk-wrap input {
       flex: 1; border: none; background: transparent; color: #fff;
-      padding: 11px 12px; font-size: 14px; outline: none;
+      padding: 12px 13px; font-size: 14px; outline: none;
     }
 
     .tp-btn {
       padding: 11px 16px; border-radius: 12px; border: none;
-      background: #0284c7; color: #fff; font-size: 13.5px; font-weight: 800; cursor: pointer;
+      background: #0284c7; color: #fff; font-size: 13px; font-weight: 800; cursor: pointer;
     }
     .tp-btn-green { background: #16a34a; color: #fff; }
+    .tp-btn-ghost {
+      background: rgba(148, 163, 184, 0.12); border: 1px solid rgba(148, 163, 184, 0.25);
+      color: #e2e8f0;
+    }
     .tp-btn:disabled { opacity: 0.6; cursor: not-allowed; }
+
+    .tp-row-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
 
     /* Withdraw Channel Buttons */
     .tp-channel-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 14px; }
@@ -86,24 +123,68 @@
       color: #bbf7d0; padding: 12px 14px; border-radius: 12px; font-size: 13px; font-weight: 700; margin-top: 10px;
     }
 
+    /* Writing Workspace */
+    .tp-task-toolbar {
+      display: flex; justify-content: space-between; align-items: center; gap: 10px;
+      flex-wrap: wrap; margin-bottom: 10px;
+    }
+    .tp-auto-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.32);
+      color: #bae6fd; padding: 6px 11px; border-radius: 999px; font-size: 11.5px; font-weight: 700;
+    }
+    .tp-prompt-box {
+      background: rgba(2, 132, 199, 0.1); border: 1px solid rgba(56, 189, 248, 0.28);
+      border-radius: 14px; padding: 14px 16px; margin-bottom: 12px; font-size: 13.5px; color: #e0f2fe;
+    }
+    .tp-task-cat {
+      display: inline-block; font-size: 10.5px; font-weight: 800; text-transform: uppercase;
+      letter-spacing: 0.5px; color: #38bdf8; margin-bottom: 5px;
+    }
     textarea.tp-textarea {
-      width: 100%; min-height: 110px; padding: 12px; border-radius: 12px;
+      width: 100%; min-height: 135px; padding: 13px; border-radius: 14px;
       border: 1px solid #334155; background: #080d1a; color: #fff; font-size: 14px; resize: vertical; outline: none;
     }
+    textarea.tp-textarea:focus { border-color: #38bdf8; }
+    .tp-meta-bar {
+      display: flex; justify-content: space-between; align-items: center; gap: 10px;
+      font-size: 12px; color: #94a3b8; margin: 8px 0 12px; flex-wrap: wrap;
+    }
+    .tp-rules-list {
+      margin-top: 14px; padding-top: 14px; border-top: 1px solid rgba(148, 163, 184, 0.14);
+      font-size: 12.5px; color: #94a3b8; display: grid; gap: 6px;
+    }
+
+    /* Log Rows */
+    .tp-log-row {
+      display: flex; justify-content: space-between; align-items: center; gap: 12px;
+      padding: 11px 0; border-bottom: 1px solid rgba(148, 163, 184, 0.1);
+    }
+    .tp-log-row:last-child { border-bottom: none; }
+    .tp-log-title { font-size: 13.5px; font-weight: 700; color: #f1f5f9; }
+    .tp-log-sub { font-size: 11.5px; color: #64748b; margin-top: 2px; }
+    .tp-amt-pos { color: #4ade80; font-weight: 800; font-size: 13.5px; white-space: nowrap; }
+    .tp-amt-neg { color: #fbbf24; font-weight: 800; font-size: 13.5px; white-space: nowrap; }
   </style>
 </head>
 <body>
 
-  <nav class="tp-nav">
-    <div class="tp-brand">Task<span>Pay</span></div>
+  <header class="tp-header">
+    <div class="tp-brand-wrap">
+      <div class="tp-brand-badge">TP</div>
+      <div>
+        <div class="tp-brand">Task<span>Pay</span></div>
+        <div class="tp-sub-tag">Writing & Easy Wallet Payouts</div>
+      </div>
+    </div>
     <div class="tp-nav-right" id="tpNavRight"></div>
-  </nav>
+  </header>
 
-  <main class="tp-container">
+  <main class="tp-shell">
     <!-- Auth Card -->
     <section class="tp-card" id="tpAuthCard">
-      <h2>TaskPay Account</h2>
-      <p class="tp-muted">Log in or sign up with your 11-digit Pakistani mobile number (03XXXXXXXXX).</p>
+      <h2>TaskPay Account Access</h2>
+      <p class="tp-muted">Log in or create an account using your 11-digit Pakistani mobile number (03XXXXXXXXX).</p>
 
       <div class="tp-alert-err" id="tpAuthErr" style="display:none; margin-bottom:12px;"></div>
 
@@ -117,10 +198,10 @@
 
       <div class="tp-field">
         <label>Password</label>
-        <input type="password" class="tp-input" id="tpPassInput" placeholder="Enter password (min 6 chars)" />
+        <input type="password" class="tp-input" id="tpPassInput" placeholder="Enter password (min 6 characters)" />
       </div>
 
-      <div class="tp-row" style="justify-content:flex-start; gap:10px;">
+      <div class="tp-row-actions">
         <button type="button" class="tp-btn tp-btn-green" id="tpLoginBtn" onclick="tpAuth('login')">Log In</button>
         <button type="button" class="tp-btn" id="tpSignupBtn" onclick="tpAuth('signup')">Sign Up</button>
       </div>
@@ -128,25 +209,41 @@
 
     <!-- Main Dashboard -->
     <section id="tpMainSection" style="display:none;">
+      <!-- Overview & Withdraw Trigger -->
       <div class="tp-card">
-        <div class="tp-row">
+        <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:12px; flex-wrap:wrap;">
           <div>
-            <div class="tp-muted" style="margin-bottom:4px;">TaskPay Balance (<span id="tpUserPhone">03XXXXXXXXX</span>)</div>
-            <div class="tp-big-bal" id="tpBalText">0 Rs</div>
+            <h2>Account Overview</h2>
+            <p class="tp-muted" style="margin-bottom:0;">Active Account: <strong style="color:#e2e8f0;" id="tpUserPhone">03XXXXXXXXX</strong> • Minimum Withdraw: <strong style="color:#38bdf8;">500 Rs</strong></p>
           </div>
-          <button type="button" class="tp-btn" onclick="toggleWithdrawPanel()">Withdraw (Min 500 Rs)</button>
+          <button type="button" class="tp-btn tp-btn-green" onclick="toggleWithdrawPanel()">Withdraw (Min 500 Rs)</button>
+        </div>
+
+        <div class="tp-stats-grid">
+          <div class="tp-stat-box">
+            <div class="tp-stat-label">Available Balance</div>
+            <div class="tp-stat-val green" id="tpBalText">0 Rs</div>
+          </div>
+          <div class="tp-stat-box">
+            <div class="tp-stat-label">Completed Tasks</div>
+            <div class="tp-stat-val sky" id="tpCompletedText">0</div>
+          </div>
+          <div class="tp-stat-box">
+            <div class="tp-stat-label">Reward Per Task</div>
+            <div class="tp-stat-val">+875 Rs</div>
+          </div>
         </div>
       </div>
 
       <!-- Withdraw Panel -->
       <div class="tp-card" id="tpWithdrawPanel" style="display:none;">
-        <h2>Select Withdrawal Method</h2>
-        <p class="tp-muted">Minimum withdrawal is 500 Rs. Choose PayPal or Easy Wallet below.</p>
+        <h2>Withdraw Funds</h2>
+        <p class="tp-muted">Select your payout channel. Minimum withdrawal amount is 500 Rs.</p>
 
         <div class="tp-channel-grid">
           <button type="button" class="tp-channel-btn" id="btnPickPayPal" onclick="selectWithdrawChannel('PayPal')">
             PayPal
-            <small>International Wallet</small>
+            <small>International Transfer</small>
           </button>
           <button type="button" class="tp-channel-btn" id="btnPickEasyWallet" onclick="selectWithdrawChannel('Easy Wallet')">
             Easy Wallet
@@ -158,7 +255,7 @@
         <div class="tp-alert-ok" id="tpWithdrawOk"></div>
 
         <!-- Easy Wallet Number & Amount Form -->
-        <div id="ewWithdrawForm" style="display:none; margin-top:12px;">
+        <div id="ewWithdrawForm" style="display:none; margin-top:14px;">
           <div class="tp-field">
             <label>Easy Wallet Mobile Number (11 digits, 03XXXXXXXXX)</label>
             <div class="tp-pk-wrap">
@@ -169,7 +266,7 @@
 
           <div class="tp-field">
             <label>Withdraw Amount (Minimum 500 Rs)</label>
-            <input type="number" class="tp-input" id="ewTargetAmount" min="500" step="1" placeholder="Enter amount (min 500 Rs)" />
+            <input type="number" class="tp-input" id="ewTargetAmount" min="500" step="1" placeholder="Enter amount (500 Rs or above)" />
           </div>
 
           <button type="button" class="tp-btn tp-btn-green" id="tpConfirmWithdrawBtn" onclick="processEasyWalletWithdraw()">
@@ -178,16 +275,56 @@
         </div>
       </div>
 
-      <!-- Writing Task Card -->
+      <!-- Writing Task Workspace -->
       <div class="tp-card">
-        <h2>Writing Task</h2>
-        <p class="tp-muted">Complete a short writing task to earn balance in your TaskPay account.</p>
-        <div class="tp-field">
-          <textarea class="tp-textarea" id="tpTaskBox" placeholder="Write at least 25 characters here..."></textarea>
+        <div class="tp-task-toolbar">
+          <h2 style="margin-bottom:0;">Writing Task Workspace</h2>
+          <div class="tp-row-actions">
+            <span class="tp-auto-badge" id="tpAutoStatus">Auto-Change: ON (25s)</span>
+            <button type="button" class="tp-btn tp-btn-ghost" style="padding:7px 11px; font-size:12px;" id="tpAutoToggleBtn" onclick="toggleAutoCycle()">Pause Auto</button>
+            <button type="button" class="tp-btn tp-btn-ghost" style="padding:7px 11px; font-size:12px;" onclick="autoChangeTaskNow()">Auto-Change Now</button>
+          </div>
         </div>
-        <button type="button" class="tp-btn" id="tpSubmitTaskBtn" onclick="submitWritingTask()">Submit Task (+875 Rs)</button>
-        <div class="tp-alert-ok" id="tpTaskOk" style="margin-top:10px;"></div>
-        <div class="tp-alert-err" id="tpTaskErr" style="margin-top:10px;"></div>
+
+        <p class="tp-muted">Each user receives a personalized task rotation, and tasks auto-change automatically or right after each submission.</p>
+
+        <div class="tp-prompt-box" id="tpPromptText">
+          <div class="tp-task-cat" id="tpTaskCat">PERSONALIZED TASK</div>
+          <div id="tpPromptBody">Loading your unique task...</div>
+        </div>
+
+        <div class="tp-field" style="margin-bottom:6px;">
+          <textarea class="tp-textarea" id="tpTaskBox" placeholder="Write at least 25 characters here..." oninput="updateTaskCounters()"></textarea>
+        </div>
+
+        <div class="tp-meta-bar">
+          <span>Characters: <strong id="tpCharCount" style="color:#e2e8f0;">0</strong> (Min 25)</span>
+          <span>Words: <strong id="tpWordCount" style="color:#e2e8f0;">0</strong></span>
+        </div>
+
+        <div class="tp-row-actions">
+          <button type="button" class="tp-btn" id="tpSubmitTaskBtn" onclick="submitWritingTask()">Submit Task (+875 Rs)</button>
+          <button type="button" class="tp-btn tp-btn-ghost" onclick="clearTaskDraft()">Clear</button>
+        </div>
+
+        <div class="tp-alert-ok" id="tpTaskOk" style="margin-top:12px;"></div>
+        <div class="tp-alert-err" id="tpTaskErr" style="margin-top:12px;"></div>
+
+        <div class="tp-rules-list">
+          <div>• Each user gets a unique task sequence based on their account number so different users see different tasks.</div>
+          <div>• Tasks automatically change after every submission or on the 25-second auto-change cycle (you can pause or switch anytime).</div>
+          <div>• Minimum 25 characters required per submission; each completed task adds +875 Rs to TaskPay balance.</div>
+          <div>• Withdrawals require at least 500 Rs and must match the same 11-digit number registered on Easy Wallet.</div>
+        </div>
+      </div>
+
+      <!-- Activity & Payout History -->
+      <div class="tp-card">
+        <h2>Task & Withdrawal History</h2>
+        <p class="tp-muted">Recent task earnings and Easy Wallet withdrawals on this account.</p>
+        <div id="tpHistoryList">
+          <div style="font-size:13px; color:#64748b;">No history records yet.</div>
+        </div>
       </div>
     </section>
   </main>
@@ -210,16 +347,37 @@
 
     const MIN_WITHDRAW = 500;
     const TASK_REWARD = 875;
+    const AUTO_INTERVAL_SEC = 25;
     const SESSION_KEY = "taskpay_session_phone";
+
+    const TASK_BANK = [
+      { cat: "Digital Finance", prompt: "Explain how instant mobile wallets simplify everyday bill payments and peer-to-peer transfers." },
+      { cat: "Customer Support", prompt: "Write a polite, clear response helping a new user understand minimum withdrawal rules and account matching." },
+      { cat: "Productivity", prompt: "Describe two practical habits that help remote writers stay consistent and avoid distractions." },
+      { cat: "E-Commerce", prompt: "Share three tips a small online store can use to build trust with first-time buyers." },
+      { cat: "Communication", prompt: "Write a short message explaining why accurate account details prevent payout delays." },
+      { cat: "Content Writing", prompt: "Summarize how clear headings and short paragraphs make online articles easier to read on mobile phones." },
+      { cat: "Goal Setting", prompt: "Explain how breaking a weekly target into small daily tasks makes completion more reliable." },
+      { cat: "Service Quality", prompt: "Describe what makes a digital service feel fast, transparent, and dependable to regular users." },
+      { cat: "Teamwork", prompt: "Write a short note on why clear handoffs and status updates matter when multiple people handle orders." },
+      { cat: "Problem Solving", prompt: "Explain how checking input details before submitting saves time and prevents common mistakes." },
+      { cat: "User Experience", prompt: "Describe why clean navigation and clear status messages improve mobile app usability." },
+      { cat: "Financial Habits", prompt: "Write a few sentences on tracking daily earnings and expenses before making larger commitments." }
+    ];
 
     let currentUserPhone = null;
     let unsubTaskUser = null;
+    let autoTimer = null;
+    let autoEnabled = true;
+    let autoShift = 0;
+
     let taskUser = {
       phone: "",
       password: "",
       balance: 0,
       completedCount: 0,
-      taskIndex: 0
+      taskIndex: 0,
+      history: []
     };
 
     function formatTpPhone(el) {
@@ -237,7 +395,75 @@
       return /^03\d{9}$/.test((v || "").trim());
     }
 
+    // Deterministic per-user seed so each user gets a different task sequence
+    function getUserSeed(phone) {
+      const str = String(phone || "03000000000");
+      let hash = 0;
+      for (let i = 0; i < str.length; i++) {
+        hash = (hash * 31 + str.charCodeAt(i)) % 1000003;
+      }
+      return hash;
+    }
+
+    function getActiveTaskItem() {
+      const seed = getUserSeed(taskUser.phone || currentUserPhone);
+      const step = Number(taskUser.taskIndex || 0) + Number(autoShift || 0);
+      const idx = (seed + step) % TASK_BANK.length;
+      return {
+        item: TASK_BANK[idx],
+        slotNumber: Number(taskUser.completedCount || 0) + Number(autoShift || 0) + 1
+      };
+    }
+
+    function renderActivePrompt() {
+      const { item, slotNumber } = getActiveTaskItem();
+      document.getElementById("tpTaskCat").textContent = `${item.cat} • User Task #${slotNumber}`;
+      document.getElementById("tpPromptBody").textContent = item.prompt;
+    }
+
+    function startAutoCycleTimer() {
+      if (autoTimer) {
+        clearInterval(autoTimer);
+        autoTimer = null;
+      }
+      if (!autoEnabled || !currentUserPhone) return;
+      autoTimer = setInterval(() => {
+        const draft = (document.getElementById("tpTaskBox")?.value || "").trim();
+        // Auto-change task smoothly when user hasn't typed a long draft yet
+        if (draft.length < 15) {
+          autoShift += 1;
+          renderActivePrompt();
+        }
+      }, AUTO_INTERVAL_SEC * 1000);
+    }
+
+    window.toggleAutoCycle = function() {
+      autoEnabled = !autoEnabled;
+      document.getElementById("tpAutoStatus").textContent = autoEnabled
+        ? `Auto-Change: ON (${AUTO_INTERVAL_SEC}s)`
+        : "Auto-Change: PAUSED";
+      document.getElementById("tpAutoToggleBtn").textContent = autoEnabled ? "Pause Auto" : "Resume Auto";
+      startAutoCycleTimer();
+    };
+
+    window.autoChangeTaskNow = function() {
+      autoShift += 1;
+      renderActivePrompt();
+    };
+
     window.formatTpPhone = formatTpPhone;
+
+    window.updateTaskCounters = function() {
+      const txt = document.getElementById("tpTaskBox").value || "";
+      const words = txt.trim() ? txt.trim().split(/\s+/).length : 0;
+      document.getElementById("tpCharCount").textContent = String(txt.length);
+      document.getElementById("tpWordCount").textContent = String(words);
+    };
+
+    window.clearTaskDraft = function() {
+      document.getElementById("tpTaskBox").value = "";
+      updateTaskCounters();
+    };
 
     function showWithdrawErr(msg) {
       document.getElementById("tpWithdrawOk").style.display = "none";
@@ -262,6 +488,9 @@
       clearWithdrawAlerts();
       const p = document.getElementById("tpWithdrawPanel");
       p.style.display = p.style.display === "none" ? "block" : "none";
+      if (p.style.display === "block") {
+        p.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      }
     };
 
     window.selectWithdrawChannel = function(channel) {
@@ -290,25 +519,52 @@
         password: data.password || "",
         balance: Number(data.balance || 0),
         completedCount: Number(data.completedCount || 0),
-        taskIndex: Number(data.taskIndex || 0)
+        taskIndex: Number(data.taskIndex || 0),
+        history: Array.isArray(data.history) ? data.history : []
       };
+
       const balStr = `${taskUser.balance.toLocaleString()} Rs`;
       document.getElementById("tpBalText").textContent = balStr;
+      document.getElementById("tpCompletedText").textContent = String(taskUser.completedCount);
       document.getElementById("tpUserPhone").textContent = taskUser.phone;
+
       const chip = document.getElementById("tpNavBalChip");
       if (chip) chip.textContent = balStr;
+
+      renderActivePrompt();
+
+      const histEl = document.getElementById("tpHistoryList");
+      if (!taskUser.history.length) {
+        histEl.innerHTML = `<div style="font-size:13px; color:#64748b;">No history records yet.</div>`;
+      } else {
+        histEl.innerHTML = taskUser.history.slice().reverse().slice(0, 12).map((item) => {
+          const credit = item.type === "credit";
+          return `
+            <div class="tp-log-row">
+              <div>
+                <div class="tp-log-title">${item.title}</div>
+                <div class="tp-log-sub">${item.detail || ""} • ${item.time || ""}</div>
+              </div>
+              <div class="${credit ? "tp-amt-pos" : "tp-amt-neg"}">${credit ? "+" : "-"}${Number(item.amount || 0).toLocaleString()} Rs</div>
+            </div>
+          `;
+        }).join("");
+      }
     }
 
     async function startTaskSession(phone, data) {
       currentUserPhone = phone;
+      autoShift = 0;
       try { localStorage.setItem(SESSION_KEY, phone); } catch (_) {}
       document.getElementById("tpAuthCard").style.display = "none";
       document.getElementById("tpMainSection").style.display = "block";
       document.getElementById("tpNavRight").innerHTML = `
-        <span class="tp-bal-chip" id="tpNavBalChip">0 Rs</span>
-        <button type="button" class="tp-logout" onclick="tpLogout()">Log Out</button>
+        <span class="tp-bal-pill" id="tpNavBalChip">0 Rs</span>
+        <button type="button" class="tp-logout-btn" onclick="tpLogout()">Log Out</button>
       `;
       renderTaskUI(data);
+      updateTaskCounters();
+      startAutoCycleTimer();
 
       if (unsubTaskUser) {
         unsubTaskUser();
@@ -353,7 +609,8 @@
             password: pass,
             balance: 0,
             completedCount: 0,
-            taskIndex: 0
+            taskIndex: 0,
+            history: []
           };
           await setDoc(ref, fresh);
           await startTaskSession(phone, fresh);
@@ -385,18 +642,32 @@
         return;
       }
 
+      const { item } = getActiveTaskItem();
       const btn = document.getElementById("tpSubmitTaskBtn");
       btn.disabled = true;
+
       try {
+        const stamp = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+        const nextIndex = Number(taskUser.taskIndex || 0) + Number(autoShift || 0) + 1;
         const updated = {
           ...taskUser,
           balance: taskUser.balance + TASK_REWARD,
           completedCount: taskUser.completedCount + 1,
-          taskIndex: taskUser.taskIndex + 1
+          taskIndex: nextIndex,
+          history: taskUser.history.concat([{
+            type: "credit",
+            title: `${item.cat} Task Completed`,
+            detail: `${box.value.trim().length} characters • Auto-changed to next task`,
+            amount: TASK_REWARD,
+            time: stamp
+          }])
         };
+        autoShift = 0;
         await setDoc(doc(db, "accounts", currentUserPhone), updated, { merge: true });
         box.value = "";
-        okEl.textContent = `Task completed! +${TASK_REWARD.toLocaleString()} Rs added to TaskPay balance.`;
+        updateTaskCounters();
+        startAutoCycleTimer();
+        okEl.textContent = `Task completed! +${TASK_REWARD.toLocaleString()} Rs added and next task loaded automatically.`;
         okEl.style.display = "block";
       } catch (e) {
         errEl.textContent = "Task save failed: " + (e.message || "Try again.");
@@ -450,7 +721,14 @@
 
         const nextTaskUser = {
           ...taskUser,
-          balance: taskUser.balance - amount
+          balance: taskUser.balance - amount,
+          history: taskUser.history.concat([{
+            type: "debit",
+            title: `Withdraw to Easy Wallet (${targetPhone})`,
+            detail: "Verified • Sent to Easy Wallet",
+            amount: amount,
+            time: stamp
+          }])
         };
         await setDoc(doc(db, "accounts", currentUserPhone), nextTaskUser, { merge: true });
 
@@ -476,11 +754,16 @@
     };
 
     window.tpLogout = function() {
+      if (autoTimer) {
+        clearInterval(autoTimer);
+        autoTimer = null;
+      }
       if (unsubTaskUser) {
         unsubTaskUser();
         unsubTaskUser = null;
       }
       currentUserPhone = null;
+      autoShift = 0;
       try { localStorage.removeItem(SESSION_KEY); } catch (_) {}
       document.getElementById("tpNavRight").innerHTML = "";
       document.getElementById("tpMainSection").style.display = "none";
