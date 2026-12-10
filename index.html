@@ -269,7 +269,7 @@
 
       <div class="section-head">
         <h2>Active Client Topic</h2>
-        <span class="live-pill">● Auto-Changing Tasks</span>
+        <span class="live-pill">● Personalized Queue</span>
       </div>
 
       <div class="task-card" id="activeTaskCard">
@@ -571,10 +571,33 @@
       return tasks;
     }
 
-    const WRITING_TASKS = buildWritingTasks();
+    const BASE_WRITING_TASKS = buildWritingTasks();
+
+    function hashPhoneSeed(phoneStr) {
+      let h = 2166136261;
+      for (let i = 0; i < phoneStr.length; i++) {
+        h ^= phoneStr.charCodeAt(i);
+        h = Math.imul(h, 16777619);
+      }
+      return h >>> 0;
+    }
+
+    function getUserTaskList(phoneStr) {
+      const list = BASE_WRITING_TASKS.slice();
+      let seed = hashPhoneSeed(phoneStr || "03000000000") || 1;
+      for (let i = list.length - 1; i > 0; i--) {
+        seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
+        const j = seed % (i + 1);
+        const tmp = list[i];
+        list[i] = list[j];
+        list[j] = tmp;
+      }
+      return list;
+    }
 
     let authMode = 'signup';
     let currentPhone = null;
+    let activeUserTasks = BASE_WRITING_TASKS;
     let userData = { name: '', phone: '', password: '', balance: 0, completedCount: 0, taskIndex: 0, history: [] };
     let toastTimer = null;
 
@@ -609,7 +632,7 @@
 
     function getAllAccounts() {
       try {
-        return JSON.parse(localStorage.getItem('taskpay_pk_accounts_v8') || '{}');
+        return JSON.parse(localStorage.getItem('taskpay_pk_accounts_v9') || '{}');
       } catch (_) {
         return {};
       }
@@ -617,7 +640,7 @@
 
     function saveAllAccounts(accounts) {
       try {
-        localStorage.setItem('taskpay_pk_accounts_v8', JSON.stringify(accounts));
+        localStorage.setItem('taskpay_pk_accounts_v9', JSON.stringify(accounts));
       } catch (_) {}
     }
 
@@ -695,6 +718,7 @@
 
     function loginWithPhone(cleanPhone, accObj) {
       currentPhone = cleanPhone;
+      activeUserTasks = getUserTaskList(cleanPhone);
       userData = {
         name: accObj.name || 'Writer',
         phone: isValidPakistaniMobile(accObj.phone) ? accObj.phone : cleanPhone,
@@ -705,7 +729,7 @@
         history: Array.isArray(accObj.history) ? accObj.history : []
       };
       try {
-        localStorage.setItem('taskpay_pk_active_phone_v8', cleanPhone);
+        localStorage.setItem('taskpay_pk_active_phone_v9', cleanPhone);
       } catch (_) {}
 
       document.getElementById('authSection').style.display = 'none';
@@ -724,8 +748,8 @@
         <button class="btn-logout" onclick="logoutAccount()">Log Out</button>
       `;
 
-      const idx = userData.taskIndex % WRITING_TASKS.length;
-      const task = WRITING_TASKS[idx];
+      const idx = userData.taskIndex % activeUserTasks.length;
+      const task = activeUserTasks[idx];
       const rewardStr = formatRewardLabel(task);
 
       document.getElementById('taskPlatform').textContent = task.client;
@@ -744,8 +768,8 @@
 
       updateWordCounter();
 
-      const next1 = WRITING_TASKS[(idx + 1) % WRITING_TASKS.length];
-      const next2 = WRITING_TASKS[(idx + 2) % WRITING_TASKS.length];
+      const next1 = activeUserTasks[(idx + 1) % activeUserTasks.length];
+      const next2 = activeUserTasks[(idx + 2) % activeUserTasks.length];
       document.getElementById('upcomingList').innerHTML = `
         <div class="queue-item">
           <span>${next1.title} <small style="color:#94a3b8;">(${next1.minWords}–${next1.maxWords} words)</small></span>
@@ -774,8 +798,8 @@
     }
 
     function copyDescriptionForAI(e) {
-      const idx = userData.taskIndex % WRITING_TASKS.length;
-      const task = WRITING_TASKS[idx];
+      const idx = userData.taskIndex % activeUserTasks.length;
+      const task = activeUserTasks[idx];
       const promptText = `Topic: ${task.title}\nDescription: ${getFullDescription(task)}\nImportant Instruction: Write the ${task.typeLabel} in English strictly between ${task.minWords} and ${task.maxWords} words (keep it under 1,000 words).`;
 
       if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -811,8 +835,8 @@
     function updateWordCounter() {
       const text = document.getElementById('storyInput').value;
       const words = countWords(text);
-      const idx = userData.taskIndex % WRITING_TASKS.length;
-      const task = WRITING_TASKS[idx];
+      const idx = userData.taskIndex % activeUserTasks.length;
+      const task = activeUserTasks[idx];
       const badge = document.getElementById('wordCountText');
 
       badge.textContent = `${words} / ${task.minWords}–${task.maxWords} words`;
@@ -888,8 +912,8 @@
     function verifyAndSubmitTask() {
       if (!currentPhone) return;
 
-      const idx = userData.taskIndex % WRITING_TASKS.length;
-      const task = WRITING_TASKS[idx];
+      const idx = userData.taskIndex % activeUserTasks.length;
+      const task = activeUserTasks[idx];
       const rewardStr = formatRewardLabel(task);
       const content = document.getElementById('storyInput').value;
       const btn = document.getElementById('submitVerifyBtn');
@@ -998,7 +1022,7 @@
     function logoutAccount() {
       currentPhone = null;
       try {
-        localStorage.removeItem('taskpay_pk_active_phone_v8');
+        localStorage.removeItem('taskpay_pk_active_phone_v9');
       } catch (_) {}
       document.getElementById('headerActions').innerHTML = '';
       document.getElementById('dashboardSection').style.display = 'none';
@@ -1009,7 +1033,7 @@
 
     (function init() {
       try {
-        const savedPhone = localStorage.getItem('taskpay_pk_active_phone_v8');
+        const savedPhone = localStorage.getItem('taskpay_pk_active_phone_v9');
         const accounts = getAllAccounts();
         if (savedPhone && accounts[savedPhone]) {
           loginWithPhone(savedPhone, accounts[savedPhone]);
