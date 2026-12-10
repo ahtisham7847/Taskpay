@@ -3,335 +3,370 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>TaskPay — Writing & Payouts Platform</title>
+  <title>TaskPay Pakistan – Global Story & Blog Tasks</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-    body {
-      background: radial-gradient(circle at top right, #112240 0%, #070b14 55%, #05080f 100%);
-      color: #f8fafc; min-height: 100vh; line-height: 1.5;
+    body { background: #090d16; color: #f8fafc; line-height: 1.5; min-height: 100vh; }
+
+    header {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 14px 18px; background: rgba(15, 23, 42, 0.95);
+      border-bottom: 1px solid #1e293b; position: sticky; top: 0; z-index: 30; backdrop-filter: blur(10px);
+    }
+    .logo { font-size: 19px; font-weight: 800; color: #fff; display: flex; align-items: center; gap: 8px; }
+    .logo-badge {
+      background: linear-gradient(135deg, #10b981, #059669); color: #fff;
+      font-size: 11px; padding: 2px 8px; border-radius: 999px; font-weight: 800;
+    }
+    .header-right { display: flex; align-items: center; gap: 8px; }
+    .balance-chip {
+      background: rgba(16, 185, 129, 0.16); border: 1px solid rgba(16, 185, 129, 0.45);
+      color: #34d399; padding: 6px 11px; border-radius: 999px; font-weight: 800; font-size: 12px;
+    }
+    .btn-logout {
+      background: #ef4444; border: none; color: #fff;
+      padding: 7px 11px; border-radius: 8px; font-size: 12px; font-weight: 700; cursor: pointer;
     }
 
-    /* Header */
-    .tp-header {
-      position: sticky; top: 0; z-index: 40;
-      display: flex; align-items: center; justify-content: space-between; gap: 12px;
-      padding: 14px 20px;
-      background: rgba(8, 13, 24, 0.9); backdrop-filter: blur(14px);
-      border-bottom: 1px solid rgba(148, 163, 184, 0.14);
-    }
-    .tp-brand-wrap { display: flex; align-items: center; gap: 10px; }
-    .tp-brand-badge {
-      width: 34px; height: 34px; border-radius: 10px;
-      background: linear-gradient(135deg, #0284c7, #22c55e);
-      display: flex; align-items: center; justify-content: center;
-      font-weight: 900; font-size: 14px; color: #fff;
-    }
-    .tp-brand { font-size: 18px; font-weight: 800; color: #fff; letter-spacing: -0.3px; }
-    .tp-brand span { color: #38bdf8; }
-    .tp-sub-tag { font-size: 11px; color: #94a3b8; }
+    .container { max-width: 580px; margin: 0 auto; padding: 18px 16px 60px; }
 
-    .tp-nav-right { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
-    .tp-bal-pill {
-      background: rgba(34, 197, 94, 0.14); border: 1px solid rgba(34, 197, 94, 0.35);
-      color: #86efac; padding: 6px 13px; border-radius: 999px; font-size: 12.5px; font-weight: 800;
+    .auth-card {
+      background: #111827; border: 1px solid #1f2937; border-radius: 20px;
+      padding: 22px 18px; margin-top: 14px; box-shadow: 0 20px 40px rgba(0,0,0,0.45);
     }
-    .tp-logout-btn {
-      background: rgba(239, 68, 68, 0.14); border: 1px solid rgba(239, 68, 68, 0.4);
-      color: #fca5a5; padding: 6px 12px; border-radius: 10px; font-size: 12px; font-weight: 700; cursor: pointer;
+    .hero-tag {
+      display: inline-block; background: rgba(16, 185, 129, 0.14); color: #34d399;
+      border: 1px solid rgba(16, 185, 129, 0.35); font-size: 12px; font-weight: 700;
+      padding: 4px 12px; border-radius: 999px; margin-bottom: 10px;
     }
+    .auth-card h1 { font-size: 23px; font-weight: 800; margin-bottom: 6px; }
+    .auth-card p { font-size: 13px; color: #94a3b8; margin-bottom: 16px; }
 
-    .tp-shell { max-width: 920px; margin: 0 auto; padding: 22px 16px 70px; }
+    .tabs {
+      display: flex; background: #090d16; padding: 4px; border-radius: 12px; margin-bottom: 16px; border: 1px solid #1e293b;
+    }
+    .tab-btn {
+      flex: 1; padding: 9px; border: none; border-radius: 9px; background: transparent;
+      color: #94a3b8; font-weight: 700; font-size: 13px; cursor: pointer;
+    }
+    .tab-btn.active { background: #10b981; color: #052e16; }
 
-    .tp-card {
-      background: rgba(15, 23, 42, 0.92);
-      border: 1px solid rgba(148, 163, 184, 0.16);
-      border-radius: 22px; padding: 22px; margin-bottom: 18px;
-      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.35);
+    .field { margin-bottom: 12px; }
+    .field label { display: block; font-size: 12px; color: #94a3b8; margin-bottom: 5px; font-weight: 600; }
+    .phone-wrap {
+      display: flex; align-items: center; background: #090d16; border: 1px solid #334155; border-radius: 10px; overflow: hidden;
     }
-    .tp-card h2 { font-size: 19px; font-weight: 800; color: #fff; margin-bottom: 6px; }
-    .tp-muted { font-size: 13px; color: #94a3b8; margin-bottom: 14px; }
+    .phone-prefix {
+      padding: 11px 12px; background: #1e293b; color: #e2e8f0; font-size: 13px; font-weight: 700; border-right: 1px solid #334155;
+    }
+    .phone-wrap input {
+      border: none; background: transparent; color: #fff; padding: 11px 12px; width: 100%; font-size: 14px;
+    }
+    .phone-wrap input:focus { outline: none; }
+    .field input.std-input {
+      width: 100%; padding: 11px 12px; border-radius: 10px; border: 1px solid #334155;
+      background: #090d16; color: #fff; font-size: 14px;
+    }
+    .field input.std-input:focus { outline: none; border-color: #10b981; }
 
-    /* Stats Grid */
-    .tp-stats-grid {
-      display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 14px 0 6px;
+    .btn-main {
+      width: 100%; padding: 13px; border-radius: 12px; border: none;
+      background: linear-gradient(135deg, #10b981, #059669); color: #fff;
+      font-size: 15px; font-weight: 800; cursor: pointer; margin-top: 4px;
     }
-    @media (max-width: 640px) {
-      .tp-stats-grid { grid-template-columns: 1fr; }
-    }
-    .tp-stat-box {
-      background: rgba(8, 13, 26, 0.85);
-      border: 1px solid rgba(148, 163, 184, 0.14);
-      border-radius: 16px; padding: 14px;
-    }
-    .tp-stat-label { font-size: 11.5px; color: #94a3b8; font-weight: 600; margin-bottom: 4px; }
-    .tp-stat-val { font-size: 22px; font-weight: 900; color: #fff; }
-    .tp-stat-val.green { color: #4ade80; }
-    .tp-stat-val.sky { color: #38bdf8; }
+    .btn-main:disabled { opacity: 0.6; cursor: not-allowed; }
 
-    /* Form Controls */
-    .tp-field { margin-bottom: 14px; }
-    .tp-field label { display: block; font-size: 12.5px; font-weight: 700; color: #cbd5e1; margin-bottom: 6px; }
-    .tp-input {
-      width: 100%; padding: 12px 14px; border-radius: 12px;
-      border: 1px solid #334155; background: #080d1a; color: #fff; font-size: 14px; outline: none;
+    .msg-error {
+      display: none; background: rgba(239, 68, 68, 0.14); border: 1px solid #ef4444;
+      color: #fca5a5; padding: 11px 12px; border-radius: 10px; font-size: 12px; font-weight: 600; margin-bottom: 12px; line-height: 1.45;
     }
-    .tp-input:focus { border-color: #38bdf8; }
-
-    .tp-pk-wrap {
-      display: flex; align-items: center; background: #080d1a;
-      border: 1px solid #334155; border-radius: 12px; overflow: hidden;
-    }
-    .tp-pk-wrap:focus-within { border-color: #38bdf8; }
-    .tp-pk-tag {
-      padding: 12px 13px; background: #1e293b; color: #e2e8f0;
-      font-size: 12.5px; font-weight: 800; border-right: 1px solid #334155;
-    }
-    .tp-pk-wrap input {
-      flex: 1; border: none; background: transparent; color: #fff;
-      padding: 12px 13px; font-size: 14px; outline: none;
+    .msg-success {
+      display: none; background: rgba(16, 185, 129, 0.22); border: 1px solid #10b981;
+      color: #6ee7b7; padding: 13px 14px; border-radius: 12px; font-size: 13px; font-weight: 800; margin-bottom: 14px; text-align: center; line-height: 1.5; cursor: pointer;
     }
 
-    .tp-btn {
-      padding: 11px 16px; border-radius: 12px; border: none;
-      background: #0284c7; color: #fff; font-size: 13px; font-weight: 800; cursor: pointer;
+    .wallet-banner {
+      background: linear-gradient(135deg, #065f46, #047857, #0f172a);
+      border: 1px solid rgba(52, 211, 153, 0.35); border-radius: 20px;
+      padding: 20px; margin-bottom: 18px;
     }
-    .tp-btn-green { background: #16a34a; color: #fff; }
-    .tp-btn-ghost {
-      background: rgba(148, 163, 184, 0.12); border: 1px solid rgba(148, 163, 184, 0.25);
-      color: #e2e8f0;
+    .wallet-top { display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: #a7f3d0; }
+    .wallet-amount { font-size: 38px; font-weight: 900; color: #fff; margin: 6px 0; letter-spacing: -0.5px; }
+    .wallet-meta { display: flex; justify-content: space-between; align-items: center; margin-top: 12px; padding-top: 12px; border-top: 1px solid rgba(255,255,255,0.12); font-size: 12px; color: #d1fae5; }
+    .btn-withdraw {
+      background: #fff; color: #064e3b; border: none; padding: 7px 14px;
+      border-radius: 8px; font-weight: 800; font-size: 12px; cursor: pointer;
     }
-    .tp-btn:disabled { opacity: 0.6; cursor: not-allowed; }
 
-    .tp-row-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+    .section-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+    .section-head h2 { font-size: 16px; font-weight: 800; }
+    .live-pill {
+      font-size: 11px; color: #34d399; background: rgba(16, 185, 129, 0.14);
+      padding: 3px 9px; border-radius: 999px; font-weight: 700;
+    }
+
+    .task-card {
+      background: #111827; border: 1px solid #1f2937; border-radius: 18px;
+      padding: 18px; margin-bottom: 16px;
+    }
+    .task-type-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; gap: 8px; flex-wrap: wrap; }
+    .task-platform {
+      display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 700;
+      padding: 4px 10px; border-radius: 8px; background: #1e293b; color: #93c5fd;
+    }
+    .task-reward {
+      background: rgba(16, 185, 129, 0.18); color: #34d399; font-weight: 900;
+      font-size: 13px; padding: 4px 11px; border-radius: 8px; white-space: nowrap;
+    }
+    .task-title { font-size: 18px; font-weight: 800; color: #fff; margin-bottom: 10px; }
+
+    .desc-box {
+      background: #0b101d; padding: 13px; border-radius: 12px;
+      border: 1px solid #1e293b; margin-bottom: 12px;
+    }
+    .task-desc {
+      font-size: 13px; color: #cbd5e1; margin-bottom: 11px; line-height: 1.55;
+    }
+    .desc-footer {
+      display: flex; justify-content: flex-end; align-items: center;
+      padding-top: 8px; border-top: 1px solid #1e293b;
+    }
+    .btn-copy-desc {
+      background: #1e293b; border: 1px solid #3b82f6; color: #93c5fd;
+      padding: 6px 14px; border-radius: 8px; font-size: 12px; font-weight: 700;
+      cursor: pointer; white-space: nowrap;
+    }
+    .btn-copy-desc:hover { background: #2563eb; color: #fff; }
+    .btn-copy-desc.copied {
+      background: #10b981; border-color: #10b981; color: #052e16;
+    }
+
+    .keyword-hints {
+      font-size: 11px; color: #94a3b8; margin-bottom: 10px;
+    }
+    .keyword-hints span {
+      display: inline-block; background: #1e293b; color: #e2e8f0; padding: 2px 7px;
+      border-radius: 6px; margin: 2px 3px 2px 0; font-weight: 600;
+    }
+
+    .story-editor {
+      width: 100%; min-height: 190px; padding: 13px; border-radius: 12px;
+      border: 1px solid #334155; background: #090d16; color: #f8fafc;
+      font-size: 14px; line-height: 1.6; resize: vertical; margin-bottom: 8px;
+    }
+    .story-editor:focus { outline: none; border-color: #10b981; }
+
+    .editor-stats {
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 12px; color: #94a3b8; margin-bottom: 12px; gap: 8px; flex-wrap: wrap;
+    }
+    .word-badge { font-weight: 700; color: #fbbf24; }
+    .word-badge.ready { color: #34d399; }
+    .word-badge.over { color: #f87171; }
+
+    .btn-verify {
+      width: 100%; padding: 13px; border-radius: 12px; border: none;
+      background: linear-gradient(135deg, #2563eb, #1d4ed8); color: #fff;
+      font-size: 14px; font-weight: 800; cursor: pointer;
+    }
+    .btn-verify:disabled { opacity: 0.65; cursor: not-allowed; }
+
+    .verify-box {
+      display: none; margin-top: 12px; padding: 11px 12px; border-radius: 10px; font-size: 12px; font-weight: 700; line-height: 1.45;
+    }
+    .verify-box.checking {
+      display: block; background: rgba(59, 130, 246, 0.14); border: 1px solid #3b82f6; color: #93c5fd;
+    }
+    .verify-box.verified {
+      display: block; background: rgba(16, 185, 129, 0.18); border: 1px solid #10b981; color: #6ee7b7;
+    }
+    .verify-box.failed {
+      display: block; background: rgba(239, 68, 68, 0.14); border: 1px solid #ef4444; color: #fca5a5;
+    }
+
+    .up-next, .history-box {
+      background: #111827; border: 1px solid #1f2937; border-radius: 14px; padding: 14px; margin-bottom: 16px;
+    }
+    .up-next-title { font-size: 12px; color: #94a3b8; font-weight: 700; margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.5px; }
+    .queue-item, .hist-item {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 8px 0; border-bottom: 1px solid #1f2937; font-size: 13px; gap: 10px;
+    }
+    .queue-item:last-child, .hist-item:last-child { border-bottom: none; }
+
+    .modal-bg {
+      display: none; position: fixed; inset: 0; background: rgba(2, 6, 23, 0.85);
+      z-index: 50; align-items: center; justify-content: center; padding: 16px;
+    }
+    .modal-box {
+      background: #111827; border: 1px solid #334155; border-radius: 18px;
+      width: 100%; max-width: 400px; padding: 20px; position: relative;
+    }
+    .modal-close {
+      position: absolute; top: 12px; right: 12px; background: #1e293b; border: none;
+      color: #fff; width: 28px; height: 28px; border-radius: 8px; cursor: pointer; font-weight: 700;
+    }
 
     /* Withdraw Channel Buttons */
-    .tp-channel-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 14px; }
-    .tp-channel-btn {
-      padding: 14px; border-radius: 14px; border: 1.5px solid #334155;
-      background: #080d1a; color: #f8fafc; font-size: 14px; font-weight: 800; cursor: pointer;
+    .wd-method-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px;
     }
-    .tp-channel-btn small { display: block; font-size: 11px; font-weight: 500; color: #94a3b8; margin-top: 3px; }
-    .tp-channel-btn.active-ew { border-color: #22c55e; background: rgba(34, 197, 94, 0.14); color: #86efac; }
-    .tp-channel-btn.active-pp { border-color: #f59e0b; background: rgba(245, 158, 11, 0.14); color: #fcd34d; }
-
-    .tp-alert-err {
-      display: none; background: rgba(239, 68, 68, 0.14); border: 1px solid rgba(239, 68, 68, 0.55);
-      color: #fecaca; padding: 12px 14px; border-radius: 12px; font-size: 13px; font-weight: 700; margin-top: 10px;
+    .wd-method-btn {
+      padding: 11px 10px; border-radius: 11px; border: 1.5px solid #334155;
+      background: #090d16; color: #e2e8f0; font-size: 13px; font-weight: 800;
+      cursor: pointer; text-align: center;
     }
-    .tp-alert-ok {
-      display: none; background: rgba(34, 197, 94, 0.15); border: 1px solid rgba(34, 197, 94, 0.55);
-      color: #bbf7d0; padding: 12px 14px; border-radius: 12px; font-size: 13px; font-weight: 700; margin-top: 10px;
+    .wd-method-btn.active-ew {
+      border-color: #10b981; background: rgba(16, 185, 129, 0.16); color: #6ee7b7;
     }
-
-    /* Writing Workspace */
-    .tp-task-toolbar {
-      display: flex; justify-content: space-between; align-items: center; gap: 10px;
-      flex-wrap: wrap; margin-bottom: 10px;
+    .wd-method-btn.active-pp {
+      border-color: #f59e0b; background: rgba(245, 158, 11, 0.16); color: #fcd34d;
     }
-    .tp-auto-badge {
-      display: inline-flex; align-items: center; gap: 8px;
-      background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.32);
-      color: #bae6fd; padding: 6px 11px; border-radius: 999px; font-size: 11.5px; font-weight: 700;
-    }
-    .tp-prompt-box {
-      background: rgba(2, 132, 199, 0.1); border: 1px solid rgba(56, 189, 248, 0.28);
-      border-radius: 14px; padding: 14px 16px; margin-bottom: 12px; font-size: 13.5px; color: #e0f2fe;
-    }
-    .tp-task-cat {
-      display: inline-block; font-size: 10.5px; font-weight: 800; text-transform: uppercase;
-      letter-spacing: 0.5px; color: #38bdf8; margin-bottom: 5px;
-    }
-    textarea.tp-textarea {
-      width: 100%; min-height: 135px; padding: 13px; border-radius: 14px;
-      border: 1px solid #334155; background: #080d1a; color: #fff; font-size: 14px; resize: vertical; outline: none;
-    }
-    textarea.tp-textarea:focus { border-color: #38bdf8; }
-    .tp-meta-bar {
-      display: flex; justify-content: space-between; align-items: center; gap: 10px;
-      font-size: 12px; color: #94a3b8; margin: 8px 0 12px; flex-wrap: wrap;
-    }
-    .tp-rules-list {
-      margin-top: 14px; padding-top: 14px; border-top: 1px solid rgba(148, 163, 184, 0.14);
-      font-size: 12.5px; color: #94a3b8; display: grid; gap: 6px;
-    }
-
-    /* Log Rows */
-    .tp-log-row {
-      display: flex; justify-content: space-between; align-items: center; gap: 12px;
-      padding: 11px 0; border-bottom: 1px solid rgba(148, 163, 184, 0.1);
-    }
-    .tp-log-row:last-child { border-bottom: none; }
-    .tp-log-title { font-size: 13.5px; font-weight: 700; color: #f1f5f9; }
-    .tp-log-sub { font-size: 11.5px; color: #64748b; margin-top: 2px; }
-    .tp-amt-pos { color: #4ade80; font-weight: 800; font-size: 13.5px; white-space: nowrap; }
-    .tp-amt-neg { color: #fbbf24; font-weight: 800; font-size: 13.5px; white-space: nowrap; }
   </style>
 </head>
 <body>
 
-  <header class="tp-header">
-    <div class="tp-brand-wrap">
-      <div class="tp-brand-badge">TP</div>
-      <div>
-        <div class="tp-brand">Task<span>Pay</span></div>
-        <div class="tp-sub-tag">Writing & Easy Wallet Payouts</div>
-      </div>
-    </div>
-    <div class="tp-nav-right" id="tpNavRight"></div>
+  <header>
+    <div class="logo">TaskPay <span class="logo-badge">GLOBAL PAYOUTS</span></div>
+    <div class="header-right" id="headerActions"></div>
   </header>
 
-  <main class="tp-shell">
+  <div class="container">
     <!-- Auth Card -->
-    <section class="tp-card" id="tpAuthCard">
-      <h2>TaskPay Account Access</h2>
-      <p class="tp-muted">Log in or create an account using your 11-digit Pakistani mobile number (03XXXXXXXXX).</p>
+    <div class="auth-card" id="authSection">
+      <div class="hero-tag">USD • CAD • GBP • AUD Client Rewards</div>
+      <h1>Write English Stories & Blogs for Global Clients</h1>
+      <p>Clients from the USA, UK, Canada, and Australia post story and blog topics in their own currency—with exact Pakistani Rupees <strong>(Rs)</strong> shown in brackets.</p>
 
-      <div class="tp-alert-err" id="tpAuthErr" style="display:none; margin-bottom:12px;"></div>
+      <div class="tabs">
+        <button class="tab-btn active" id="tabSignup" onclick="setAuthMode('signup')">Create Account</button>
+        <button class="tab-btn" id="tabLogin" onclick="setAuthMode('login')">Log In</button>
+      </div>
 
-      <div class="tp-field">
+      <div class="msg-error" id="authError"></div>
+
+      <div class="field" id="fullNameWrap">
+        <label>Your Full Name</label>
+        <input type="text" class="std-input" id="userNameInput" placeholder="Enter your full name" />
+      </div>
+
+      <div class="field">
         <label>Mobile Number (03 + 9 digits)</label>
-        <div class="tp-pk-wrap">
-          <span class="tp-pk-tag">PK</span>
-          <input type="tel" id="tpPhoneInput" value="03" placeholder="03001234567" maxlength="11" oninput="formatTpPhone(this)" />
+        <div class="phone-wrap">
+          <span class="phone-prefix">📱 PK</span>
+          <input type="tel" id="phoneInput" value="03" placeholder="03001234567" maxlength="11" oninput="enforcePakistaniPhoneInput(this)" />
         </div>
       </div>
 
-      <div class="tp-field">
+      <div class="field">
         <label>Password</label>
-        <input type="password" class="tp-input" id="tpPassInput" placeholder="Enter password (min 6 characters)" />
+        <input type="password" class="std-input" id="passInput" placeholder="Minimum 6 characters" />
       </div>
 
-      <div class="tp-row-actions">
-        <button type="button" class="tp-btn tp-btn-green" id="tpLoginBtn" onclick="tpAuth('login')">Log In</button>
-        <button type="button" class="tp-btn" id="tpSignupBtn" onclick="tpAuth('signup')">Sign Up</button>
-      </div>
-    </section>
+      <button class="btn-main" id="authBtn" onclick="handleAuthSubmit()">Create Account & Start Writing</button>
+    </div>
 
-    <!-- Main Dashboard -->
-    <section id="tpMainSection" style="display:none;">
-      <!-- Overview & Withdraw Trigger -->
-      <div class="tp-card">
-        <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:12px; flex-wrap:wrap;">
-          <div>
-            <h2>Account Overview</h2>
-            <p class="tp-muted" style="margin-bottom:0;">Active Account: <strong style="color:#e2e8f0;" id="tpUserPhone">03XXXXXXXXX</strong> • Minimum Withdraw: <strong style="color:#38bdf8;">500 Rs</strong></p>
-          </div>
-          <button type="button" class="tp-btn tp-btn-green" onclick="toggleWithdrawPanel()">Withdraw (Min 500 Rs)</button>
+    <!-- Dashboard -->
+    <div id="dashboardSection" style="display:none;">
+      <div class="msg-success" id="rewardToast" onclick="this.style.display='none'"></div>
+
+      <div class="wallet-banner">
+        <div class="wallet-top">
+          <span id="userDisplayPhone">📱 03000000000</span>
+          <span>Verified Writer ✓</span>
         </div>
-
-        <div class="tp-stats-grid">
-          <div class="tp-stat-box">
-            <div class="tp-stat-label">Available Balance</div>
-            <div class="tp-stat-val green" id="tpBalText">0 Rs</div>
-          </div>
-          <div class="tp-stat-box">
-            <div class="tp-stat-label">Completed Tasks</div>
-            <div class="tp-stat-val sky" id="tpCompletedText">0</div>
-          </div>
-          <div class="tp-stat-box">
-            <div class="tp-stat-label">Reward Per Task</div>
-            <div class="tp-stat-val">+875 Rs</div>
-          </div>
+        <div class="wallet-amount" id="balanceDisplay">0 Rs</div>
+        <div style="font-size:12px; color:#a7f3d0;">Available Balance in Pakistani Rupees (310 Rs – 875 Rs per task)</div>
+        <div class="wallet-meta">
+          <span>Completed Tasks: <strong id="completedCountDisplay">0</strong></span>
+          <button class="btn-withdraw" onclick="openWithdrawModal()">Withdraw Rs</button>
         </div>
       </div>
 
-      <!-- Withdraw Panel -->
-      <div class="tp-card" id="tpWithdrawPanel" style="display:none;">
-        <h2>Withdraw Funds</h2>
-        <p class="tp-muted">Select your payout channel. Minimum withdrawal amount is 500 Rs.</p>
-
-        <div class="tp-channel-grid">
-          <button type="button" class="tp-channel-btn" id="btnPickPayPal" onclick="selectWithdrawChannel('PayPal')">
-            PayPal
-            <small>International Transfer</small>
-          </button>
-          <button type="button" class="tp-channel-btn" id="btnPickEasyWallet" onclick="selectWithdrawChannel('Easy Wallet')">
-            Easy Wallet
-            <small>11-Digit PK Number • Min 500 Rs</small>
-          </button>
-        </div>
-
-        <div class="tp-alert-err" id="tpWithdrawErr"></div>
-        <div class="tp-alert-ok" id="tpWithdrawOk"></div>
-
-        <!-- Easy Wallet Number & Amount Form -->
-        <div id="ewWithdrawForm" style="display:none; margin-top:14px;">
-          <div class="tp-field">
-            <label>Easy Wallet Mobile Number (11 digits, 03XXXXXXXXX)</label>
-            <div class="tp-pk-wrap">
-              <span class="tp-pk-tag">PK</span>
-              <input type="tel" id="ewTargetPhone" value="03" placeholder="03001234567" maxlength="11" oninput="formatTpPhone(this)" />
-            </div>
-          </div>
-
-          <div class="tp-field">
-            <label>Withdraw Amount (Minimum 500 Rs)</label>
-            <input type="number" class="tp-input" id="ewTargetAmount" min="500" step="1" placeholder="Enter amount (500 Rs or above)" />
-          </div>
-
-          <button type="button" class="tp-btn tp-btn-green" id="tpConfirmWithdrawBtn" onclick="processEasyWalletWithdraw()">
-            Verify & Withdraw to Easy Wallet
-          </button>
-        </div>
+      <div class="section-head">
+        <h2>Active Client Topic</h2>
+        <span class="live-pill">● Cloud Synced</span>
       </div>
 
-      <!-- Writing Task Workspace -->
-      <div class="tp-card">
-        <div class="tp-task-toolbar">
-          <h2 style="margin-bottom:0;">Writing Task Workspace</h2>
-          <div class="tp-row-actions">
-            <span class="tp-auto-badge" id="tpAutoStatus">Auto-Change: ON (25s)</span>
-            <button type="button" class="tp-btn tp-btn-ghost" style="padding:7px 11px; font-size:12px;" id="tpAutoToggleBtn" onclick="toggleAutoCycle()">Pause Auto</button>
-            <button type="button" class="tp-btn tp-btn-ghost" style="padding:7px 11px; font-size:12px;" onclick="autoChangeTaskNow()">Auto-Change Now</button>
+      <div class="task-card" id="activeTaskCard">
+        <div class="task-type-row">
+          <span class="task-platform" id="taskPlatform">🇺🇸 USA Client • Standard Story</span>
+          <span class="task-reward" id="taskRewardBadge">+$1.75 USD (490 Rs)</span>
+        </div>
+
+        <div class="task-title" id="taskTitle">Story: The Honest Shopkeeper Who Changed a Village</div>
+
+        <div class="desc-box">
+          <div class="task-desc" id="taskDesc"></div>
+          <div class="desc-footer">
+            <button type="button" class="btn-copy-desc" id="copyDescBtn" onclick="copyDescriptionForAI(event)">📋 Copy</button>
           </div>
         </div>
 
-        <p class="tp-muted">Each user receives a personalized task rotation, and tasks auto-change automatically or right after each submission.</p>
+        <div class="keyword-hints" id="keywordHints"></div>
 
-        <div class="tp-prompt-box" id="tpPromptText">
-          <div class="tp-task-cat" id="tpTaskCat">PERSONALIZED TASK</div>
-          <div id="tpPromptBody">Loading your unique task...</div>
+        <textarea class="story-editor" id="storyInput" oninput="updateWordCounter()" placeholder="Write or paste your English story or blog here within the word limit (under 1,000 words)..."></textarea>
+
+        <div class="editor-stats">
+          <span>Words: <span class="word-badge" id="wordCountText">0 / 100–500 words</span></span>
+          <span id="taskLimitLabel">Payout: <strong>$1.75 USD (490 Rs)</strong></span>
         </div>
 
-        <div class="tp-field" style="margin-bottom:6px;">
-          <textarea class="tp-textarea" id="tpTaskBox" placeholder="Write at least 25 characters here..." oninput="updateTaskCounters()"></textarea>
+        <button class="btn-verify" id="submitVerifyBtn" onclick="verifyAndSubmitTask()">Verify & Submit (+$1.75 USD (490 Rs))</button>
+        <div class="verify-box" id="verifyStatusBox"></div>
+      </div>
+
+      <div class="up-next">
+        <div class="up-next-title">Next Client Topics in Queue</div>
+        <div id="upcomingList"></div>
+      </div>
+
+      <div class="history-box">
+        <div class="up-next-title">Verified Earnings History</div>
+        <div id="historyList">
+          <div style="font-size:12px; color:#64748b;">No tasks completed yet. Write and verify your first English story/blog above to earn!</div>
         </div>
+      </div>
+    </div>
+  </div>
 
-        <div class="tp-meta-bar">
-          <span>Characters: <strong id="tpCharCount" style="color:#e2e8f0;">0</strong> (Min 25)</span>
-          <span>Words: <strong id="tpWordCount" style="color:#e2e8f0;">0</strong></span>
-        </div>
+  <!-- Withdraw Modal -->
+  <div class="modal-bg" id="withdrawModal">
+    <div class="modal-box">
+      <button class="modal-close" onclick="closeWithdrawModal()">✕</button>
+      <h3 style="margin-bottom:4px;">Withdraw Pakistani Rupees</h3>
+      <p style="font-size:12px; color:#94a3b8; margin-bottom:14px;">Choose PayPal or Easy Wallet. Minimum withdrawal is 500 Rs.</p>
 
-        <div class="tp-row-actions">
-          <button type="button" class="tp-btn" id="tpSubmitTaskBtn" onclick="submitWritingTask()">Submit Task (+875 Rs)</button>
-          <button type="button" class="tp-btn tp-btn-ghost" onclick="clearTaskDraft()">Clear</button>
-        </div>
-
-        <div class="tp-alert-ok" id="tpTaskOk" style="margin-top:12px;"></div>
-        <div class="tp-alert-err" id="tpTaskErr" style="margin-top:12px;"></div>
-
-        <div class="tp-rules-list">
-          <div>• Each user gets a unique task sequence based on their account number so different users see different tasks.</div>
-          <div>• Tasks automatically change after every submission or on the 25-second auto-change cycle (you can pause or switch anytime).</div>
-          <div>• Minimum 25 characters required per submission; each completed task adds +875 Rs to TaskPay balance.</div>
-          <div>• Withdrawals require at least 500 Rs and must match the same 11-digit number registered on Easy Wallet.</div>
+      <div class="field">
+        <label>Select Withdraw Option</label>
+        <div class="wd-method-grid">
+          <button type="button" class="wd-method-btn" id="btnWdPayPal" onclick="selectWdOption('PayPal')">PayPal</button>
+          <button type="button" class="wd-method-btn" id="btnWdEasyWallet" onclick="selectWdOption('Easy Wallet')">Easy Wallet</button>
         </div>
       </div>
 
-      <!-- Activity & Payout History -->
-      <div class="tp-card">
-        <h2>Task & Withdrawal History</h2>
-        <p class="tp-muted">Recent task earnings and Easy Wallet withdrawals on this account.</p>
-        <div id="tpHistoryList">
-          <div style="font-size:13px; color:#64748b;">No history records yet.</div>
+      <div class="msg-error" id="wdMsg"></div>
+
+      <div id="ewWithdrawFields" style="display:none;">
+        <div class="field">
+          <label>Easy Wallet Number (11 digits, 03XXXXXXXXX)</label>
+          <div class="phone-wrap">
+            <span class="phone-prefix">📱 PK</span>
+            <input type="tel" id="wdAccount" value="03" placeholder="03001234567" maxlength="11" oninput="enforcePakistaniPhoneInput(this)" />
+          </div>
         </div>
+        <div class="field">
+          <label>Amount (Minimum 500 Rs)</label>
+          <input type="number" class="std-input" id="wdAmount" min="500" step="1" placeholder="Minimum 500 Rs" />
+        </div>
+        <button class="btn-main" id="wdSubmitBtn" onclick="submitWithdraw()">Verify & Withdraw to Easy Wallet</button>
       </div>
-    </section>
-  </main>
+    </div>
+  </div>
 
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-app.js";
-    import { getFirestore, doc, getDoc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-firestore.js";
+    import { getFirestore, doc, getDoc, setDoc } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-firestore.js";
 
     const firebaseConfig = {
       apiKey: "AIzaSyBZsjcSFAoxlFOibkIOBp9OxpUiiHOYGco",
@@ -345,439 +380,820 @@
     const app = initializeApp(firebaseConfig);
     const db = getFirestore(app);
 
-    const MIN_WITHDRAW = 500;
-    const TASK_REWARD = 875;
-    const AUTO_INTERVAL_SEC = 25;
-    const SESSION_KEY = "taskpay_session_phone";
+    const MIN_REWARD_RS = 310;
+    const MAX_REWARD_RS = 875;
+    const MIN_WITHDRAW_RS = 500;
 
-    const TASK_BANK = [
-      { cat: "Digital Finance", prompt: "Explain how instant mobile wallets simplify everyday bill payments and peer-to-peer transfers." },
-      { cat: "Customer Support", prompt: "Write a polite, clear response helping a new user understand minimum withdrawal rules and account matching." },
-      { cat: "Productivity", prompt: "Describe two practical habits that help remote writers stay consistent and avoid distractions." },
-      { cat: "E-Commerce", prompt: "Share three tips a small online store can use to build trust with first-time buyers." },
-      { cat: "Communication", prompt: "Write a short message explaining why accurate account details prevent payout delays." },
-      { cat: "Content Writing", prompt: "Summarize how clear headings and short paragraphs make online articles easier to read on mobile phones." },
-      { cat: "Goal Setting", prompt: "Explain how breaking a weekly target into small daily tasks makes completion more reliable." },
-      { cat: "Service Quality", prompt: "Describe what makes a digital service feel fast, transparent, and dependable to regular users." },
-      { cat: "Teamwork", prompt: "Write a short note on why clear handoffs and status updates matter when multiple people handle orders." },
-      { cat: "Problem Solving", prompt: "Explain how checking input details before submitting saves time and prevents common mistakes." },
-      { cat: "User Experience", prompt: "Describe why clean navigation and clear status messages improve mobile app usability." },
-      { cat: "Financial Habits", prompt: "Write a few sentences on tracking daily earnings and expenses before making larger commitments." }
+    const CLIENT_PROFILES = [
+      { country: "USA", flag: "🇺🇸", code: "USD", symbol: "$", rate: 280 },
+      { country: "UK", flag: "🇬🇧", code: "GBP", symbol: "£", rate: 355 },
+      { country: "Canada", flag: "🇨🇦", code: "CAD", symbol: "$", rate: 205 },
+      { country: "Australia", flag: "🇦🇺", code: "AUD", symbol: "$", rate: 185 }
     ];
 
-    let currentUserPhone = null;
-    let unsubTaskUser = null;
-    let autoTimer = null;
-    let autoEnabled = true;
-    let autoShift = 0;
+    const PAYOUT_TIERS = [
+      { label: "Short", minWords: 100, maxWords: 400, minRs: 310, maxRs: 420 },
+      { label: "Standard", minWords: 100, maxWords: 500, minRs: 430, maxRs: 560 },
+      { label: "Medium", minWords: 150, maxWords: 700, minRs: 570, maxRs: 710 },
+      { label: "Detailed", minWords: 250, maxWords: 1000, minRs: 720, maxRs: 875 }
+    ];
 
-    let taskUser = {
-      phone: "",
-      password: "",
-      balance: 0,
-      completedCount: 0,
-      taskIndex: 0,
-      history: []
-    };
+    const STORY_SEEDS = [
+      ["The Honest Shopkeeper Who Changed a Village", "a poor but honest shopkeeper in a small town returns a lost bag of money to a wealthy stranger and transforms his community", ["honest", "shopkeeper", "village", "town", "money", "stranger"]],
+      ["Lost in the Snowy Mountains", "a young hiker gets caught in a sudden mountain snowstorm, builds shelter for the night, and is safely rescued at dawn", ["mountain", "snow", "storm", "lost", "hiker", "rescue"]],
+      ["From Failure to Building a Successful Business", "a young entrepreneur whose first small business fails learns from mistakes, works persistently, and builds a thriving company", ["business", "failure", "success", "company", "work", "dream"]],
+      ["The Midnight Train to Nowhere", "a traveler boards a late-night train during heavy rain and meets an elderly mentor whose advice changes their life path", ["train", "night", "traveler", "rain", "journey", "advice"]],
+      ["The Lighthouse Keeper's Promise", "a dedicated lighthouse keeper guides a struggling fishing boat safely to shore through thick fog and rough waves", ["lighthouse", "sea", "boat", "fog", "waves", "shore"]],
+      ["A Second Chance at Championship Finals", "an athlete who missed a winning shot the previous year trains harder and stays calm during the final match", ["athlete", "match", "team", "training", "game", "win"]],
+      ["The Forgotten Library in the Old Quarter", "a curious student restores an old neighborhood library and turns it into a lively reading hub for local youth", ["library", "books", "reading", "students", "community", "learn"]],
+      ["Surviving a Desert Sandstorm", "two desert guides navigate a sudden sandstorm using compass bearings and reach an oasis before nightfall", ["desert", "sandstorm", "guide", "oasis", "journey", "water"]],
+      ["The Baker Who Shared Every Loaf", "a neighborhood baker shares unsold bread with working families every evening and earns lasting goodwill across the city", ["baker", "bread", "family", "city", "kindness", "people"]],
+      ["The Clockmaker's Final Lesson", "an aging clockmaker teaches an impatient apprentice why patience and precision matter more than speed", ["clockmaker", "time", "patience", "watch", "learn", "craft"]],
+      ["A Letter Delivered Twenty Years Late", "a postman tracks down the rightful recipient of an old letter and reunites long-separated childhood friends", ["letter", "friends", "years", "story", "family", "memory"]],
+      ["The Rooftop Garden Above the Noise", "a stressed office worker grows vegetables and herbs on a city rooftop to find peace and purpose", ["garden", "city", "plants", "peace", "work", "nature"]],
+      ["The Night the Power Went Out", "a neighborhood comes together during a citywide blackout to share food, stories, and lanterns", ["night", "power", "neighbors", "light", "city", "together"]],
+      ["The Young Inventor of the Solar Pump", "a teenager builds a low-cost solar water pump to help local farmers irrigate dry fields", ["solar", "water", "invention", "farmers", "fields", "smart"]],
+      ["Crossing the River Before Sunrise", "a courier crosses a fast-flowing river at first light to deliver urgent medical supplies to a remote clinic", ["river", "morning", "supplies", "bridge", "journey", "help"]],
+      ["The Musician Who Played on Empty Streets", "a street violinist keeps practicing every evening until a music producer notices their dedication", ["music", "street", "violin", "practice", "dream", "stage"]],
+      ["The Old Boatbuilder's Apprentice", "a young apprentice learns traditional wooden boatbuilding and launches their first handcrafted boat on the lake", ["boat", "lake", "wood", "craft", "skill", "water"]],
+      ["The Rescue Dog of Pine Ridge", "a loyal search dog helps rescue hikers after a landslide along a steep forest trail", ["rescue", "forest", "trail", "dog", "hikers", "safe"]],
+      ["Starting Over in a New Country", "a newcomer adapts to a new language, culture, and job market while keeping family values strong", ["country", "culture", "new", "job", "family", "future"]],
+      ["The Painter of Faded Murals", "a street artist restores faded murals across an aging district, bringing color and tourism back to the area", ["artist", "paint", "wall", "color", "town", "art"]],
+      ["The Last Ferry at Dusk", "passengers rushing for the final evening ferry across the bay learn teamwork and calmness under pressure", ["ferry", "bay", "evening", "passengers", "boat", "time"]],
+      ["The Botanist's Rare Seed Discovery", "a field botanist protects a hardy drought-resistant plant species that could help dry farmland", ["plant", "seeds", "field", "nature", "research", "growth"]],
+      ["The Chef Who Reinvented Family Recipes", "a young chef combines traditional home recipes with modern techniques to open a popular local eatery", ["chef", "food", "recipe", "kitchen", "family", "business"]],
+      ["The Night Watchman at the Museum", "a quiet night watchman discovers a hidden journal that reveals the history behind an ancient exhibit", ["museum", "history", "night", "journal", "discovery", "past"]],
+      ["Climbing the Peak After Rain", "a mountaineer reaches a high ridge right after monsoon rain clears the valley below", ["mountain", "rain", "valley", "climb", "view", "peak"]],
+      ["The Teacher Who Never Gave Up", "a dedicated teacher helps struggling students build confidence through practical examples and patience", ["teacher", "students", "school", "learn", "confidence", "support"]],
+      ["The Mechanic Who Fixed the Impossible Engine", "a skilled mechanic diagnoses a stubborn engine fault that other workshops could not solve", ["engine", "mechanic", "repair", "workshop", "skill", "problem"]],
+      ["The Promise Made at the Train Station", "two siblings keep a promise made years earlier to meet at the central station on a specific date", ["station", "promise", "family", "travel", "time", "meet"]],
+      ["The Potter at the Edge of Town", "a traditional potter shapes clay vessels by hand and builds an online craft store for global buyers", ["clay", "craft", "town", "store", "work", "art"]],
+      ["Surviving a Winter Cabin Blackout", "friends staying in a winter cabin conserve firewood, rations, and energy until morning repair crews arrive", ["winter", "cabin", "cold", "fire", "friends", "morning"]],
+      ["The Photographer Who Captured Quiet Moments", "a documentary photographer focuses on everyday working people rather than staged scenes to tell authentic stories", ["photo", "camera", "people", "stories", "work", "moment"]],
+      ["The Runner Who Finished Without Shoes", "a determined runner refuses to quit a local race after a strap breaks halfway through the course", ["runner", "race", "finish", "effort", "track", "strength"]],
+      ["The Beekeeper of Green Valley", "a beekeeper protects local honeybee colonies and produces pure honey while supporting nearby orchards", ["bees", "honey", "valley", "nature", "orchard", "care"]],
+      ["The Architect of the Community Bridge", "a civil engineer designs a safe footbridge connecting two sides of a valley cut off during heavy rains", ["bridge", "valley", "design", "engineer", "rain", "people"]],
+      ["The Bookseller Who Knew Every Reader", "an independent bookseller recommends life-changing books tailored to each visitor's personal goals", ["books", "reader", "store", "people", "reading", "advice"]],
+      ["The Sailor Who Read the Sky", "a coastal sailor watches cloud formations and wind shifts to avoid rough weather ahead", ["sailor", "sky", "wind", "sea", "weather", "boat"]],
+      ["The Tailor Who Sewed a New Beginning", "a skilled tailor turns fabric scraps into reusable bags and launches a sustainable local brand", ["tailor", "fabric", "brand", "work", "bags", "business"]],
+      ["The Stargazer on the Hilltop", "a young astronomy enthusiast tracks planets and meteor showers from a quiet hilltop every clear night", ["stars", "night", "sky", "hill", "science", "space"]],
+      ["The Farmer Who Switched to Drip Irrigation", "a farmer adopts water-saving irrigation and grows healthier crops using less water during hot months", ["farmer", "water", "crops", "soil", "irrigation", "growth"]],
+      ["The Journalist Who Verified the Facts", "a young reporter checks primary sources carefully before publishing a story during a fast-moving local event", ["news", "facts", "report", "story", "truth", "media"]],
+      ["The Carpenter Who Built the School Desks", "a local carpenter donates handcrafted desks and benches to a rural school with limited funding", ["wood", "school", "desks", "students", "help", "craft"]],
+      ["The Diver Who Cleared the Harbor", "a commercial diver removes tangled fishing nets and debris from a busy harbor channel", ["harbor", "water", "diver", "clean", "boat", "sea"]],
+      ["The Weaver of Traditional Shawls", "a master weaver preserves traditional pattern weaving while training younger artisans in the village", ["weaving", "village", "tradition", "skill", "cloth", "work"]],
+      ["The Pharmacist Who Stayed Open Late", "a caring local pharmacist helps families find urgent medicine and clear usage instructions after hours", ["medicine", "health", "care", "family", "help", "town"]],
+      ["The Runner-Up Who Became a Coach", "after retiring from competition, a former athlete coaches young beginners to avoid common training mistakes", ["coach", "training", "sports", "young", "team", "learn"]],
+      ["The Watchmaker's Daughter", "a young woman takes over her father's repair shop and modernizes service tracking for loyal customers", ["shop", "customers", "service", "work", "family", "business"]],
+      ["The Guide Through the Misty Forest", "an experienced forest guide leads a group safely along marked trails during dense morning mist", ["forest", "mist", "guide", "trail", "nature", "safe"]],
+      ["The Volunteer Who Organized the Flood Drive", "a local organizer coordinates clean water, clothes, and food packs for families affected by seasonal floods", ["flood", "help", "water", "food", "families", "support"]],
+      ["The Coder Who Built a Local Market App", "a self-taught developer builds a simple ordering tool to help small shopkeepers take local deliveries", ["code", "app", "market", "shop", "digital", "build"]],
+      ["The Gardener of the Hospital Courtyard", "a quiet gardener tends flowers and shade trees outside a hospital to bring calm to patients and staff", ["garden", "flowers", "trees", "calm", "care", "place"]],
+      ["The Trader Who Kept His Word", "a wholesale trader honors an earlier price agreement despite sudden market price spikes", ["trade", "market", "trust", "price", "business", "word"]],
+      ["The Climber Who Turned Back in Time", "a mountain climber decides to turn back before a summit ridge due to shifting weather, proving wisdom over ego", ["climb", "mountain", "weather", "safe", "decision", "ridge"]],
+      ["The Writer Who Kept a Ten-Year Notebook", "a writer turns ten years of daily field notes and observations into a well-received book", ["writer", "notes", "book", "daily", "ideas", "work"]],
+      ["The Baker's Son and the Morning Rush", "learning to wake before dawn and organize prep work helps a young baker handle busy weekend orders", ["morning", "baker", "orders", "work", "kitchen", "time"]],
+      ["The Ranger Who Protected the Ridge", "a wildlife ranger tracks illegal woodcutting and educates nearby villages about forest conservation", ["ranger", "forest", "trees", "village", "protect", "nature"]],
+      ["The Trader's First Overseas Shipment", "a small exporter prepares quality checks and packaging carefully for a first international order", ["export", "order", "quality", "business", "global", "shipping"]],
+      ["The Mechanic Who Built an Electric Cart", "a workshop mechanic converts an old utility cart into a quiet electric carrier for campus deliveries", ["electric", "cart", "mechanic", "build", "work", "battery"]],
+      ["The Student Who Led the Study Group", "a helpful student organizes weekly peer review sessions that lift exam confidence across the class", ["students", "study", "class", "learn", "group", "exam"]],
+      ["The Fisherman Who Shared the Weather Forecast", "a veteran fisherman warns younger boats about incoming storms over marine radio before they set sail", ["fisherman", "storm", "sea", "boats", "weather", "radio"]],
+      ["The Designer Who Simplified Packaging", "a packaging designer creates sturdy, low-waste boxes that protect fragile goods during transit", ["packaging", "design", "boxes", "goods", "shipping", "quality"]],
+      ["The Gardener Who Saved the Old Olive Trees", "pruning, soil care, and timely watering revive decades-old olive trees on a family hillside", ["trees", "soil", "water", "farm", "care", "growth"]],
+      ["The Dispatcher Who Kept Every Route Moving", "a logistics coordinator reroutes delivery vans around highway delays so customers get packages on time", ["delivery", "route", "vans", "time", "logistics", "work"]]
+    ];
 
-    function formatTpPhone(el) {
-      let d = (el.value || "").replace(/\D/g, "");
-      if (d.startsWith("92")) d = "0" + d.slice(2);
-      if (!d.startsWith("03")) {
-        if (d.length === 0 || d === "0") d = "03";
-        else if (d.startsWith("3")) d = "0" + d;
-        else d = "03";
+    const BLOG_SEEDS = [
+      ["How Artificial Intelligence Is Changing Daily Life in 2026", "Artificial Intelligence (AI) helps students, businesses, and professionals in daily work along with its benefits and challenges", ["artificial", "intelligence", "technology", "students", "business", "work"]],
+      ["5 Morning Habits for a Healthy Mind and Strong Body", "simple morning habits like waking up early, drinking water, light exercise, nutritious breakfast, and limiting screen time", ["morning", "health", "exercise", "water", "habits", "mind"]],
+      ["Why Traveling Alone Teaches You More Than Any Classroom", "how solo travel builds confidence, introduces new cultures, and develops practical problem-solving skills", ["travel", "solo", "culture", "confidence", "journey", "people"]],
+      ["Practical Ways to Manage Monthly Expenses on a Tight Budget", "tracking daily spending, separating needs from wants, avoiding impulse buys, and building a small emergency fund", ["budget", "money", "expenses", "saving", "smart", "planning"]],
+      ["How Remote Work Skills Help Students Earn Online Safely", "building communication, writing, research, and time-management skills for legitimate freelance and remote roles", ["remote", "work", "skills", "online", "students", "career"]],
+      ["Effective Study Methods for Retaining Information Faster", "active recall, spaced repetition, short focused study blocks, and summarizing notes in your own words", ["study", "learn", "students", "memory", "focus", "notes"]],
+      ["Simple Diet Adjustments to Boost Daily Energy Levels", "balancing protein, fiber, hydration, and regular meal timings to avoid afternoon energy crashes", ["diet", "energy", "food", "health", "water", "body"]],
+      ["How Small Businesses Can Improve Customer Trust Online", "clear pricing, honest delivery timelines, responsive support, and real customer feedback", ["business", "customer", "trust", "online", "support", "growth"]],
+      ["Digital Security Basics Everyone Should Practice Daily", "strong unique passwords, two-factor authentication, spotting phishing links, and keeping software updated", ["security", "password", "online", "safe", "account", "digital"]],
+      ["Building Consistency When Motivation Feels Low", "creating small daily routines, setting realistic targets, and showing up even on low-energy days", ["consistency", "habits", "routine", "goals", "focus", "progress"]],
+      ["The Role of Sleep Quality in Focus and Productivity", "consistent sleep schedules, cooler dark bedrooms, and reducing late-night screens for sharper daytime focus", ["sleep", "focus", "health", "night", "energy", "mind"]],
+      ["Beginner's Guide to Clear and Persuasive English Writing", "using short sentences, active voice, clear structure, and simple vocabulary that readers easily understand", ["writing", "english", "clear", "readers", "words", "structure"]],
+      ["How to Prepare for Your First Job Interview Confidently", "researching the company, practicing common questions, speaking clearly, and asking thoughtful questions", ["interview", "job", "career", "confidence", "skills", "prepare"]],
+      ["Smart Ways to Reduce Screen Fatigue During Long Workdays", "following the 20-20-20 eye rule, taking short stretching breaks, and adjusting screen brightness", ["screen", "work", "health", "breaks", "focus", "eyes"]],
+      ["Why Financial Literacy Matters for Young Adults", "understanding interest, budgeting, saving, and avoiding high-cost debt early in adulthood", ["money", "financial", "saving", "young", "budget", "future"]],
+      ["How to Organize Your Workspace for Better Concentration", "keeping only essential items on your desk, reducing notifications, and planning top tasks each morning", ["workspace", "focus", "work", "tasks", "morning", "organized"]],
+      ["Healthy Hydration Habits for Hot and Humid Weather", "drinking water steadily throughout the day, adding electrolytes when active, and watching for dehydration signs", ["water", "hydration", "weather", "health", "body", "active"]],
+      ["How to Write Helpful Product Reviews That Shoppers Trust", "mentioning real pros, cons, sizing or performance details, and who the product suits best", ["reviews", "product", "shoppers", "quality", "honest", "details"]],
+      ["Time-Blocking Techniques for Busy Students and Freelancers", "assigning specific time slots to key tasks and protecting deep-work blocks from distractions", ["time", "tasks", "focus", "work", "schedule", "students"]],
+      ["How to Avoid Burnout While Chasing Big Goals", "pacing long projects, taking rest days, setting boundaries, and tracking steady weekly milestones", ["burnout", "goals", "rest", "work", "balance", "steady"]],
+      ["Essential Communication Habits for Remote Teams", "writing clear updates, confirming deadlines early, and keeping messages concise and polite", ["communication", "team", "remote", "work", "clear", "updates"]],
+      ["Ways to Make Reading a Daily Habit in a Busy Schedule", "carrying a book or article for short waiting times and reading a few pages before bed", ["reading", "books", "habit", "daily", "learn", "time"]],
+      ["How to Compare Tools and Software Before Paying", "checking real features, free limits, support quality, and hidden costs before buying a subscription", ["tools", "software", "features", "cost", "review", "choice"]],
+      ["Simple Home Organization Ideas for Small Spaces", "using vertical storage, labeling containers, and decluttering items you no longer use", ["home", "space", "storage", "organized", "simple", "clean"]],
+      ["How to Handle Constructive Criticism Professionally", "listening without interrupting, separating useful feedback from emotion, and applying improvements calmly", ["feedback", "work", "growth", "learn", "calm", "professional"]],
+      ["Top Mistakes Beginners Make When Learning a New Skill", "skipping fundamentals, jumping between tutorials, and avoiding hands-on practice", ["skill", "learn", "beginners", "practice", "mistakes", "guide"]],
+      ["How to Plan a Low-Cost Weekend Trip Nearby", "choosing nearby destinations, booking early, packing light, and setting a clear travel budget", ["trip", "travel", "budget", "weekend", "plan", "place"]],
+      ["Why Clear Terms and Policies Build Better Client Relationships", "stating deliverables, revisions, timelines, and payment rules upfront to prevent misunderstandings", ["client", "work", "terms", "clear", "trust", "project"]],
+      ["How to Stay Calm During High-Pressure Deadlines", "breaking big tasks into smaller steps, prioritizing essentials, and taking deep breaths", ["deadlines", "calm", "work", "tasks", "pressure", "focus"]],
+      ["Practical Ways to Cut Unnecessary Subscriptions", "reviewing recurring charges monthly and canceling services you rarely use", ["subscriptions", "money", "budget", "saving", "monthly", "smart"]],
+      ["How to Build Strong Note-Taking Habits in Lectures", "capturing key concepts, examples, and action items rather than copying every word", ["notes", "lectures", "learn", "students", "ideas", "study"]],
+      ["The Benefits of Walking 30 Minutes a Day", "improving circulation, clearing mental clutter, and supporting heart health with a simple daily walk", ["walking", "health", "daily", "body", "mind", "exercise"]],
+      ["How to Structure an Engaging How-To Guide", "starting with a clear outcome, listing prerequisites, and writing numbered step-by-step instructions", ["guide", "steps", "clear", "readers", "help", "write"]],
+      ["Smart Habits for Safer Online Shopping", "using trusted payment methods, checking seller ratings, and verifying return policies before ordering", ["shopping", "online", "safe", "seller", "payment", "order"]],
+      ["How to Keep a Project Moving When You Feel Stuck", "starting with the easiest subtask, asking targeted questions, or sketching a rough outline", ["project", "stuck", "tasks", "progress", "start", "work"]],
+      ["Why Curiosity Is One of the Best Career Assets", "asking how things work, testing new ideas, and staying open to continuous learning", ["curiosity", "career", "learn", "ideas", "growth", "work"]],
+      ["How to Create a Simple Weekly Meal Plan", "planning meals around affordable staples, checking pantry stock first, and shopping with a list", ["meal", "food", "plan", "weekly", "budget", "kitchen"]],
+      ["Effective Ways to Beat Procrastination Without Guilt", "using a five-minute starting rule, removing phone distractions, and rewarding completed blocks", ["procrastination", "focus", "tasks", "start", "habits", "work"]],
+      ["How to Present Data and Ideas Clearly to Clients", "highlighting key takeaways first, using clean comparisons, and backing claims with clear numbers", ["clients", "ideas", "clear", "data", "present", "work"]],
+      ["Beginner Tips for Growing Healthy Indoor and Balcony Plants", "matching sunlight to plant needs, avoiding overwatering, and checking soil drainage", ["plants", "soil", "water", "sunlight", "care", "grow"]],
+      ["How to Review Your Own Writing Before Submitting", "reading aloud to catch awkward phrasing, checking word counts, and fixing grammar or clarity issues", ["writing", "review", "words", "grammar", "clear", "check"]],
+      ["Building Better Teamwork Across Different Time Zones", "scheduling overlapping check-ins fairly and documenting decisions in written notes", ["team", "time", "work", "notes", "remote", "plan"]],
+      ["Simple Ways to Reduce Everyday Household Waste", "reusing containers, repairing items when possible, and buying durable essentials", ["waste", "reusable", "home", "simple", "environment", "care"]],
+      ["How to Turn Everyday Experiences Into Engaging Stories", "focusing on specific details, real emotions, a turning point, and a clear lesson learned", ["stories", "writing", "experience", "details", "lesson", "readers"]],
+      ["Smart Checklist Before Launching Any New Website or Page", "testing mobile layout, checking buttons and links, verifying forms, and reviewing loading speed", ["website", "mobile", "test", "launch", "links", "speed"]],
+      ["How to Maintain Focus While Working From Home", "setting clear work hours, letting family know when you are busy, and taking real breaks", ["home", "work", "focus", "hours", "breaks", "routine"]],
+      ["Why Listening Carefully Improves Leadership and Sales", "understanding the other person's real problem before offering solutions or recommendations", ["listening", "problem", "solutions", "people", "work", "trust"]],
+      ["How to Stay Consistent With Fitness at Home", "keeping workouts short and realistic, tracking weekly sessions, and focusing on steady improvement", ["fitness", "home", "exercise", "weekly", "consistent", "health"]],
+      ["Practical Ways to Improve English Vocabulary Naturally", "learning new words in context, using them in sentences, and reading varied English articles", ["vocabulary", "english", "words", "reading", "learn", "sentences"]],
+      ["How to Plan Ahead for Seasonal Price Changes", "buying non-perishable essentials at fair prices before peak demand pushes costs up", ["prices", "seasonal", "budget", "plan", "buying", "smart"]],
+      ["Making Meetings Shorter and More Actionable", "setting a clear agenda beforehand, sticking to key decisions, and ending with clear next steps", ["meetings", "agenda", "decisions", "work", "time", "steps"]],
+      ["How to Create a Calm Evening Wind-Down Routine", "dimming bright lights, stepping away from work chats, and preparing tomorrow's checklist", ["evening", "routine", "calm", "sleep", "work", "night"]],
+      ["Why Simple Explanations Win in Technical Topics", "using everyday analogies and avoiding unnecessary jargon so ordinary readers grasp the idea quickly", ["technical", "simple", "readers", "ideas", "clear", "explain"]],
+      ["How to Track Personal Milestones Without Getting Overwhelmed", "keeping a simple monthly log of completed tasks, learned skills, and key wins", ["milestones", "tasks", "skills", "progress", "monthly", "goals"]],
+      ["Essential Habits for Reliable Freelance Delivery", "communicating early if delays happen, meeting agreed specs, and delivering clean work on time", ["freelance", "delivery", "work", "time", "quality", "client"]],
+      ["How to Refresh Your Mind After a Long Week", "spending time outdoors, disconnecting from screens, and enjoying a hobby unrelated to work", ["mind", "week", "outdoors", "hobby", "rest", "refresh"]],
+      ["Smart Ways to Teach Kids Good Money Habits", "using clear jars or envelopes for spending, saving, and sharing, and explaining value simply", ["money", "saving", "kids", "learn", "value", "habits"]],
+      ["How to Write Catchy Yet Honest Headlines for Blogs", "promising clear value without clickbait so readers stay through the entire article", ["headlines", "blogs", "readers", "clear", "value", "article"]],
+      ["Building Resilience After a Setback at Work or School", "reviewing what went wrong objectively, adjusting your approach, and taking the next practical step", ["setback", "work", "school", "learn", "steps", "growth"]],
+      ["How to Keep Digital Files and Notes Easy to Find", "using consistent folder names, clear dates, and clean titles for documents and drafts", ["files", "notes", "folders", "organized", "work", "search"]],
+      ["Why Small Daily Improvements Compound Over a Year", "improving just a little each week in writing, fitness, or skills leads to major long-term results", ["improvements", "daily", "year", "skills", "growth", "steady"]],
+      ["How to Prepare a Clear Summary From Long Information", "extracting main points, key numbers, and essential conclusions in concise paragraphs", ["summary", "information", "clear", "points", "concise", "read"]]
+    ];
+
+    function clampRewardRs(rs) {
+      return Math.max(MIN_REWARD_RS, Math.min(MAX_REWARD_RS, rs));
+    }
+
+    function computeRewardForTierAndClient(tier, client, seedIndex, cycle) {
+      const lowRs = Math.max(MIN_REWARD_RS, tier.minRs);
+      const highRs = Math.min(MAX_REWARD_RS, tier.maxRs);
+
+      const minForeign = Math.ceil((lowRs / client.rate) * 4) / 4;
+      const maxForeign = Math.floor((highRs / client.rate) * 4) / 4;
+
+      let chosenForeign = minForeign;
+      if (maxForeign >= minForeign) {
+        const countQuarters = Math.round((maxForeign - minForeign) * 4) + 1;
+        const offset = (seedIndex * 3 + cycle) % countQuarters;
+        chosenForeign = minForeign + (offset * 0.25);
       }
-      el.value = d.slice(0, 11);
-    }
 
-    function isValidPkNumber(v) {
-      return /^03\d{9}$/.test((v || "").trim());
-    }
+      const rawRs = Math.round((chosenForeign * client.rate) / 5) * 5;
+      const rewardRs = clampRewardRs(rawRs);
 
-    // Deterministic per-user seed so each user gets a different task sequence
-    function getUserSeed(phone) {
-      const str = String(phone || "03000000000");
-      let hash = 0;
-      for (let i = 0; i < str.length; i++) {
-        hash = (hash * 31 + str.charCodeAt(i)) % 1000003;
-      }
-      return hash;
-    }
-
-    function getActiveTaskItem() {
-      const seed = getUserSeed(taskUser.phone || currentUserPhone);
-      const step = Number(taskUser.taskIndex || 0) + Number(autoShift || 0);
-      const idx = (seed + step) % TASK_BANK.length;
       return {
-        item: TASK_BANK[idx],
-        slotNumber: Number(taskUser.completedCount || 0) + Number(autoShift || 0) + 1
+        foreignReward: `${client.symbol}${chosenForeign.toFixed(2)} ${client.code}`,
+        rewardRs
       };
     }
 
-    function renderActivePrompt() {
-      const { item, slotNumber } = getActiveTaskItem();
-      document.getElementById("tpTaskCat").textContent = `${item.cat} • User Task #${slotNumber}`;
-      document.getElementById("tpPromptBody").textContent = item.prompt;
-    }
+    function buildWritingTasks() {
+      const tasks = [];
+      let idCounter = 1;
 
-    function startAutoCycleTimer() {
-      if (autoTimer) {
-        clearInterval(autoTimer);
-        autoTimer = null;
-      }
-      if (!autoEnabled || !currentUserPhone) return;
-      autoTimer = setInterval(() => {
-        const draft = (document.getElementById("tpTaskBox")?.value || "").trim();
-        // Auto-change task smoothly when user hasn't typed a long draft yet
-        if (draft.length < 15) {
-          autoShift += 1;
-          renderActivePrompt();
+      for (let cycle = 0; cycle < 4; cycle++) {
+        for (let i = 0; i < STORY_SEEDS.length; i++) {
+          const [baseTitle, promptIdea, keywords] = STORY_SEEDS[i];
+          const client = CLIENT_PROFILES[(idCounter - 1) % CLIENT_PROFILES.length];
+          const tier = PAYOUT_TIERS[(idCounter + cycle) % PAYOUT_TIERS.length];
+          const payout = computeRewardForTierAndClient(tier, client, i, cycle);
+
+          const angleSuffix = cycle === 0 ? "" : cycle === 1 ? " (Lessons Learned)" : cycle === 2 ? " (Turning Point)" : " (Long-Term Impact)";
+          tasks.push({
+            id: `w${idCounter}`,
+            typeLabel: "story",
+            foreignReward: payout.foreignReward,
+            rewardRs: payout.rewardRs,
+            client: `${client.flag} ${client.country} Client • ${tier.label} Story`,
+            title: `Story: ${baseTitle}${angleSuffix}`,
+            baseDesc: `Write a ${tier.label.toLowerCase()} English story about how ${promptIdea}.`,
+            minWords: tier.minWords,
+            maxWords: tier.maxWords,
+            keywords,
+            minMatches: 2
+          });
+          idCounter++;
         }
-      }, AUTO_INTERVAL_SEC * 1000);
+
+        for (let i = 0; i < BLOG_SEEDS.length; i++) {
+          const [baseTitle, promptIdea, keywords] = BLOG_SEEDS[i];
+          const client = CLIENT_PROFILES[(idCounter - 1) % CLIENT_PROFILES.length];
+          const tier = PAYOUT_TIERS[(idCounter + cycle + 1) % PAYOUT_TIERS.length];
+          const payout = computeRewardForTierAndClient(tier, client, i, cycle);
+
+          const angleSuffix = cycle === 0 ? "" : cycle === 1 ? " (Practical Guide)" : cycle === 2 ? " (Key Tips)" : " (Complete Overview)";
+          tasks.push({
+            id: `w${idCounter}`,
+            typeLabel: "blog",
+            foreignReward: payout.foreignReward,
+            rewardRs: payout.rewardRs,
+            client: `${client.flag} ${client.country} Client • ${tier.label} Blog`,
+            title: `Blog: ${baseTitle}${angleSuffix}`,
+            baseDesc: `Write a ${tier.label.toLowerCase()} English blog post covering ${promptIdea}.`,
+            minWords: tier.minWords,
+            maxWords: tier.maxWords,
+            keywords,
+            minMatches: 2
+          });
+          idCounter++;
+        }
+      }
+
+      return tasks;
     }
 
-    window.toggleAutoCycle = function() {
-      autoEnabled = !autoEnabled;
-      document.getElementById("tpAutoStatus").textContent = autoEnabled
-        ? `Auto-Change: ON (${AUTO_INTERVAL_SEC}s)`
-        : "Auto-Change: PAUSED";
-      document.getElementById("tpAutoToggleBtn").textContent = autoEnabled ? "Pause Auto" : "Resume Auto";
-      startAutoCycleTimer();
-    };
+    const BASE_WRITING_TASKS = buildWritingTasks();
 
-    window.autoChangeTaskNow = function() {
-      autoShift += 1;
-      renderActivePrompt();
-    };
-
-    window.formatTpPhone = formatTpPhone;
-
-    window.updateTaskCounters = function() {
-      const txt = document.getElementById("tpTaskBox").value || "";
-      const words = txt.trim() ? txt.trim().split(/\s+/).length : 0;
-      document.getElementById("tpCharCount").textContent = String(txt.length);
-      document.getElementById("tpWordCount").textContent = String(words);
-    };
-
-    window.clearTaskDraft = function() {
-      document.getElementById("tpTaskBox").value = "";
-      updateTaskCounters();
-    };
-
-    function showWithdrawErr(msg) {
-      document.getElementById("tpWithdrawOk").style.display = "none";
-      const e = document.getElementById("tpWithdrawErr");
-      e.textContent = msg;
-      e.style.display = "block";
+    function hashPhoneSeed(phoneStr) {
+      let h = 2166136261;
+      for (let i = 0; i < phoneStr.length; i++) {
+        h ^= phoneStr.charCodeAt(i);
+        h = Math.imul(h, 16777619);
+      }
+      return h >>> 0;
     }
 
-    function showWithdrawOk(msg) {
-      document.getElementById("tpWithdrawErr").style.display = "none";
-      const o = document.getElementById("tpWithdrawOk");
-      o.textContent = msg;
-      o.style.display = "block";
+    function getUserTaskList(phoneStr) {
+      const list = BASE_WRITING_TASKS.slice();
+      let seed = hashPhoneSeed(phoneStr || "03000000000") || 1;
+      for (let i = list.length - 1; i > 0; i--) {
+        seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
+        const j = seed % (i + 1);
+        const tmp = list[i];
+        list[i] = list[j];
+        list[j] = tmp;
+      }
+      return list;
     }
 
-    function clearWithdrawAlerts() {
-      document.getElementById("tpWithdrawErr").style.display = "none";
-      document.getElementById("tpWithdrawOk").style.display = "none";
+    let authMode = 'signup';
+    let currentPhone = null;
+    let activeUserTasks = BASE_WRITING_TASKS;
+    let userData = { name: '', phone: '', password: '', balance: 0, completedCount: 0, taskIndex: 0, history: [] };
+    let toastTimer = null;
+
+    function enforcePakistaniPhoneInput(inputEl) {
+      let digits = (inputEl.value || '').replace(/\D/g, '');
+      if (digits.startsWith('92')) {
+        digits = '0' + digits.slice(2);
+      }
+      if (!digits.startsWith('03')) {
+        if (digits.length === 0 || digits === '0') {
+          digits = '03';
+        } else if (digits.startsWith('3')) {
+          digits = '0' + digits;
+        } else {
+          digits = '03';
+        }
+      }
+      inputEl.value = digits.slice(0, 11);
     }
 
-    window.toggleWithdrawPanel = function() {
-      clearWithdrawAlerts();
-      const p = document.getElementById("tpWithdrawPanel");
-      p.style.display = p.style.display === "none" ? "block" : "none";
-      if (p.style.display === "block") {
-        p.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    function isValidPakistaniMobile(val) {
+      return /^03\d{9}$/.test((val || '').trim());
+    }
+
+    function formatRewardLabel(task) {
+      return `${task.foreignReward} (${task.rewardRs} Rs)`;
+    }
+
+    function getFullDescription(task) {
+      return `${task.baseDesc} Keep the ${task.typeLabel} within ${task.maxWords} words (between ${task.minWords} and ${task.maxWords} words, strictly under 1,000 words).`;
+    }
+
+    async function fetchAccountCloud(phone) {
+      const snap = await getDoc(doc(db, "accounts", phone));
+      return snap.exists() ? snap.data() : null;
+    }
+
+    async function saveAccountCloud(phone, dataObj) {
+      await setDoc(doc(db, "accounts", phone), dataObj, { merge: true });
+    }
+
+    window.setAuthMode = function(mode) {
+      authMode = mode;
+      document.getElementById('authError').style.display = 'none';
+      document.getElementById('tabSignup').classList.toggle('active', mode === 'signup');
+      document.getElementById('tabLogin').classList.toggle('active', mode === 'login');
+      document.getElementById('fullNameWrap').style.display = mode === 'signup' ? 'block' : 'none';
+      document.getElementById('authBtn').textContent = mode === 'signup'
+        ? 'Create Account & Start Writing'
+        : 'Log In to My Account';
+      const phoneInput = document.getElementById('phoneInput');
+      if (!phoneInput.value || phoneInput.value.trim() === '') {
+        phoneInput.value = '03';
       }
     };
 
-    window.selectWithdrawChannel = function(channel) {
-      clearWithdrawAlerts();
-      document.getElementById("btnPickPayPal").className =
-        "tp-channel-btn" + (channel === "PayPal" ? " active-pp" : "");
-      document.getElementById("btnPickEasyWallet").className =
-        "tp-channel-btn" + (channel === "Easy Wallet" ? " active-ew" : "");
+    window.enforcePakistaniPhoneInput = enforcePakistaniPhoneInput;
 
-      if (channel === "PayPal") {
-        document.getElementById("ewWithdrawForm").style.display = "none";
-        showWithdrawErr("PayPal is not allowed in this region. Select Easy Wallet for withdraw.");
+    window.handleAuthSubmit = async function() {
+      const name = document.getElementById('userNameInput').value.trim();
+      const phoneInputEl = document.getElementById('phoneInput');
+      enforcePakistaniPhoneInput(phoneInputEl);
+      const cleanPhone = phoneInputEl.value.trim();
+      const password = document.getElementById('passInput').value;
+      const errBox = document.getElementById('authError');
+      const authBtn = document.getElementById('authBtn');
+
+      errBox.style.display = 'none';
+
+      if (!isValidPakistaniMobile(cleanPhone)) {
+        errBox.textContent = 'Please enter a valid 11-digit Pakistani mobile number starting with 03 (03 followed by 9 digits, e.g. 03001234567).';
+        errBox.style.display = 'block';
+        return;
+      }
+      if (!password || password.length < 6) {
+        errBox.textContent = 'Password must be at least 6 characters.';
+        errBox.style.display = 'block';
         return;
       }
 
-      document.getElementById("ewWithdrawForm").style.display = "block";
-      const targetEl = document.getElementById("ewTargetPhone");
-      if (!targetEl.value || targetEl.value === "03") {
-        targetEl.value = currentUserPhone || "03";
-      }
-    };
-
-    function renderTaskUI(data) {
-      taskUser = {
-        phone: data.phone || currentUserPhone,
-        password: data.password || "",
-        balance: Number(data.balance || 0),
-        completedCount: Number(data.completedCount || 0),
-        taskIndex: Number(data.taskIndex || 0),
-        history: Array.isArray(data.history) ? data.history : []
-      };
-
-      const balStr = `${taskUser.balance.toLocaleString()} Rs`;
-      document.getElementById("tpBalText").textContent = balStr;
-      document.getElementById("tpCompletedText").textContent = String(taskUser.completedCount);
-      document.getElementById("tpUserPhone").textContent = taskUser.phone;
-
-      const chip = document.getElementById("tpNavBalChip");
-      if (chip) chip.textContent = balStr;
-
-      renderActivePrompt();
-
-      const histEl = document.getElementById("tpHistoryList");
-      if (!taskUser.history.length) {
-        histEl.innerHTML = `<div style="font-size:13px; color:#64748b;">No history records yet.</div>`;
-      } else {
-        histEl.innerHTML = taskUser.history.slice().reverse().slice(0, 12).map((item) => {
-          const credit = item.type === "credit";
-          return `
-            <div class="tp-log-row">
-              <div>
-                <div class="tp-log-title">${item.title}</div>
-                <div class="tp-log-sub">${item.detail || ""} • ${item.time || ""}</div>
-              </div>
-              <div class="${credit ? "tp-amt-pos" : "tp-amt-neg"}">${credit ? "+" : "-"}${Number(item.amount || 0).toLocaleString()} Rs</div>
-            </div>
-          `;
-        }).join("");
-      }
-    }
-
-    async function startTaskSession(phone, data) {
-      currentUserPhone = phone;
-      autoShift = 0;
-      try { localStorage.setItem(SESSION_KEY, phone); } catch (_) {}
-      document.getElementById("tpAuthCard").style.display = "none";
-      document.getElementById("tpMainSection").style.display = "block";
-      document.getElementById("tpNavRight").innerHTML = `
-        <span class="tp-bal-pill" id="tpNavBalChip">0 Rs</span>
-        <button type="button" class="tp-logout-btn" onclick="tpLogout()">Log Out</button>
-      `;
-      renderTaskUI(data);
-      updateTaskCounters();
-      startAutoCycleTimer();
-
-      if (unsubTaskUser) {
-        unsubTaskUser();
-        unsubTaskUser = null;
-      }
-      unsubTaskUser = onSnapshot(doc(db, "accounts", phone), (snap) => {
-        if (snap.exists()) renderTaskUI(snap.data());
-      });
-    }
-
-    window.tpAuth = async function(mode) {
-      const pEl = document.getElementById("tpPhoneInput");
-      formatTpPhone(pEl);
-      const phone = pEl.value.trim();
-      const pass = document.getElementById("tpPassInput").value;
-      const errEl = document.getElementById("tpAuthErr");
-      errEl.style.display = "none";
-
-      if (!isValidPkNumber(phone)) {
-        errEl.textContent = "Enter a valid 11-digit number starting with 03.";
-        errEl.style.display = "block";
-        return;
-      }
-      if (!pass || pass.length < 6) {
-        errEl.textContent = "Password must be at least 6 characters.";
-        errEl.style.display = "block";
-        return;
-      }
+      authBtn.disabled = true;
+      const origLabel = authBtn.textContent;
+      authBtn.textContent = 'Syncing with Cloud...';
 
       try {
-        const ref = doc(db, "accounts", phone);
-        const snap = await getDoc(ref);
+        const existing = await fetchAccountCloud(cleanPhone);
 
-        if (mode === "signup") {
-          if (snap.exists()) {
-            errEl.textContent = "Number already registered. Please Log In.";
-            errEl.style.display = "block";
+        if (authMode === 'signup') {
+          if (!name) {
+            errBox.textContent = 'Please enter your name.';
+            errBox.style.display = 'block';
             return;
           }
-          const fresh = {
-            phone,
-            password: pass,
+          if (existing) {
+            errBox.textContent = 'This mobile number is already registered on cloud. Tap "Log In" above.';
+            errBox.style.display = 'block';
+            return;
+          }
+          const newAccount = {
+            name: name,
+            phone: cleanPhone,
+            password: password,
             balance: 0,
             completedCount: 0,
             taskIndex: 0,
             history: []
           };
-          await setDoc(ref, fresh);
-          await startTaskSession(phone, fresh);
+          await saveAccountCloud(cleanPhone, newAccount);
+          loginWithPhone(cleanPhone, newAccount);
         } else {
-          if (!snap.exists() || snap.data().password !== pass) {
-            errEl.textContent = "Invalid mobile number or password.";
-            errEl.style.display = "block";
+          if (!existing || existing.password !== password) {
+            errBox.textContent = 'Mobile number not found or incorrect password.';
+            errBox.style.display = 'block';
             return;
           }
-          await startTaskSession(phone, snap.data());
+          loginWithPhone(cleanPhone, existing);
         }
-      } catch (e) {
-        errEl.textContent = "Error: " + (e.message || "Permission denied.");
-        errEl.style.display = "block";
+      } catch (err) {
+        errBox.textContent = 'Cloud connection error: ' + (err.message || 'Check Firestore database & rules.');
+        errBox.style.display = 'block';
+      } finally {
+        authBtn.disabled = false;
+        authBtn.textContent = origLabel;
       }
     };
 
-    window.submitWritingTask = async function() {
-      if (!currentUserPhone) return;
-      const box = document.getElementById("tpTaskBox");
-      const okEl = document.getElementById("tpTaskOk");
-      const errEl = document.getElementById("tpTaskErr");
-      okEl.style.display = "none";
-      errEl.style.display = "none";
+    function loginWithPhone(cleanPhone, accObj) {
+      currentPhone = cleanPhone;
+      activeUserTasks = getUserTaskList(cleanPhone);
+      userData = {
+        name: accObj.name || 'Writer',
+        phone: isValidPakistaniMobile(accObj.phone) ? accObj.phone : cleanPhone,
+        password: accObj.password,
+        balance: Number(accObj.balance || 0),
+        completedCount: Number(accObj.completedCount || 0),
+        taskIndex: Number(accObj.taskIndex || 0),
+        history: Array.isArray(accObj.history) ? accObj.history : []
+      };
+      try {
+        localStorage.setItem('taskpay_pk_active_phone_cloud', cleanPhone);
+      } catch (_) {}
 
-      if (box.value.trim().length < 25) {
-        errEl.textContent = "Please write at least 25 characters before submitting.";
-        errEl.style.display = "block";
-        return;
+      document.getElementById('authSection').style.display = 'none';
+      document.getElementById('dashboardSection').style.display = 'block';
+      renderDashboard();
+    }
+
+    function renderDashboard() {
+      const formattedBal = `${userData.balance.toLocaleString()} Rs`;
+      document.getElementById('balanceDisplay').textContent = formattedBal;
+      document.getElementById('completedCountDisplay').textContent = userData.completedCount;
+      document.getElementById('userDisplayPhone').textContent = `📱 ${userData.phone} (${userData.name})`;
+
+      document.getElementById('headerActions').innerHTML = `
+        <div class="balance-chip">${formattedBal}</div>
+        <button class="btn-logout" onclick="logoutAccount()">Log Out</button>
+      `;
+
+      const idx = userData.taskIndex % activeUserTasks.length;
+      const task = activeUserTasks[idx];
+      const rewardStr = formatRewardLabel(task);
+
+      document.getElementById('taskPlatform').textContent = task.client;
+      document.getElementById('taskRewardBadge').textContent = `+${rewardStr}`;
+      document.getElementById('taskTitle').textContent = task.title;
+      document.getElementById('taskDesc').textContent = getFullDescription(task);
+      document.getElementById('taskLimitLabel').innerHTML = `Payout: <strong>${rewardStr}</strong>`;
+      document.getElementById('submitVerifyBtn').textContent = `Verify & Submit (+${rewardStr})`;
+
+      const copyBtn = document.getElementById('copyDescBtn');
+      copyBtn.textContent = '📋 Copy';
+      copyBtn.classList.remove('copied');
+
+      const hintTags = task.keywords.slice(0, 6).map(k => `<span>${k}</span>`).join('');
+      document.getElementById('keywordHints').innerHTML = `Topic Keywords: ${hintTags}`;
+
+      updateWordCounter();
+
+      const next1 = activeUserTasks[(idx + 1) % activeUserTasks.length];
+      const next2 = activeUserTasks[(idx + 2) % activeUserTasks.length];
+      document.getElementById('upcomingList').innerHTML = `
+        <div class="queue-item">
+          <span>${next1.title} <small style="color:#94a3b8;">(${next1.minWords}–${next1.maxWords} words)</small></span>
+          <strong style="color:#34d399; white-space:nowrap;">+${formatRewardLabel(next1)}</strong>
+        </div>
+        <div class="queue-item">
+          <span>${next2.title} <small style="color:#94a3b8;">(${next2.minWords}–${next2.maxWords} words)</small></span>
+          <strong style="color:#34d399; white-space:nowrap;">+${formatRewardLabel(next2)}</strong>
+        </div>
+      `;
+
+      const histBox = document.getElementById('historyList');
+      if (userData.history.length > 0) {
+        histBox.innerHTML = userData.history.slice().reverse().slice(0, 8).map(item => {
+          const isDebit = item.type === 'debit';
+          return `
+            <div class="hist-item">
+              <div>
+                <strong style="color:#e2e8f0;">${item.title}</strong>
+                <div style="font-size:11px; color:#64748b;">${item.meta || `Verified (${item.words} words)`} • ${item.time}</div>
+              </div>
+              <strong style="color:${isDebit ? '#fbbf24' : '#34d399'}; white-space:nowrap;">${isDebit ? '-' : '+'}${item.rewardLabel}</strong>
+            </div>
+          `;
+        }).join('');
+      } else {
+        histBox.innerHTML = `<div style="font-size:12px; color:#64748b;">No tasks completed yet. Write and verify your first English story/blog above to earn!</div>`;
+      }
+    }
+
+    window.copyDescriptionForAI = function(e) {
+      const idx = userData.taskIndex % activeUserTasks.length;
+      const task = activeUserTasks[idx];
+      const promptText = `Topic: ${task.title}\nDescription: ${getFullDescription(task)}\nImportant Instruction: Write the ${task.typeLabel} in English strictly between ${task.minWords} and ${task.maxWords} words (keep it under 1,000 words).`;
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(promptText).catch(() => fallbackCopy(promptText));
+      } else {
+        fallbackCopy(promptText);
       }
 
-      const { item } = getActiveTaskItem();
-      const btn = document.getElementById("tpSubmitTaskBtn");
-      btn.disabled = true;
+      const btn = e ? e.currentTarget : document.getElementById('copyDescBtn');
+      btn.textContent = '✓ Copied';
+      btn.classList.add('copied');
+      setTimeout(() => {
+        btn.textContent = '📋 Copy';
+        btn.classList.remove('copied');
+      }, 1800);
+    };
 
-      try {
-        const stamp = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
-        const nextIndex = Number(taskUser.taskIndex || 0) + Number(autoShift || 0) + 1;
-        const updated = {
-          ...taskUser,
-          balance: taskUser.balance + TASK_REWARD,
-          completedCount: taskUser.completedCount + 1,
-          taskIndex: nextIndex,
-          history: taskUser.history.concat([{
-            type: "credit",
-            title: `${item.cat} Task Completed`,
-            detail: `${box.value.trim().length} characters • Auto-changed to next task`,
-            amount: TASK_REWARD,
-            time: stamp
+    function fallbackCopy(text) {
+      const temp = document.createElement('textarea');
+      temp.value = text;
+      document.body.appendChild(temp);
+      temp.select();
+      document.execCommand('copy');
+      document.body.removeChild(temp);
+    }
+
+    function countWords(text) {
+      const cleaned = text.trim();
+      if (!cleaned) return 0;
+      return cleaned.split(/\s+/).filter(w => /[a-zA-Z0-9]/.test(w)).length;
+    }
+
+    window.updateWordCounter = function() {
+      const text = document.getElementById('storyInput').value;
+      const words = countWords(text);
+      const idx = userData.taskIndex % activeUserTasks.length;
+      const task = activeUserTasks[idx];
+      const badge = document.getElementById('wordCountText');
+
+      badge.textContent = `${words} / ${task.minWords}–${task.maxWords} words`;
+      badge.classList.remove('ready', 'over');
+
+      if (words > task.maxWords) {
+        badge.classList.add('over');
+      } else if (words >= task.minWords) {
+        badge.classList.add('ready');
+      }
+    };
+
+    function verifyContentQuality(text, task) {
+      const trimmed = text.trim();
+      const wordsList = trimmed.toLowerCase().match(/[a-z]+/g) || [];
+      const totalWords = countWords(trimmed);
+      const rewardStr = formatRewardLabel(task);
+
+      if (totalWords < task.minWords) {
+        return {
+          ok: false,
+          reason: `Too Short: You wrote ${totalWords} words. Minimum ${task.minWords} words are required for this ${rewardStr} task.`
+        };
+      }
+      if (totalWords > task.maxWords || totalWords > 1000) {
+        return {
+          ok: false,
+          reason: `Too Long: You wrote ${totalWords} words. Keep the ${task.typeLabel} within ${task.maxWords} words (maximum 1,000 words).`
+        };
+      }
+
+      const englishLetters = (trimmed.match(/[a-zA-Z]/g) || []).length;
+      if (englishLetters < trimmed.length * 0.65) {
+        return {
+          ok: false,
+          reason: 'Language Check Failed: Please write the complete story or blog in proper English.'
+        };
+      }
+
+      const uniqueWords = new Set(wordsList);
+      const uniqueRatio = uniqueWords.size / Math.max(wordsList.length, 1);
+      if (uniqueRatio < 0.30) {
+        return {
+          ok: false,
+          reason: 'Spam Detected: Too many repeated words. Please submit a genuine, complete story or blog.'
+        };
+      }
+
+      const sentences = trimmed.split(/[.!?]+/).filter(s => s.trim().split(/\s+/).length >= 3);
+      if (sentences.length < 3) {
+        return {
+          ok: false,
+          reason: 'Incomplete Content: Please write full, properly punctuated sentences so the story/blog is complete.'
+        };
+      }
+
+      let matchedKeywords = 0;
+      for (const kw of task.keywords) {
+        if (uniqueWords.has(kw)) {
+          matchedKeywords++;
+        }
+      }
+      if (matchedKeywords < task.minMatches) {
+        return {
+          ok: false,
+          reason: `Off-Topic Content: Your text does not match "${task.title}". Make sure it is written about this exact topic.`
+        };
+      }
+
+      return { ok: true, words: totalWords };
+    }
+
+    window.verifyAndSubmitTask = function() {
+      if (!currentPhone) return;
+
+      const idx = userData.taskIndex % activeUserTasks.length;
+      const task = activeUserTasks[idx];
+      const rewardStr = formatRewardLabel(task);
+      const content = document.getElementById('storyInput').value;
+      const btn = document.getElementById('submitVerifyBtn');
+      const statusBox = document.getElementById('verifyStatusBox');
+
+      btn.disabled = true;
+      btn.textContent = 'Verifying Story / Blog...';
+      statusBox.className = 'verify-box checking';
+      statusBox.textContent = `Checking word count (${task.minWords}–${task.maxWords} words), completeness, and topic match...`;
+
+      setTimeout(async () => {
+        const result = verifyContentQuality(content, task);
+
+        if (!result.ok) {
+          statusBox.className = 'verify-box failed';
+          statusBox.textContent = '✕ Not Verified: ' + result.reason;
+          btn.disabled = false;
+          btn.textContent = `Verify & Submit (+${rewardStr})`;
+          return;
+        }
+
+        const nowStr = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+        const updatedData = {
+          ...userData,
+          balance: userData.balance + task.rewardRs,
+          completedCount: userData.completedCount + 1,
+          taskIndex: userData.taskIndex + 1,
+          history: userData.history.concat([{
+            type: 'credit',
+            title: task.title,
+            words: result.words,
+            meta: `Verified (${result.words} words)`,
+            rewardLabel: rewardStr,
+            time: nowStr
           }])
         };
-        autoShift = 0;
-        await setDoc(doc(db, "accounts", currentUserPhone), updated, { merge: true });
-        box.value = "";
-        updateTaskCounters();
-        startAutoCycleTimer();
-        okEl.textContent = `Task completed! +${TASK_REWARD.toLocaleString()} Rs added and next task loaded automatically.`;
-        okEl.style.display = "block";
-      } catch (e) {
-        errEl.textContent = "Task save failed: " + (e.message || "Try again.");
-        errEl.style.display = "block";
-      } finally {
+
+        try {
+          await saveAccountCloud(currentPhone, updatedData);
+          userData = updatedData;
+        } catch (err) {
+          statusBox.className = 'verify-box failed';
+          statusBox.textContent = '✕ Cloud Save Failed: ' + (err.message || 'Check Firestore connection.');
+          btn.disabled = false;
+          btn.textContent = `Verify & Submit (+${rewardStr})`;
+          return;
+        }
+
+        document.getElementById('storyInput').value = '';
         btn.disabled = false;
+
+        renderDashboard();
+
+        const verifiedMsg = `✓ Your ${task.typeLabel} has been verified! ${rewardStr} has been added to your account.`;
+
+        statusBox.className = 'verify-box verified';
+        statusBox.textContent = `${verifiedMsg} (Total Balance: ${userData.balance.toLocaleString()} Rs)`;
+
+        const toast = document.getElementById('rewardToast');
+        toast.textContent = `${verifiedMsg} (Total Balance: ${userData.balance.toLocaleString()} Rs)`;
+        toast.style.display = 'block';
+        toast.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toast.style.display = 'none';
+        }, 8000);
+      }, 700);
+    };
+
+    window.openWithdrawModal = function() {
+      const msg = document.getElementById('wdMsg');
+      msg.style.display = 'none';
+      msg.style.background = 'rgba(239, 68, 68, 0.14)';
+      msg.style.borderColor = '#ef4444';
+      msg.style.color = '#fca5a5';
+
+      document.getElementById('btnWdPayPal').classList.remove('active-pp');
+      document.getElementById('btnWdEasyWallet').classList.remove('active-ew');
+      document.getElementById('ewWithdrawFields').style.display = 'none';
+
+      const wdAccEl = document.getElementById('wdAccount');
+      if (!wdAccEl.value || wdAccEl.value.trim() === '') {
+        wdAccEl.value = isValidPakistaniMobile(userData.phone) ? userData.phone : '03';
+      }
+      document.getElementById('withdrawModal').style.display = 'flex';
+    };
+
+    window.closeWithdrawModal = function() {
+      document.getElementById('withdrawModal').style.display = 'none';
+    };
+
+    window.selectWdOption = function(optionName) {
+      const msg = document.getElementById('wdMsg');
+      msg.style.background = 'rgba(239, 68, 68, 0.14)';
+      msg.style.borderColor = '#ef4444';
+      msg.style.color = '#fca5a5';
+      msg.style.display = 'none';
+
+      document.getElementById('btnWdPayPal').classList.toggle('active-pp', optionName === 'PayPal');
+      document.getElementById('btnWdEasyWallet').classList.toggle('active-ew', optionName === 'Easy Wallet');
+
+      if (optionName === 'PayPal') {
+        document.getElementById('ewWithdrawFields').style.display = 'none';
+        msg.textContent = 'PayPal is not allowed in this region. Select Easy Wallet for withdraw.';
+        msg.style.display = 'block';
+        return;
+      }
+
+      document.getElementById('ewWithdrawFields').style.display = 'block';
+      const wdAccEl = document.getElementById('wdAccount');
+      if (!wdAccEl.value || wdAccEl.value.trim() === '03') {
+        wdAccEl.value = isValidPakistaniMobile(userData.phone) ? userData.phone : '03';
       }
     };
 
-    window.processEasyWalletWithdraw = async function() {
-      if (!currentUserPhone) return;
-      clearWithdrawAlerts();
+    window.submitWithdraw = async function() {
+      if (!currentPhone) return;
 
-      const numEl = document.getElementById("ewTargetPhone");
-      formatTpPhone(numEl);
-      const targetPhone = numEl.value.trim();
-      const amount = Number(document.getElementById("ewTargetAmount").value);
-      const btn = document.getElementById("tpConfirmWithdrawBtn");
+      const wdAccEl = document.getElementById('wdAccount');
+      enforcePakistaniPhoneInput(wdAccEl);
+      const acc = wdAccEl.value.trim();
+      const amt = Number(document.getElementById('wdAmount').value);
+      const msg = document.getElementById('wdMsg');
+      const btn = document.getElementById('wdSubmitBtn');
 
-      if (!isValidPkNumber(targetPhone)) {
-        showWithdrawErr("Your Easy Wallet account must also be on the same number as this website account.");
+      msg.style.background = 'rgba(239, 68, 68, 0.14)';
+      msg.style.borderColor = '#ef4444';
+      msg.style.color = '#fca5a5';
+      msg.style.display = 'none';
+
+      if (!isValidPakistaniMobile(acc) || acc !== currentPhone) {
+        msg.textContent = 'Your Easy Wallet account must also be on the same number as this website account.';
+        msg.style.display = 'block';
         return;
       }
 
-      if (!Number.isInteger(amount) || amount < MIN_WITHDRAW) {
-        showWithdrawErr(`Minimum withdraw is ${MIN_WITHDRAW.toLocaleString()} Rs.`);
+      if (!Number.isInteger(amt) || amt < MIN_WITHDRAW_RS) {
+        msg.textContent = `Minimum withdrawal limit is ${MIN_WITHDRAW_RS.toLocaleString()} Rs.`;
+        msg.style.display = 'block';
         return;
       }
 
-      if (amount > taskUser.balance) {
-        showWithdrawErr(`Insufficient TaskPay balance (${taskUser.balance.toLocaleString()} Rs available).`);
+      if (amt > userData.balance) {
+        msg.textContent = `Insufficient balance. Your current balance is ${userData.balance.toLocaleString()} Rs.`;
+        msg.style.display = 'block';
         return;
       }
 
       btn.disabled = true;
-      btn.textContent = "Verifying...";
+      btn.textContent = 'Verifying Easy Wallet...';
 
       try {
-        const ewRef = doc(db, "bank_users", targetPhone);
+        const ewRef = doc(db, "bank_users", acc);
         const ewSnap = await getDoc(ewRef);
 
         if (!ewSnap.exists()) {
-          showWithdrawErr("Your Easy Wallet account must also be on the same number as this website account.");
+          msg.textContent = 'Your Easy Wallet account must also be on the same number as this website account.';
+          msg.style.display = 'block';
           return;
         }
 
         const ewData = ewSnap.data();
         const ewCurrentBal = Number(ewData.balance || 0);
         const ewTx = Array.isArray(ewData.transactions) ? ewData.transactions : [];
-        const stamp = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+        const nowStr = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
 
-        const nextTaskUser = {
-          ...taskUser,
-          balance: taskUser.balance - amount,
-          history: taskUser.history.concat([{
-            type: "debit",
-            title: `Withdraw to Easy Wallet (${targetPhone})`,
-            detail: "Verified • Sent to Easy Wallet",
-            amount: amount,
-            time: stamp
+        const updatedUser = {
+          ...userData,
+          balance: userData.balance - amt,
+          history: userData.history.concat([{
+            type: 'debit',
+            title: `Withdraw to Easy Wallet (${acc})`,
+            words: 0,
+            meta: 'Transferred to Easy Wallet',
+            rewardLabel: `${amt.toLocaleString()} Rs`,
+            time: nowStr
           }])
         };
-        await setDoc(doc(db, "accounts", currentUserPhone), nextTaskUser, { merge: true });
 
+        await saveAccountCloud(currentPhone, updatedUser);
         await setDoc(ewRef, {
-          balance: ewCurrentBal + amount,
+          balance: ewCurrentBal + amt,
           transactions: ewTx.concat([{
-            type: "credit",
-            title: "TaskPay Withdrawal",
-            detail: `From TaskPay (${currentUserPhone}) • Verified`,
-            amount: amount,
-            time: stamp
+            type: 'credit',
+            title: 'TaskPay Withdrawal',
+            detail: `From TaskPay (${currentPhone}) • Verified`,
+            amount: amt,
+            time: nowStr
           }])
         }, { merge: true });
 
-        document.getElementById("ewTargetAmount").value = "";
-        showWithdrawOk(`${amount.toLocaleString()} Rs deducted from TaskPay and added to Easy Wallet (${targetPhone}).`);
-      } catch (e) {
-        showWithdrawErr("Transfer error: " + (e.message || "Try again."));
+        userData = updatedUser;
+        document.getElementById('wdAmount').value = '';
+        renderDashboard();
+
+        msg.style.background = 'rgba(16, 185, 129, 0.16)';
+        msg.style.borderColor = '#10b981';
+        msg.style.color = '#6ee7b7';
+        msg.textContent = `${amt.toLocaleString()} Rs deducted from TaskPay and added to Easy Wallet (${acc}).`;
+        msg.style.display = 'block';
+      } catch (err) {
+        msg.textContent = 'Transfer error: ' + (err.message || 'Check Firestore rules.');
+        msg.style.display = 'block';
       } finally {
         btn.disabled = false;
-        btn.textContent = "Verify & Withdraw to Easy Wallet";
+        btn.textContent = 'Verify & Withdraw to Easy Wallet';
       }
     };
 
-    window.tpLogout = function() {
-      if (autoTimer) {
-        clearInterval(autoTimer);
-        autoTimer = null;
-      }
-      if (unsubTaskUser) {
-        unsubTaskUser();
-        unsubTaskUser = null;
-      }
-      currentUserPhone = null;
-      autoShift = 0;
-      try { localStorage.removeItem(SESSION_KEY); } catch (_) {}
-      document.getElementById("tpNavRight").innerHTML = "";
-      document.getElementById("tpMainSection").style.display = "none";
-      document.getElementById("tpAuthCard").style.display = "block";
-      document.getElementById("tpPhoneInput").value = "03";
-      document.getElementById("tpPassInput").value = "";
-    };
-
-    (async function initTp() {
+    window.logoutAccount = function() {
+      currentPhone = null;
       try {
-        const saved = localStorage.getItem(SESSION_KEY);
-        if (saved && isValidPkNumber(saved)) {
-          const snap = await getDoc(doc(db, "accounts", saved));
-          if (snap.exists()) await startTaskSession(saved, snap.data());
+        localStorage.removeItem('taskpay_pk_active_phone_cloud');
+      } catch (_) {}
+      document.getElementById('headerActions').innerHTML = '';
+      document.getElementById('dashboardSection').style.display = 'none';
+      document.getElementById('authSection').style.display = 'block';
+      document.getElementById('phoneInput').value = '03';
+      document.getElementById('passInput').value = '';
+    };
+
+    (async function init() {
+      try {
+        const savedPhone = localStorage.getItem('taskpay_pk_active_phone_cloud');
+        if (savedPhone && isValidPakistaniMobile(savedPhone)) {
+          const cloudAcc = await fetchAccountCloud(savedPhone);
+          if (cloudAcc) {
+            loginWithPhone(savedPhone, cloudAcc);
+          }
         }
       } catch (_) {}
     })();
