@@ -269,7 +269,7 @@
 
       <div class="section-head">
         <h2>Active Client Topic</h2>
-        <span class="live-pill">● Personalized Queue</span>
+        <span class="live-pill">● Cloud Synced</span>
       </div>
 
       <div class="task-card" id="activeTaskCard">
@@ -341,7 +341,22 @@
     </div>
   </div>
 
-  <script>
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-app.js";
+    import { getFirestore, doc, getDoc, setDoc } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyBZsjcSFAoxlFOibkIOBp9OxpUiiHOYGco",
+      authDomain: "taskpay-pakistan.firebaseapp.com",
+      projectId: "taskpay-pakistan",
+      storageBucket: "taskpay-pakistan.firebasestorage.app",
+      messagingSenderId: "191464691846",
+      appId: "1:191464691846:web:b8aa9103e10b7e5b891907"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+
     const MIN_REWARD_RS = 310;
     const MAX_REWARD_RS = 875;
 
@@ -630,21 +645,16 @@
       return `${task.baseDesc} Keep the ${task.typeLabel} within ${task.maxWords} words (between ${task.minWords} and ${task.maxWords} words, strictly under 1,000 words).`;
     }
 
-    function getAllAccounts() {
-      try {
-        return JSON.parse(localStorage.getItem('taskpay_pk_accounts_v9') || '{}');
-      } catch (_) {
-        return {};
-      }
+    async function fetchAccountCloud(phone) {
+      const snap = await getDoc(doc(db, "accounts", phone));
+      return snap.exists() ? snap.data() : null;
     }
 
-    function saveAllAccounts(accounts) {
-      try {
-        localStorage.setItem('taskpay_pk_accounts_v9', JSON.stringify(accounts));
-      } catch (_) {}
+    async function saveAccountCloud(phone, dataObj) {
+      await setDoc(doc(db, "accounts", phone), dataObj, { merge: true });
     }
 
-    function setAuthMode(mode) {
+    window.setAuthMode = function(mode) {
       authMode = mode;
       document.getElementById('authError').style.display = 'none';
       document.getElementById('tabSignup').classList.toggle('active', mode === 'signup');
@@ -657,15 +667,18 @@
       if (!phoneInput.value || phoneInput.value.trim() === '') {
         phoneInput.value = '03';
       }
-    }
+    };
 
-    function handleAuthSubmit() {
+    window.enforcePakistaniPhoneInput = enforcePakistaniPhoneInput;
+
+    window.handleAuthSubmit = async function() {
       const name = document.getElementById('userNameInput').value.trim();
       const phoneInputEl = document.getElementById('phoneInput');
       enforcePakistaniPhoneInput(phoneInputEl);
       const cleanPhone = phoneInputEl.value.trim();
       const password = document.getElementById('passInput').value;
       const errBox = document.getElementById('authError');
+      const authBtn = document.getElementById('authBtn');
 
       errBox.style.display = 'none';
 
@@ -680,41 +693,51 @@
         return;
       }
 
-      const accounts = getAllAccounts();
+      authBtn.disabled = true;
+      const origLabel = authBtn.textContent;
+      authBtn.textContent = 'Syncing with Cloud...';
 
-      if (authMode === 'signup') {
-        if (!name) {
-          errBox.textContent = 'Please enter your name.';
-          errBox.style.display = 'block';
-          return;
+      try {
+        const existing = await fetchAccountCloud(cleanPhone);
+
+        if (authMode === 'signup') {
+          if (!name) {
+            errBox.textContent = 'Please enter your name.';
+            errBox.style.display = 'block';
+            return;
+          }
+          if (existing) {
+            errBox.textContent = 'This mobile number is already registered on cloud. Tap "Log In" above.';
+            errBox.style.display = 'block';
+            return;
+          }
+          const newAccount = {
+            name: name,
+            phone: cleanPhone,
+            password: password,
+            balance: 0,
+            completedCount: 0,
+            taskIndex: 0,
+            history: []
+          };
+          await saveAccountCloud(cleanPhone, newAccount);
+          loginWithPhone(cleanPhone, newAccount);
+        } else {
+          if (!existing || existing.password !== password) {
+            errBox.textContent = 'Mobile number not found or incorrect password.';
+            errBox.style.display = 'block';
+            return;
+          }
+          loginWithPhone(cleanPhone, existing);
         }
-        if (accounts[cleanPhone]) {
-          errBox.textContent = 'This mobile number is already registered. Tap "Log In" above.';
-          errBox.style.display = 'block';
-          return;
-        }
-        const newAccount = {
-          name: name,
-          phone: cleanPhone,
-          password: password,
-          balance: 0,
-          completedCount: 0,
-          taskIndex: 0,
-          history: []
-        };
-        accounts[cleanPhone] = newAccount;
-        saveAllAccounts(accounts);
-        loginWithPhone(cleanPhone, newAccount);
-      } else {
-        const existing = accounts[cleanPhone];
-        if (!existing || existing.password !== password) {
-          errBox.textContent = 'Mobile number not found or incorrect password.';
-          errBox.style.display = 'block';
-          return;
-        }
-        loginWithPhone(cleanPhone, existing);
+      } catch (err) {
+        errBox.textContent = 'Cloud connection error: ' + (err.message || 'Check Firestore database & rules.');
+        errBox.style.display = 'block';
+      } finally {
+        authBtn.disabled = false;
+        authBtn.textContent = origLabel;
       }
-    }
+    };
 
     function loginWithPhone(cleanPhone, accObj) {
       currentPhone = cleanPhone;
@@ -729,7 +752,7 @@
         history: Array.isArray(accObj.history) ? accObj.history : []
       };
       try {
-        localStorage.setItem('taskpay_pk_active_phone_v9', cleanPhone);
+        localStorage.setItem('taskpay_pk_active_phone_cloud', cleanPhone);
       } catch (_) {}
 
       document.getElementById('authSection').style.display = 'none';
@@ -797,7 +820,7 @@
       }
     }
 
-    function copyDescriptionForAI(e) {
+    window.copyDescriptionForAI = function(e) {
       const idx = userData.taskIndex % activeUserTasks.length;
       const task = activeUserTasks[idx];
       const promptText = `Topic: ${task.title}\nDescription: ${getFullDescription(task)}\nImportant Instruction: Write the ${task.typeLabel} in English strictly between ${task.minWords} and ${task.maxWords} words (keep it under 1,000 words).`;
@@ -815,7 +838,7 @@
         btn.textContent = '📋 Copy';
         btn.classList.remove('copied');
       }, 1800);
-    }
+    };
 
     function fallbackCopy(text) {
       const temp = document.createElement('textarea');
@@ -832,7 +855,7 @@
       return cleaned.split(/\s+/).filter(w => /[a-zA-Z0-9]/.test(w)).length;
     }
 
-    function updateWordCounter() {
+    window.updateWordCounter = function() {
       const text = document.getElementById('storyInput').value;
       const words = countWords(text);
       const idx = userData.taskIndex % activeUserTasks.length;
@@ -847,7 +870,7 @@
       } else if (words >= task.minWords) {
         badge.classList.add('ready');
       }
-    }
+    };
 
     function verifyContentQuality(text, task) {
       const trimmed = text.trim();
@@ -909,7 +932,7 @@
       return { ok: true, words: totalWords };
     }
 
-    function verifyAndSubmitTask() {
+    window.verifyAndSubmitTask = function() {
       if (!currentPhone) return;
 
       const idx = userData.taskIndex % activeUserTasks.length;
@@ -924,7 +947,7 @@
       statusBox.className = 'verify-box checking';
       statusBox.textContent = `Checking word count (${task.minWords}–${task.maxWords} words), completeness, and topic match...`;
 
-      setTimeout(() => {
+      setTimeout(async () => {
         const result = verifyContentQuality(content, task);
 
         if (!result.ok) {
@@ -936,19 +959,29 @@
         }
 
         const nowStr = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
-        userData.balance += task.rewardRs;
-        userData.completedCount += 1;
-        userData.taskIndex += 1;
-        userData.history.push({
-          title: task.title,
-          words: result.words,
-          rewardLabel: rewardStr,
-          time: nowStr
-        });
+        const updatedData = {
+          ...userData,
+          balance: userData.balance + task.rewardRs,
+          completedCount: userData.completedCount + 1,
+          taskIndex: userData.taskIndex + 1,
+          history: userData.history.concat([{
+            title: task.title,
+            words: result.words,
+            rewardLabel: rewardStr,
+            time: nowStr
+          }])
+        };
 
-        const accounts = getAllAccounts();
-        accounts[currentPhone] = userData;
-        saveAllAccounts(accounts);
+        try {
+          await saveAccountCloud(currentPhone, updatedData);
+          userData = updatedData;
+        } catch (err) {
+          statusBox.className = 'verify-box failed';
+          statusBox.textContent = '✕ Cloud Save Failed: ' + (err.message || 'Check Firestore connection.');
+          btn.disabled = false;
+          btn.textContent = `Verify & Submit (+${rewardStr})`;
+          return;
+        }
 
         document.getElementById('storyInput').value = '';
         btn.disabled = false;
@@ -970,22 +1003,22 @@
           toast.style.display = 'none';
         }, 8000);
       }, 700);
-    }
+    };
 
-    function openWithdrawModal() {
+    window.openWithdrawModal = function() {
       document.getElementById('wdMsg').style.display = 'none';
       const wdAccEl = document.getElementById('wdAccount');
       if (!wdAccEl.value || wdAccEl.value.trim() === '') {
         wdAccEl.value = isValidPakistaniMobile(userData.phone) ? userData.phone : '03';
       }
       document.getElementById('withdrawModal').style.display = 'flex';
-    }
+    };
 
-    function closeWithdrawModal() {
+    window.closeWithdrawModal = function() {
       document.getElementById('withdrawModal').style.display = 'none';
-    }
+    };
 
-    function submitWithdraw() {
+    window.submitWithdraw = function() {
       const wdAccEl = document.getElementById('wdAccount');
       enforcePakistaniPhoneInput(wdAccEl);
       const acc = wdAccEl.value.trim();
@@ -1017,26 +1050,28 @@
       msg.style.color = '#6ee7b7';
       msg.textContent = 'Withdrawal request submitted! Payment will be sent within 24 hours.';
       msg.style.display = 'block';
-    }
+    };
 
-    function logoutAccount() {
+    window.logoutAccount = function() {
       currentPhone = null;
       try {
-        localStorage.removeItem('taskpay_pk_active_phone_v9');
+        localStorage.removeItem('taskpay_pk_active_phone_cloud');
       } catch (_) {}
       document.getElementById('headerActions').innerHTML = '';
       document.getElementById('dashboardSection').style.display = 'none';
       document.getElementById('authSection').style.display = 'block';
       document.getElementById('phoneInput').value = '03';
       document.getElementById('passInput').value = '';
-    }
+    };
 
-    (function init() {
+    (async function init() {
       try {
-        const savedPhone = localStorage.getItem('taskpay_pk_active_phone_v9');
-        const accounts = getAllAccounts();
-        if (savedPhone && accounts[savedPhone]) {
-          loginWithPhone(savedPhone, accounts[savedPhone]);
+        const savedPhone = localStorage.getItem('taskpay_pk_active_phone_cloud');
+        if (savedPhone && isValidPakistaniMobile(savedPhone)) {
+          const cloudAcc = await fetchAccountCloud(savedPhone);
+          if (cloudAcc) {
+            loginWithPhone(savedPhone, cloudAcc);
+          }
         }
       } catch (_) {}
     })();
