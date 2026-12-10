@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>TaskPay – Earn $1 Per Simple Task</title>
+  <title>TaskPay Pakistan – Earn 500 Rs Per Story & Blog Task</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
     body { background: #090d16; color: #f8fafc; line-height: 1.5; min-height: 100vh; }
@@ -13,7 +13,7 @@
       padding: 14px 18px; background: rgba(15, 23, 42, 0.95);
       border-bottom: 1px solid #1e293b; position: sticky; top: 0; z-index: 30; backdrop-filter: blur(10px);
     }
-    .logo { font-size: 20px; font-weight: 800; color: #fff; display: flex; align-items: center; gap: 8px; }
+    .logo { font-size: 19px; font-weight: 800; color: #fff; display: flex; align-items: center; gap: 8px; }
     .logo-badge {
       background: linear-gradient(135deg, #10b981, #059669); color: #fff;
       font-size: 11px; padding: 2px 8px; border-radius: 999px; font-weight: 800;
@@ -21,14 +21,14 @@
     .header-right { display: flex; align-items: center; gap: 8px; }
     .balance-chip {
       background: rgba(16, 185, 129, 0.16); border: 1px solid rgba(16, 185, 129, 0.45);
-      color: #34d399; padding: 6px 12px; border-radius: 999px; font-weight: 800; font-size: 13px;
+      color: #34d399; padding: 6px 11px; border-radius: 999px; font-weight: 800; font-size: 12px;
     }
     .btn-logout {
       background: #ef4444; border: none; color: #fff;
-      padding: 7px 12px; border-radius: 8px; font-size: 12px; font-weight: 700; cursor: pointer;
+      padding: 7px 11px; border-radius: 8px; font-size: 12px; font-weight: 700; cursor: pointer;
     }
 
-    .container { max-width: 520px; margin: 0 auto; padding: 18px 16px 60px; }
+    .container { max-width: 580px; margin: 0 auto; padding: 18px 16px 60px; }
 
     .auth-card {
       background: #111827; border: 1px solid #1f2937; border-radius: 20px;
@@ -78,11 +78,11 @@
 
     .msg-error {
       display: none; background: rgba(239, 68, 68, 0.14); border: 1px solid #ef4444;
-      color: #fca5a5; padding: 10px 12px; border-radius: 10px; font-size: 12px; font-weight: 600; margin-bottom: 12px;
+      color: #fca5a5; padding: 11px 12px; border-radius: 10px; font-size: 12px; font-weight: 600; margin-bottom: 12px; line-height: 1.45;
     }
     .msg-success {
       display: none; background: rgba(16, 185, 129, 0.18); border: 1px solid #10b981;
-      color: #6ee7b7; padding: 10px 12px; border-radius: 10px; font-size: 13px; font-weight: 700; margin-bottom: 14px; text-align: center;
+      color: #6ee7b7; padding: 11px 12px; border-radius: 10px; font-size: 13px; font-weight: 700; margin-bottom: 14px; text-align: center;
     }
 
     .wallet-banner {
@@ -91,7 +91,7 @@
       padding: 20px; margin-bottom: 18px;
     }
     .wallet-top { display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: #a7f3d0; }
-    .wallet-amount { font-size: 40px; font-weight: 900; color: #fff; margin: 6px 0; letter-spacing: -1px; }
+    .wallet-amount { font-size: 38px; font-weight: 900; color: #fff; margin: 6px 0; letter-spacing: -0.5px; }
     .wallet-meta { display: flex; justify-content: space-between; align-items: center; margin-top: 12px; padding-top: 12px; border-top: 1px solid rgba(255,255,255,0.12); font-size: 12px; color: #d1fae5; }
     .btn-withdraw {
       background: #fff; color: #064e3b; border: none; padding: 7px 14px;
@@ -109,31 +109,54 @@
       background: #111827; border: 1px solid #1f2937; border-radius: 18px;
       padding: 18px; margin-bottom: 16px;
     }
-    .task-type-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+    .task-type-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; gap: 8px; }
     .task-platform {
       display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 700;
       padding: 4px 10px; border-radius: 8px; background: #1e293b; color: #93c5fd;
     }
     .task-reward {
       background: rgba(16, 185, 129, 0.18); color: #34d399; font-weight: 900;
-      font-size: 14px; padding: 4px 10px; border-radius: 8px;
+      font-size: 13px; padding: 4px 10px; border-radius: 8px; white-space: nowrap;
     }
     .task-title { font-size: 18px; font-weight: 800; margin-bottom: 6px; color: #fff; }
-    .task-desc { font-size: 13px; color: #94a3b8; margin-bottom: 14px; }
+    .task-desc { font-size: 13px; color: #cbd5e1; margin-bottom: 12px; background: #0b101d; padding: 11px; border-radius: 10px; border: 1px solid #1e293b; }
+    .keyword-hints {
+      font-size: 11px; color: #94a3b8; margin-bottom: 10px;
+    }
+    .keyword-hints span {
+      display: inline-block; background: #1e293b; color: #e2e8f0; padding: 2px 7px;
+      border-radius: 6px; margin: 2px 3px 2px 0; font-weight: 600;
+    }
 
-    .btn-task {
-      display: block; width: 100%; padding: 13px; border-radius: 12px; border: none;
-      background: #2563eb; color: #fff; font-size: 14px; font-weight: 800;
-      cursor: pointer; text-align: center; text-decoration: none;
+    .story-editor {
+      width: 100%; min-height: 190px; padding: 13px; border-radius: 12px;
+      border: 1px solid #334155; background: #090d16; color: #f8fafc;
+      font-size: 14px; line-height: 1.6; resize: vertical; margin-bottom: 8px;
     }
-    .btn-task:hover { background: #1d4ed8; }
-    .btn-claim {
+    .story-editor:focus { outline: none; border-color: #10b981; }
+
+    .editor-stats {
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 12px; color: #94a3b8; margin-bottom: 12px;
+    }
+    .word-badge { font-weight: 700; color: #fbbf24; }
+    .word-badge.ready { color: #34d399; }
+
+    .btn-verify {
       width: 100%; padding: 13px; border-radius: 12px; border: none;
-      background: linear-gradient(135deg, #f59e0b, #d97706); color: #fff;
-      font-size: 14px; font-weight: 800; cursor: pointer; display: none; margin-top: 10px;
+      background: linear-gradient(135deg, #2563eb, #1d4ed8); color: #fff;
+      font-size: 14px; font-weight: 800; cursor: pointer;
     }
-    .task-status-note {
-      font-size: 12px; color: #fbbf24; text-align: center; margin-top: 10px; display: none; font-weight: 600;
+    .btn-verify:disabled { opacity: 0.65; cursor: not-allowed; }
+
+    .verify-box {
+      display: none; margin-top: 12px; padding: 11px 12px; border-radius: 10px; font-size: 12px; font-weight: 600; line-height: 1.45;
+    }
+    .verify-box.checking {
+      display: block; background: rgba(59, 130, 246, 0.14); border: 1px solid #3b82f6; color: #93c5fd;
+    }
+    .verify-box.failed {
+      display: block; background: rgba(239, 68, 68, 0.14); border: 1px solid #ef4444; color: #fca5a5;
     }
 
     .up-next, .history-box {
@@ -142,7 +165,7 @@
     .up-next-title { font-size: 12px; color: #94a3b8; font-weight: 700; margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.5px; }
     .queue-item, .hist-item {
       display: flex; justify-content: space-between; align-items: center;
-      padding: 8px 0; border-bottom: 1px solid #1f2937; font-size: 13px;
+      padding: 8px 0; border-bottom: 1px solid #1f2937; font-size: 13px; gap: 10px;
     }
     .queue-item:last-child, .hist-item:last-child { border-bottom: none; }
 
@@ -163,16 +186,16 @@
 <body>
 
   <header>
-    <div class="logo">TaskPay <span class="logo-badge">$1 / TASK</span></div>
+    <div class="logo">TaskPay <span class="logo-badge">500 Rs / TASK</span></div>
     <div class="header-right" id="headerActions"></div>
   </header>
 
   <div class="container">
     <!-- Auth Card -->
     <div class="auth-card" id="authSection">
-      <div class="hero-tag">Instant $1.00 Reward Per Task</div>
-      <h1>Complete Simple Tasks & Earn Dollars</h1>
-      <p>Follow users, watch short videos, and earn <strong>$1.00</strong> directly in your account. Sign up or log in with your phone number.</p>
+      <div class="hero-tag">Earn 500 Rs Per English Story / Blog</div>
+      <h1>Write English Stories & Blogs for International Clients</h1>
+      <p>International clients post English story and blog writing tasks here. Complete each topic properly—once verified, <strong>500 Rs</strong> is added directly to your wallet.</p>
 
       <div class="tabs">
         <button class="tab-btn active" id="tabSignup" onclick="setAuthMode('signup')">Create Account</button>
@@ -182,12 +205,12 @@
       <div class="msg-error" id="authError"></div>
 
       <div class="field" id="fullNameWrap">
-        <label>Your Name</label>
+        <label>Your Full Name</label>
         <input type="text" class="std-input" id="userNameInput" placeholder="Enter your full name" />
       </div>
 
       <div class="field">
-        <label>Phone Number</label>
+        <label>Mobile Number</label>
         <div class="phone-wrap">
           <span class="phone-prefix">📱 +92</span>
           <input type="tel" id="phoneInput" placeholder="3001234567" maxlength="11" />
@@ -199,7 +222,7 @@
         <input type="password" class="std-input" id="passInput" placeholder="Minimum 6 characters" />
       </div>
 
-      <button class="btn-main" id="authBtn" onclick="handleAuthSubmit()">Create Account & Start Earning</button>
+      <button class="btn-main" id="authBtn" onclick="handleAuthSubmit()">Create Account & Start Writing</button>
     </div>
 
     <!-- Dashboard -->
@@ -209,46 +232,51 @@
       <div class="wallet-banner">
         <div class="wallet-top">
           <span id="userDisplayPhone">📱 +92 3000000000</span>
-          <span>Active Account ✓</span>
+          <span>Verified Writer ✓</span>
         </div>
-        <div class="wallet-amount" id="balanceDisplay">$0.00</div>
-        <div style="font-size:12px; color:#a7f3d0;">Available Balance ($1.00 per completed task)</div>
+        <div class="wallet-amount" id="balanceDisplay">0 Rs</div>
+        <div style="font-size:12px; color:#a7f3d0;">Available Balance (500 Rs per verified English story/blog)</div>
         <div class="wallet-meta">
-          <span>Tasks Completed: <strong id="completedCountDisplay">0</strong></span>
-          <button class="btn-withdraw" onclick="openWithdrawModal()">Withdraw Funds</button>
+          <span>Completed Tasks: <strong id="completedCountDisplay">0</strong></span>
+          <button class="btn-withdraw" onclick="openWithdrawModal()">Withdraw Rs</button>
         </div>
       </div>
 
       <div class="section-head">
-        <h2>Current Task</h2>
-        <span class="live-pill">● Auto-Refreshing Tasks</span>
+        <h2>Active Writing Task</h2>
+        <span class="live-pill">● Auto-Changing Topics</span>
       </div>
 
       <div class="task-card" id="activeTaskCard">
         <div class="task-type-row">
-          <span class="task-platform" id="taskPlatform">🎵 TikTok Follow</span>
-          <span class="task-reward">+$1.00</span>
+          <span class="task-platform" id="taskPlatform">🇺🇸 USA Client • English Story</span>
+          <span class="task-reward">+500 Rs</span>
         </div>
-        <div class="task-title" id="taskTitle">Follow Creator on TikTok</div>
-        <div class="task-desc" id="taskDesc">Tap the button below to open TikTok, follow the profile, and come back to claim $1.00.</div>
+        <div class="task-title" id="taskTitle">Write a Complete Story: The Lost Traveler in the Mountains</div>
+        <div class="task-desc" id="taskDesc">Write a complete, meaningful English story about a traveler who gets lost in snowy mountains, faces danger, and finds shelter with the help of a kind stranger. Minimum 120 words required.</div>
 
-        <a class="btn-task" id="startTaskLink" href="https://www.tiktok.com/" target="_blank" rel="noopener noreferrer" onclick="markTaskStarted()">
-          Open TikTok & Follow (+$1.00)
-        </a>
+        <div class="keyword-hints" id="keywordHints"></div>
 
-        <button class="btn-claim" id="claimTaskBtn" onclick="claimTaskReward()">✓ I Have Done It — Collect $1.00</button>
-        <div class="task-status-note" id="taskWaitNote">Link opened! Complete the action, return here, and tap "Collect $1.00".</div>
+        <textarea class="story-editor" id="storyInput" oninput="updateWordCounter()" placeholder="Write your full English story or blog article here (minimum 120 words, properly related to the given topic)..."></textarea>
+
+        <div class="editor-stats">
+          <span>Words Written: <span class="word-badge" id="wordCountText">0 / 120 min</span></span>
+          <span>Language: <strong>English Only</strong></span>
+        </div>
+
+        <button class="btn-verify" id="submitVerifyBtn" onclick="verifyAndSubmitTask()">Submit & Verify Content (+500 Rs)</button>
+        <div class="verify-box" id="verifyStatusBox"></div>
       </div>
 
       <div class="up-next">
-        <div class="up-next-title">Next Auto-Loaded Tasks</div>
+        <div class="up-next-title">Next Client Topics in Queue</div>
         <div id="upcomingList"></div>
       </div>
 
       <div class="history-box">
-        <div class="up-next-title">Recent Earnings History</div>
+        <div class="up-next-title">Verified Earnings History</div>
         <div id="historyList">
-          <div style="font-size:12px; color:#64748b;">No tasks completed yet. Complete your first task above to earn $1.00!</div>
+          <div style="font-size:12px; color:#64748b;">No tasks completed yet. Write and verify your first English story/blog above to earn 500 Rs!</div>
         </div>
       </div>
     </div>
@@ -258,11 +286,11 @@
   <div class="modal-bg" id="withdrawModal">
     <div class="modal-box">
       <button class="modal-close" onclick="closeWithdrawModal()">✕</button>
-      <h3 style="margin-bottom:4px;">Withdraw Earnings</h3>
-      <p style="font-size:12px; color:#94a3b8; margin-bottom:14px;">Transfer your earned dollars directly to EasyPaisa or JazzCash.</p>
+      <h3 style="margin-bottom:4px;">Withdraw Pakistani Rupees</h3>
+      <p style="font-size:12px; color:#94a3b8; margin-bottom:14px;">Transfer your earned balance directly to EasyPaisa or JazzCash.</p>
 
       <div class="field">
-        <label>Select Payment Method</label>
+        <label>Select Wallet</label>
         <select id="wdMethod" style="width:100%; padding:10px; border-radius:10px; background:#090d16; color:#fff; border:1px solid #334155;">
           <option>EasyPaisa</option>
           <option>JazzCash</option>
@@ -273,8 +301,8 @@
         <input type="tel" class="std-input" id="wdAccount" placeholder="03XXXXXXXXX" />
       </div>
       <div class="field">
-        <label>Amount ($ USD)</label>
-        <input type="number" class="std-input" id="wdAmount" placeholder="Minimum $100" />
+        <label>Amount (PKR / Rs)</label>
+        <input type="number" class="std-input" id="wdAmount" placeholder="Minimum 5000 Rs" />
       </div>
       <div class="msg-error" id="wdMsg"></div>
       <button class="btn-main" onclick="submitWithdraw()">Request Withdrawal</button>
@@ -282,23 +310,70 @@
   </div>
 
   <script>
-    const TASK_POOL = [
-      { id: "t1", platform: "🎵 TikTok Follow", title: "Follow Official Creator Account", desc: "Tap below to open TikTok, follow the profile, and come back to claim $1.00.", btn: "Open TikTok & Follow (+$1.00)", url: "https://www.tiktok.com/" },
-      { id: "t2", platform: "▶️ YouTube Watch", title: "Watch Featured Video (15 Seconds)", desc: "Open YouTube, watch a short clip, and return here for $1.00.", btn: "Open YouTube & Watch (+$1.00)", url: "https://www.youtube.com/" },
-      { id: "t3", platform: "📸 Instagram Follow", title: "Follow Partner Brand Page", desc: "Visit Instagram, press Follow, then return to collect $1.00.", btn: "Open Instagram & Follow (+$1.00)", url: "https://www.instagram.com/" },
-      { id: "t4", platform: "👍 Facebook Like", title: "Like & Follow Community Page", desc: "Open Facebook, tap Like/Follow, and return to add $1.00.", btn: "Open Facebook & Like (+$1.00)", url: "https://www.facebook.com/" },
-      { id: "t5", platform: "▶️ YouTube Subscribe", title: "Subscribe to Trending Channel", desc: "Click below, press Subscribe on YouTube, and come back for $1.00.", btn: "Open YouTube & Subscribe (+$1.00)", url: "https://www.youtube.com/" },
-      { id: "t6", platform: "🎵 TikTok Video", title: "Watch & Like Short Reel", desc: "Open TikTok, tap Like on a video, and return here to receive $1.00.", btn: "Open TikTok & Like (+$1.00)", url: "https://www.tiktok.com/" }
+    const WRITING_TASKS = [
+      {
+        id: "w1",
+        client: "🇺🇸 USA Client • English Story",
+        title: "Story: The Honest Shopkeeper Who Changed a Village",
+        desc: "Write a complete English story about a poor but honest shopkeeper in a small town who returns a lost bag of money to a wealthy stranger, and how that act of honesty transforms his life and community.",
+        minWords: 120,
+        keywords: ["honest", "shopkeeper", "village", "town", "money", "bag", "stranger", "trust", "life", "help", "kind", "return"],
+        minMatches: 3
+      },
+      {
+        id: "w2",
+        client: "🇬🇧 UK Client • Tech Blog",
+        title: "Blog: How Artificial Intelligence Is Changing Daily Life in 2026",
+        desc: "Write a detailed English blog post explaining how Artificial Intelligence (AI) helps students, businesses, and doctors in everyday work, along with its benefits and future challenges.",
+        minWords: 120,
+        keywords: ["artificial", "intelligence", "technology", "future", "students", "business", "work", "daily", "life", "tools", "digital", "smart"],
+        minMatches: 3
+      },
+      {
+        id: "w3",
+        client: "🇨🇦 Canada Client • Adventure Story",
+        title: "Story: Lost in the Snowy Mountains",
+        desc: "Write a full English adventure story about a young hiker who loses his way during a snowstorm in the mountains, survives the freezing night, and is rescued the next morning.",
+        minWords: 120,
+        keywords: ["mountain", "mountains", "snow", "storm", "lost", "traveler", "hiker", "cold", "night", "fire", "rescue", "shelter"],
+        minMatches: 3
+      },
+      {
+        id: "w4",
+        client: "🇦🇺 Australia Client • Health Blog",
+        title: "Blog: 5 Morning Habits for a Healthy Mind and Strong Body",
+        desc: "Write an informative English health blog covering simple morning routines like waking up early, drinking water, exercise, healthy breakfast, and avoiding mobile phones first thing in the morning.",
+        minWords: 120,
+        keywords: ["morning", "health", "healthy", "exercise", "water", "sleep", "body", "mind", "habit", "habits", "energy", "food"],
+        minMatches: 3
+      },
+      {
+        id: "w5",
+        client: "🇺🇸 USA Client • Motivational Story",
+        title: "Story: From Failure to Building a Successful Business",
+        desc: "Write an inspiring English story about a young entrepreneur whose first small business fails completely, how he learns from his mistakes, works hard again, and builds a successful company.",
+        minWords: 120,
+        keywords: ["business", "failure", "success", "hard", "work", "dream", "company", "money", "learn", "mistake", "start", "effort"],
+        minMatches: 3
+      },
+      {
+        id: "w6",
+        client: "🇬🇧 UK Client • Travel Blog",
+        title: "Blog: Why Traveling Alone Teaches You More Than Any Classroom",
+        desc: "Write an engaging English travel blog describing how solo travel builds confidence, introduces you to new cultures and people, and helps you solve real-world problems independently.",
+        minWords: 120,
+        keywords: ["travel", "traveling", "solo", "journey", "new", "people", "culture", "world", "confidence", "experience", "place", "places"],
+        minMatches: 3
+      }
     ];
 
     let authMode = 'signup';
     let currentPhone = null;
     let userData = { name: '', phone: '', password: '', balance: 0, completedCount: 0, taskIndex: 0, history: [] };
-    let taskStarted = false;
 
     function getAllAccounts() {
       try {
-        return JSON.parse(localStorage.getItem('taskpay_accounts_v1') || '{}');
+        return JSON.parse(localStorage.getItem('taskpay_pk_accounts_v2') || '{}');
       } catch (_) {
         return {};
       }
@@ -306,7 +381,7 @@
 
     function saveAllAccounts(accounts) {
       try {
-        localStorage.setItem('taskpay_accounts_v1', JSON.stringify(accounts));
+        localStorage.setItem('taskpay_pk_accounts_v2', JSON.stringify(accounts));
       } catch (_) {}
     }
 
@@ -324,7 +399,7 @@
       document.getElementById('tabLogin').classList.toggle('active', mode === 'login');
       document.getElementById('fullNameWrap').style.display = mode === 'signup' ? 'block' : 'none';
       document.getElementById('authBtn').textContent = mode === 'signup'
-        ? 'Create Account & Start Earning'
+        ? 'Create Account & Start Writing'
         : 'Log In to My Account';
     }
 
@@ -338,7 +413,7 @@
       const cleanPhone = normalizePhone(rawPhone);
 
       if (cleanPhone.length < 10) {
-        errBox.textContent = 'Please enter a valid 10-digit phone number (e.g. 3001234567).';
+        errBox.textContent = 'Please enter a valid 10-digit mobile number (e.g. 3001234567).';
         errBox.style.display = 'block';
         return;
       }
@@ -352,7 +427,7 @@
 
       if (authMode === 'signup') {
         if (!name) {
-          errBox.textContent = 'Please enter your name.';
+          errBox.textContent = 'Please enter your full name.';
           errBox.style.display = 'block';
           return;
         }
@@ -387,7 +462,7 @@
     function loginWithPhone(cleanPhone, accObj) {
       currentPhone = cleanPhone;
       userData = {
-        name: accObj.name || 'Member',
+        name: accObj.name || 'Writer',
         phone: accObj.phone || `+92${cleanPhone}`,
         password: accObj.password,
         balance: Number(accObj.balance || 0),
@@ -396,7 +471,7 @@
         history: Array.isArray(accObj.history) ? accObj.history : []
       };
       try {
-        localStorage.setItem('taskpay_active_phone', cleanPhone);
+        localStorage.setItem('taskpay_pk_active_phone', cleanPhone);
       } catch (_) {}
 
       document.getElementById('authSection').style.display = 'none';
@@ -405,7 +480,7 @@
     }
 
     function renderDashboard() {
-      const formattedBal = `$${userData.balance.toFixed(2)}`;
+      const formattedBal = `${userData.balance.toLocaleString()} Rs`;
       document.getElementById('balanceDisplay').textContent = formattedBal;
       document.getElementById('completedCountDisplay').textContent = userData.completedCount;
       document.getElementById('userDisplayPhone').textContent = `📱 ${userData.phone} (${userData.name})`;
@@ -415,26 +490,27 @@
         <button class="btn-logout" onclick="logoutAccount()">Log Out</button>
       `;
 
-      const idx = userData.taskIndex % TASK_POOL.length;
-      const task = TASK_POOL[idx];
-      document.getElementById('taskPlatform').textContent = task.platform;
+      const idx = userData.taskIndex % WRITING_TASKS.length;
+      const task = WRITING_TASKS[idx];
+      document.getElementById('taskPlatform').textContent = task.client;
       document.getElementById('taskTitle').textContent = task.title;
       document.getElementById('taskDesc').textContent = task.desc;
 
-      const linkEl = document.getElementById('startTaskLink');
-      linkEl.href = task.url;
-      linkEl.textContent = task.btn;
+      const hintTags = task.keywords.slice(0, 6).map(k => `<span>${k}</span>`).join('');
+      document.getElementById('keywordHints').innerHTML = `Topic Keywords to include: ${hintTags}`;
 
-      const next1 = TASK_POOL[(idx + 1) % TASK_POOL.length];
-      const next2 = TASK_POOL[(idx + 2) % TASK_POOL.length];
+      updateWordCounter();
+
+      const next1 = WRITING_TASKS[(idx + 1) % WRITING_TASKS.length];
+      const next2 = WRITING_TASKS[(idx + 2) % WRITING_TASKS.length];
       document.getElementById('upcomingList').innerHTML = `
         <div class="queue-item">
           <span>${next1.title}</span>
-          <strong style="color:#34d399;">+$1.00</strong>
+          <strong style="color:#34d399; white-space:nowrap;">+500 Rs</strong>
         </div>
         <div class="queue-item">
           <span>${next2.title}</span>
-          <strong style="color:#34d399;">+$1.00</strong>
+          <strong style="color:#34d399; white-space:nowrap;">+500 Rs</strong>
         </div>
       `;
 
@@ -444,54 +520,144 @@
           <div class="hist-item">
             <div>
               <strong style="color:#e2e8f0;">${item.title}</strong>
-              <div style="font-size:11px; color:#64748b;">${item.time}</div>
+              <div style="font-size:11px; color:#64748b;">Verified (${item.words} words) • ${item.time}</div>
             </div>
-            <strong style="color:#34d399;">+$1.00</strong>
+            <strong style="color:#34d399; white-space:nowrap;">+500 Rs</strong>
           </div>
         `).join('');
       } else {
-        histBox.innerHTML = `<div style="font-size:12px; color:#64748b;">No tasks completed yet. Complete your first task above to earn $1.00!</div>`;
+        histBox.innerHTML = `<div style="font-size:12px; color:#64748b;">No tasks completed yet. Write and verify your first English story/blog above to earn 500 Rs!</div>`;
       }
     }
 
-    function markTaskStarted() {
-      taskStarted = true;
-      document.getElementById('taskWaitNote').style.display = 'block';
-      document.getElementById('claimTaskBtn').style.display = 'block';
+    function countWords(text) {
+      const cleaned = text.trim();
+      if (!cleaned) return 0;
+      return cleaned.split(/\s+/).filter(w => /[a-zA-Z0-9]/.test(w)).length;
     }
 
-    document.addEventListener('visibilitychange', () => {
-      if (!document.hidden && taskStarted && currentPhone) {
-        document.getElementById('claimTaskBtn').style.display = 'block';
-      }
-    });
+    function updateWordCounter() {
+      const text = document.getElementById('storyInput').value;
+      const words = countWords(text);
+      const idx = userData.taskIndex % WRITING_TASKS.length;
+      const minW = WRITING_TASKS[idx].minWords;
+      const badge = document.getElementById('wordCountText');
+      badge.textContent = `${words} / ${minW} min`;
+      badge.classList.toggle('ready', words >= minW);
+    }
 
-    function claimTaskReward() {
+    function verifyContentQuality(text, task) {
+      const trimmed = text.trim();
+      const wordsList = trimmed.toLowerCase().match(/[a-z]+/g) || [];
+      const totalWords = countWords(trimmed);
+
+      // 1. Check minimum length
+      if (totalWords < task.minWords) {
+        return {
+          ok: false,
+          reason: `Incomplete Content: You wrote only ${totalWords} words. At least ${task.minWords} words are required for a complete English story/blog.`
+        };
+      }
+
+      // 2. Check English characters ratio
+      const englishLetters = (trimmed.match(/[a-zA-Z]/g) || []).length;
+      if (englishLetters < trimmed.length * 0.65) {
+        return {
+          ok: false,
+          reason: 'Language Check Failed: Please write the complete story or blog in proper English.'
+        };
+      }
+
+      // 3. Check spam / copy-paste repetition
+      const uniqueWords = new Set(wordsList);
+      const uniqueRatio = uniqueWords.size / Math.max(wordsList.length, 1);
+      if (uniqueRatio < 0.32) {
+        return {
+          ok: false,
+          reason: 'Spam Detected: Too many repeated words. Please write a genuine, well-structured story or blog.'
+        };
+      }
+
+      // 4. Check proper sentence structure (at least 4 sentences)
+      const sentences = trimmed.split(/[.!?]+/).filter(s => s.trim().split(/\s+/).length >= 4);
+      if (sentences.length < 4) {
+        return {
+          ok: false,
+          reason: 'Incomplete Structure: Please write proper paragraphs and complete sentences (at least 4 full sentences with punctuation).'
+        };
+      }
+
+      // 5. Check topic relevance (matching topic keywords)
+      let matchedKeywords = 0;
+      for (const kw of task.keywords) {
+        if (uniqueWords.has(kw)) {
+          matchedKeywords++;
+        }
+      }
+      if (matchedKeywords < task.minMatches) {
+        return {
+          ok: false,
+          reason: `Off-Topic Content: Your text does not match the assigned topic ("${task.title}"). Please write directly about this topic and include relevant details.`
+        };
+      }
+
+      return { ok: true, words: totalWords };
+    }
+
+    function verifyAndSubmitTask() {
       if (!currentPhone) return;
 
-      const idx = userData.taskIndex % TASK_POOL.length;
-      const task = TASK_POOL[idx];
-      const nowStr = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+      const idx = userData.taskIndex % WRITING_TASKS.length;
+      const task = WRITING_TASKS[idx];
+      const content = document.getElementById('storyInput').value;
+      const btn = document.getElementById('submitVerifyBtn');
+      const statusBox = document.getElementById('verifyStatusBox');
 
-      userData.balance = Number((userData.balance + 1).toFixed(2));
-      userData.completedCount += 1;
-      userData.taskIndex += 1;
-      userData.history.push({ title: task.title, amount: 1, time: nowStr });
+      btn.disabled = true;
+      btn.textContent = 'Verifying Story & Topic Relevance...';
+      statusBox.className = 'verify-box checking';
+      statusBox.textContent = 'Checking word count, English grammar structure, and topic relevance...';
 
-      const accounts = getAllAccounts();
-      accounts[currentPhone] = userData;
-      saveAllAccounts(accounts);
+      setTimeout(() => {
+        const result = verifyContentQuality(content, task);
 
-      taskStarted = false;
-      document.getElementById('taskWaitNote').style.display = 'none';
-      document.getElementById('claimTaskBtn').style.display = 'none';
+        if (!result.ok) {
+          statusBox.className = 'verify-box failed';
+          statusBox.textContent = '✕ Verification Failed: ' + result.reason;
+          btn.disabled = false;
+          btn.textContent = 'Submit & Verify Content (+500 Rs)';
+          return;
+        }
 
-      renderDashboard();
+        // Verification passed -> Add 500 Rs & rotate to next task
+        const nowStr = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+        userData.balance += 500;
+        userData.completedCount += 1;
+        userData.taskIndex += 1;
+        userData.history.push({
+          title: task.title,
+          words: result.words,
+          amount: 500,
+          time: nowStr
+        });
 
-      const toast = document.getElementById('rewardToast');
-      toast.textContent = `🎉 +$1.00 added! Balance is now $${userData.balance.toFixed(2)}. Next task loaded!`;
-      toast.style.display = 'block';
-      setTimeout(() => { toast.style.display = 'none'; }, 3000);
+        const accounts = getAllAccounts();
+        accounts[currentPhone] = userData;
+        saveAllAccounts(accounts);
+
+        document.getElementById('storyInput').value = '';
+        statusBox.style.display = 'none';
+        statusBox.className = 'verify-box';
+        btn.disabled = false;
+        btn.textContent = 'Submit & Verify Content (+500 Rs)';
+
+        renderDashboard();
+
+        const toast = document.getElementById('rewardToast');
+        toast.textContent = `✓ Content Verified! +500 Rs added to your wallet (Total: ${userData.balance.toLocaleString()} Rs). Next topic loaded!`;
+        toast.style.display = 'block';
+        setTimeout(() => { toast.style.display = 'none'; }, 4000);
+      }, 900);
     }
 
     function openWithdrawModal() {
@@ -508,18 +674,22 @@
       const amt = Number(document.getElementById('wdAmount').value);
       const msg = document.getElementById('wdMsg');
 
+      msg.style.background = 'rgba(239, 68, 68, 0.14)';
+      msg.style.borderColor = '#ef4444';
+      msg.style.color = '#fca5a5';
+
       if (!acc || acc.length < 10) {
         msg.textContent = 'Please enter a valid EasyPaisa or JazzCash account number.';
         msg.style.display = 'block';
         return;
       }
-      if (!amt || amt < 100) {
-        msg.textContent = 'Minimum withdrawal limit is $100.00.';
+      if (!amt || amt < 5000) {
+        msg.textContent = 'Minimum withdrawal limit is 5,000 Rs.';
         msg.style.display = 'block';
         return;
       }
       if (amt > userData.balance) {
-        msg.textContent = `Insufficient balance. Your current balance is $${userData.balance.toFixed(2)}.`;
+        msg.textContent = `Insufficient balance. Your current balance is ${userData.balance.toLocaleString()} Rs.`;
         msg.style.display = 'block';
         return;
       }
@@ -527,15 +697,14 @@
       msg.style.background = 'rgba(16, 185, 129, 0.16)';
       msg.style.borderColor = '#10b981';
       msg.style.color = '#6ee7b7';
-      msg.textContent = 'Withdrawal request submitted! Processing within 24 hours.';
+      msg.textContent = 'Withdrawal request submitted! Payment will be sent within 24 hours.';
       msg.style.display = 'block';
     }
 
     function logoutAccount() {
       currentPhone = null;
-      taskStarted = false;
       try {
-        localStorage.removeItem('taskpay_active_phone');
+        localStorage.removeItem('taskpay_pk_active_phone');
       } catch (_) {}
       document.getElementById('headerActions').innerHTML = '';
       document.getElementById('dashboardSection').style.display = 'none';
@@ -543,10 +712,9 @@
       document.getElementById('passInput').value = '';
     }
 
-    // Restore session if already logged in on this browser
     (function init() {
       try {
-        const savedPhone = localStorage.getItem('taskpay_active_phone');
+        const savedPhone = localStorage.getItem('taskpay_pk_active_phone');
         const accounts = getAllAccounts();
         if (savedPhone && accounts[savedPhone]) {
           loginWithPhone(savedPhone, accounts[savedPhone]);
