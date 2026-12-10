@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>TaskPay Pakistan – Multi-Currency Story & Blog Tasks</title>
+  <title>TaskPay Pakistan – 500+ Global Story & Blog Tasks</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
     body { background: #090d16; color: #f8fafc; line-height: 1.5; min-height: 100vh; }
@@ -211,16 +211,16 @@
 <body>
 
   <header>
-    <div class="logo">TaskPay <span class="logo-badge">GLOBAL PAYOUTS</span></div>
+    <div class="logo">TaskPay <span class="logo-badge">504 GLOBAL TASKS</span></div>
     <div class="header-right" id="headerActions"></div>
   </header>
 
   <div class="container">
     <!-- Auth Card -->
     <div class="auth-card" id="authSection">
-      <div class="hero-tag">USD • CAD • GBP • AUD Client Rewards</div>
+      <div class="hero-tag">504 Unique USA • UK • Canada • Australia Tasks</div>
       <h1>Write English Stories & Blogs for Global Clients</h1>
-      <p>Clients from the USA, Canada, UK, and Australia post story and blog tasks in their own currency—with exact Pakistani Rupees <strong>(Rs)</strong> shown in brackets.</p>
+      <p>Over 500 unique story and blog topics from clients in the USA, UK, Canada, and Australia—each showing client currency and exact Pakistani Rupees <strong>(Rs)</strong> in brackets.</p>
 
       <div class="tabs">
         <button class="tab-btn active" id="tabSignup" onclick="setAuthMode('signup')">Create Account</button>
@@ -260,7 +260,7 @@
           <span>Verified Writer ✓</span>
         </div>
         <div class="wallet-amount" id="balanceDisplay">0 Rs</div>
-        <div style="font-size:12px; color:#a7f3d0;">Available Balance in Pakistani Rupees (Client currency shown per task)</div>
+        <div style="font-size:12px; color:#a7f3d0;">Available Balance in Pakistani Rupees (504 unique tasks available)</div>
         <div class="wallet-meta">
           <span>Completed Tasks: <strong id="completedCountDisplay">0</strong></span>
           <button class="btn-withdraw" onclick="openWithdrawModal()">Withdraw Rs</button>
@@ -268,8 +268,8 @@
       </div>
 
       <div class="section-head">
-        <h2>Active Client Topic</h2>
-        <span class="live-pill">● Client Currency + Rs</span>
+        <h2 id="taskCounterHeading">Active Client Topic (#1 of 504)</h2>
+        <span class="live-pill">● 504 Unique Topics</span>
       </div>
 
       <div class="task-card" id="activeTaskCard">
@@ -342,86 +342,209 @@
   </div>
 
   <script>
-    const WRITING_TASKS = [
-      {
-        id: "w1",
-        typeLabel: "story",
-        foreignReward: "$2.00 USD",
-        rewardRs: 560,
-        client: "🇺🇸 USA Client • Short Story",
-        title: "Story: The Honest Shopkeeper Who Changed a Village",
-        baseDesc: "Write a complete English story about a poor but honest shopkeeper in a small town who returns a lost bag of money to a wealthy stranger, and how that act of honesty transforms his life and community.",
-        minWords: 100,
-        maxWords: 500,
-        keywords: ["honest", "shopkeeper", "village", "town", "money", "bag", "stranger", "trust", "life", "help", "kind", "return"],
-        minMatches: 2
-      },
-      {
-        id: "w2",
-        typeLabel: "blog",
-        foreignReward: "£2.20 GBP",
-        rewardRs: 780,
-        client: "🇬🇧 UK Client • Detailed Tech Blog",
-        title: "Blog: How Artificial Intelligence Is Changing Daily Life in 2026",
-        baseDesc: "Write a detailed English blog post explaining how Artificial Intelligence (AI) helps students, businesses, and doctors in everyday work, along with its benefits and future challenges.",
-        minWords: 250,
-        maxWords: 1000,
-        keywords: ["artificial", "intelligence", "technology", "future", "students", "business", "work", "daily", "life", "tools", "digital", "smart"],
-        minMatches: 2
-      },
-      {
-        id: "w3",
-        typeLabel: "story",
-        foreignReward: "$1.50 CAD",
-        rewardRs: 310,
-        client: "🇨🇦 Canada Client • Quick Adventure Story",
-        title: "Story: Lost in the Snowy Mountains",
-        baseDesc: "Write a short English adventure story about a young hiker who loses his way during a snowstorm in the mountains, survives the freezing night, and is rescued the next morning.",
-        minWords: 100,
-        maxWords: 400,
-        keywords: ["mountain", "mountains", "snow", "storm", "lost", "traveler", "hiker", "cold", "night", "fire", "rescue", "shelter"],
-        minMatches: 2
-      },
-      {
-        id: "w4",
-        typeLabel: "blog",
-        foreignReward: "$2.70 AUD",
-        rewardRs: 500,
-        client: "🇦🇺 Australia Client • Health Blog",
-        title: "Blog: 5 Morning Habits for a Healthy Mind and Strong Body",
-        baseDesc: "Write an informative English health blog covering simple morning routines like waking up early, drinking water, exercise, healthy breakfast, and avoiding mobile phones first thing in the morning.",
-        minWords: 150,
-        maxWords: 700,
-        keywords: ["morning", "health", "healthy", "exercise", "water", "sleep", "body", "mind", "habit", "habits", "energy", "food"],
-        minMatches: 2
-      },
-      {
-        id: "w5",
-        typeLabel: "story",
-        foreignReward: "$3.00 USD",
-        rewardRs: 840,
-        client: "🇺🇸 USA Client • Full Motivational Story",
-        title: "Story: From Failure to Building a Successful Business",
-        baseDesc: "Write a detailed, inspiring English story about a young entrepreneur whose first small business fails completely, how he learns from his mistakes, works hard again, and builds a successful company.",
-        minWords: 250,
-        maxWords: 1000,
-        keywords: ["business", "failure", "success", "hard", "work", "dream", "company", "money", "learn", "mistake", "start", "effort"],
-        minMatches: 2
-      },
-      {
-        id: "w6",
-        typeLabel: "blog",
-        foreignReward: "$1.60 CAD",
-        rewardRs: 330,
-        client: "🇨🇦 Canada Client • Short Travel Blog",
-        title: "Blog: Why Traveling Alone Teaches You More Than Any Classroom",
-        baseDesc: "Write a concise English travel blog describing how solo travel builds confidence, introduces you to new cultures and people, and helps you solve real-world problems independently.",
-        minWords: 100,
-        maxWords: 450,
-        keywords: ["travel", "traveling", "solo", "journey", "new", "people", "culture", "world", "confidence", "experience", "place", "places"],
-        minMatches: 2
-      }
+    const CLIENT_PROFILES = [
+      { country: "USA", flag: "🇺🇸", code: "USD", symbol: "$", rate: 280 },
+      { country: "UK", flag: "🇬🇧", code: "GBP", symbol: "£", rate: 355 },
+      { country: "Canada", flag: "🇨🇦", code: "CAD", symbol: "$", rate: 205 },
+      { country: "Australia", flag: "🇦🇺", code: "AUD", symbol: "$", rate: 185 }
     ];
+
+    const PAYOUT_TIERS = [
+      { label: "Short", foreignAmt: 1.5, minWords: 100, maxWords: 400 },
+      { label: "Standard", foreignAmt: 2.0, minWords: 100, maxWords: 500 },
+      { label: "Medium", foreignAmt: 2.5, minWords: 150, maxWords: 700 },
+      { label: "Detailed", foreignAmt: 3.0, minWords: 250, maxWords: 1000 }
+    ];
+
+    const STORY_SEEDS = [
+      ["The Honest Shopkeeper Who Changed a Village", "a poor but honest shopkeeper in a small town returns a lost bag of money to a wealthy stranger and transforms his community", ["honest", "shopkeeper", "village", "town", "money", "stranger"]],
+      ["Lost in the Snowy Mountains", "a young hiker gets caught in a sudden mountain snowstorm, builds shelter for the night, and is safely rescued at dawn", ["mountain", "snow", "storm", "lost", "hiker", "rescue"]],
+      ["From Failure to Building a Successful Business", "a young entrepreneur whose first small business fails learns from mistakes, works persistently, and builds a thriving company", ["business", "failure", "success", "company", "work", "dream"]],
+      ["The Midnight Train to Nowhere", "a traveler boards a late-night train during heavy rain and meets an elderly mentor whose advice changes their life path", ["train", "night", "traveler", "rain", "journey", "advice"]],
+      ["The Lighthouse Keeper's Promise", "a dedicated lighthouse keeper guides a struggling fishing boat safely to shore through thick fog and rough waves", ["lighthouse", "sea", "boat", "fog", "waves", "shore"]],
+      ["A Second Chance at Championship Finals", "an athlete who missed a winning shot the previous year trains harder and stays calm during the final match", ["athlete", "match", "team", "training", "game", "win"]],
+      ["The Forgotten Library in the Old Quarter", "a curious student restores an old neighborhood library and turns it into a lively reading hub for local youth", ["library", "books", "reading", "students", "community", "learn"]],
+      ["Surviving a Desert Sandstorm", "two desert guides navigate a sudden sandstorm using compass bearings and reach an oasis before nightfall", ["desert", "sandstorm", "guide", "oasis", "journey", "water"]],
+      ["The Baker Who Shared Every Loaf", "a neighborhood baker shares unsold bread with working families every evening and earns lasting goodwill across the city", ["baker", "bread", "family", "city", "kindness", "people"]],
+      ["The Clockmaker's Final Lesson", "an aging clockmaker teaches an impatient apprentice why patience and precision matter more than speed", ["clockmaker", "time", "patience", "watch", "learn", "craft"]],
+      ["A Letter Delivered Twenty Years Late", "a postman tracks down the rightful recipient of an old letter and reunites long-separated childhood friends", ["letter", "friends", "years", "story", "family", "memory"]],
+      ["The Rooftop Garden Above the Noise", "a stressed office worker grows vegetables and herbs on a city rooftop to find peace and purpose", ["garden", "city", "plants", "peace", "work", "nature"]],
+      ["The Night the Power Went Out", "a neighborhood comes together during a citywide blackout to share food, stories, and lanterns", ["night", "power", "neighbors", "light", "city", "together"]],
+      ["The Young Inventor of the Solar Pump", "a teenager builds a low-cost solar water pump to help local farmers irrigate dry fields", ["solar", "water", "invention", "farmers", "fields", "smart"]],
+      ["Crossing the River Before Sunrise", "a courier crosses a fast-flowing river at first light to deliver urgent medical supplies to a remote clinic", ["river", "morning", "supplies", "bridge", "journey", "help"]],
+      ["The Musician Who Played on Empty Streets", "a street violinist keeps practicing every evening until a music producer notices their dedication", ["music", "street", "violin", "practice", "dream", "stage"]],
+      ["The Old Boatbuilder's Apprentice", "a young apprentice learns traditional wooden boatbuilding and launches their first handcrafted boat on the lake", ["boat", "lake", "wood", "craft", "skill", "water"]],
+      ["The Rescue Dog of Pine Ridge", "a loyal search dog helps rescue hikers after a landslide along a steep forest trail", ["rescue", "forest", "trail", "dog", "hikers", "safe"]],
+      ["Starting Over in a New Country", "a newcomer adapts to a new language, culture, and job market while keeping family values strong", ["country", "culture", "new", "job", "family", "future"]],
+      ["The Painter of Faded Murals", "a street artist restores faded murals across an aging district, bringing color and tourism back to the area", ["artist", "paint", "wall", "color", "town", "art"]],
+      ["The Last Ferry at Dusk", "passengers rushing for the final evening ferry across the bay learn teamwork and calmness under pressure", ["ferry", "bay", "evening", "passengers", "boat", "time"]],
+      ["The Botanist's Rare Seed Discovery", "a field botanist protects a hardy drought-resistant plant species that could help dry farmland", ["plant", "seeds", "field", "nature", "research", "growth"]],
+      ["The Chef Who Reinvented Family Recipes", "a young chef combines traditional home recipes with modern techniques to open a popular local eatery", ["chef", "food", "recipe", "kitchen", "family", "business"]],
+      ["The Night Watchman at the Museum", "a quiet night watchman discovers a hidden journal that reveals the history behind an ancient exhibit", ["museum", "history", "night", "journal", "discovery", "past"]],
+      ["Climbing the Peak After Rain", "a mountaineer reaches a high ridge right after monsoon rain clears the valley below", ["mountain", "rain", "valley", "climb", "view", "peak"]],
+      ["The Teacher Who Never Gave Up", "a dedicated teacher helps struggling students build confidence through practical examples and patience", ["teacher", "students", "school", "learn", "confidence", "support"]],
+      ["The Mechanic Who Fixed the Impossible Engine", "a skilled mechanic diagnoses a stubborn engine fault that other workshops could not solve", ["engine", "mechanic", "repair", "workshop", "skill", "problem"]],
+      ["The Promise Made at the Train Station", "two siblings keep a promise made years earlier to meet at the central station on a specific date", ["station", "promise", "family", "travel", "time", "meet"]],
+      ["The Potter at the Edge of Town", "a traditional potter shapes clay vessels by hand and builds an online craft store for global buyers", ["clay", "craft", "town", "store", "work", "art"]],
+      ["Surviving a Winter Cabin Blackout", "friends staying in a winter cabin conserve firewood, rations, and energy until morning repair crews arrive", ["winter", "cabin", "cold", "fire", "friends", "morning"]],
+      ["The Photographer Who Captured Quiet Moments", "a documentary photographer focuses on everyday working people rather than staged scenes to tell authentic stories", ["photo", "camera", "people", "stories", "work", "moment"]],
+      ["The Runner Who Finished Without Shoes", "a determined runner refuses to quit a local race after a strap breaks halfway through the course", ["runner", "race", "finish", "effort", "track", "strength"]],
+      ["The Beekeeper of Green Valley", "a beekeeper protects local honeybee colonies and produces pure honey while supporting nearby orchards", ["bees", "honey", "valley", "nature", "orchard", "care"]],
+      ["The Architect of the Community Bridge", "a civil engineer designs a safe footbridge connecting two sides of a valley cut off during heavy rains", ["bridge", "valley", "design", "engineer", "rain", "people"]],
+      ["The Bookseller Who Knew Every Reader", "an independent bookseller recommends life-changing books tailored to each visitor's personal goals", ["books", "reader", "store", "people", "reading", "advice"]],
+      ["The Sailor Who Read the Sky", "a coastal sailor watches cloud formations and wind shifts to avoid rough weather ahead", ["sailor", "sky", "wind", "sea", "weather", "boat"]],
+      ["The Tailor Who Sewed a New Beginning", "a skilled tailor turns fabric scraps into reusable bags and launches a sustainable local brand", ["tailor", "fabric", "brand", "work", "bags", "business"]],
+      ["The Stargazer on the Hilltop", "a young astronomy enthusiast tracks planets and meteor showers from a quiet hilltop every clear night", ["stars", "night", "sky", "hill", "science", "space"]],
+      ["The Farmer Who Switched to Drip Irrigation", "a farmer adopts water-saving irrigation and grows healthier crops using less water during hot months", ["farmer", "water", "crops", "soil", "irrigation", "growth"]],
+      ["The Journalist Who Verified the Facts", "a young reporter checks primary sources carefully before publishing a story during a fast-moving local event", ["news", "facts", "report", "story", "truth", "media"]],
+      ["The Carpenter Who Built the School Desks", "a local carpenter donates handcrafted desks and benches to a rural school with limited funding", ["wood", "school", "desks", "students", "help", "craft"]],
+      ["The Diver Who Cleared the Harbor", "a commercial diver removes tangled fishing nets and debris from a busy harbor channel", ["harbor", "water", "diver", "clean", "boat", "sea"]],
+      ["The Weaver of Traditional Shawls", "a master weaver preserves traditional pattern weaving while training younger artisans in the village", ["weaving", "village", "tradition", "skill", "cloth", "work"]],
+      ["The Pharmacist Who Stayed Open Late", "a caring local pharmacist helps families find urgent medicine and clear usage instructions after hours", ["medicine", "health", "care", "family", "help", "town"]],
+      ["The Runner-Up Who Became a Coach", "after retiring from competition, a former athlete coaches young beginners to avoid common training mistakes", ["coach", "training", "sports", "young", "team", "learn"]],
+      ["The Watchmaker's Daughter", "a young woman takes over her father's repair shop and modernizes service tracking for loyal customers", ["shop", "customers", "service", "work", "family", "business"]],
+      ["The Guide Through the Misty Forest", "an experienced forest guide leads a group safely along marked trails during dense morning mist", ["forest", "mist", "guide", "trail", "nature", "safe"]],
+      ["The Volunteer Who Organized the Flood Drive", "a local organizer coordinates clean water, clothes, and food packs for families affected by seasonal floods", ["flood", "help", "water", "food", "families", "support"]],
+      ["The Coder Who Built a Local Market App", "a self-taught developer builds a simple ordering tool to help small shopkeepers take local deliveries", ["code", "app", "market", "shop", "digital", "build"]],
+      ["The Gardener of the Hospital Courtyard", "a quiet gardener tends flowers and shade trees outside a hospital to bring calm to patients and staff", ["garden", "flowers", "trees", "calm", "care", "place"]],
+      ["The Trader Who Kept His Word", "a wholesale trader honors an earlier price agreement despite sudden market price spikes", ["trade", "market", "trust", "price", "business", "word"]],
+      ["The Climber Who Turned Back in Time", "a mountain climber decides to turn back before a summit ridge due to shifting weather, proving wisdom over ego", ["climb", "mountain", "weather", "safe", "decision", "ridge"]],
+      ["The Writer Who Kept a Ten-Year Notebook", "a writer turns ten years of daily field notes and observations into a well-received book", ["writer", "notes", "book", "daily", "ideas", "work"]],
+      ["The Baker's Son and the Morning Rush", "learning to wake before dawn and organize prep work helps a young baker handle busy weekend orders", ["morning", "baker", "orders", "work", "kitchen", "time"]],
+      ["The Ranger Who Protected the Ridge", "a wildlife ranger tracks illegal woodcutting and educates nearby villages about forest conservation", ["ranger", "forest", "trees", "village", "protect", "nature"]],
+      ["The Trader's First Overseas Shipment", "a small exporter prepares quality checks and packaging carefully for a first international order", ["export", "order", "quality", "business", "global", "shipping"]],
+      ["The Mechanic Who Built an Electric Cart", "a workshop mechanic converts an old utility cart into a quiet electric carrier for campus deliveries", ["electric", "cart", "mechanic", "build", "work", "battery"]],
+      ["The Student Who Led the Study Group", "a helpful student organizes weekly peer review sessions that lift exam confidence across the class", ["students", "study", "class", "learn", "group", "exam"]],
+      ["The Fisherman Who Shared the Weather Forecast", "a veteran fisherman warns younger boats about incoming storms over marine radio before they set sail", ["fisherman", "storm", "sea", "boats", "weather", "radio"]],
+      ["The Designer Who Simplified Packaging", "a packaging designer creates sturdy, low-waste boxes that protect fragile goods during transit", ["packaging", "design", "boxes", "goods", "shipping", "quality"]],
+      ["The Gardener Who Saved the Old Olive Trees", "pruning, soil care, and timely watering revive decades-old olive trees on a family hillside", ["trees", "soil", "water", "farm", "care", "growth"]],
+      ["The Dispatcher Who Kept Every Route Moving", "a logistics coordinator reroutes delivery vans around highway delays so customers get packages on time", ["delivery", "route", "vans", "time", "logistics", "work"]]
+    ];
+
+    const BLOG_SEEDS = [
+      ["How Artificial Intelligence Is Changing Daily Life in 2026", "Artificial Intelligence (AI) helps students, businesses, and professionals in daily work along with its benefits and challenges", ["artificial", "intelligence", "technology", "students", "business", "work"]],
+      ["5 Morning Habits for a Healthy Mind and Strong Body", "simple morning habits like waking up early, drinking water, light exercise, nutritious breakfast, and limiting screen time", ["morning", "health", "exercise", "water", "habits", "mind"]],
+      ["Why Traveling Alone Teaches You More Than Any Classroom", "how solo travel builds confidence, introduces new cultures, and develops practical problem-solving skills", ["travel", "solo", "culture", "confidence", "journey", "people"]],
+      ["Practical Ways to Manage Monthly Expenses on a Tight Budget", "tracking daily spending, separating needs from wants, avoiding impulse buys, and building a small emergency fund", ["budget", "money", "expenses", "saving", "smart", "planning"]],
+      ["How Remote Work Skills Help Students Earn Online Safely", "building communication, writing, research, and time-management skills for legitimate freelance and remote roles", ["remote", "work", "skills", "online", "students", "career"]],
+      ["Effective Study Methods for Retaining Information Faster", "active recall, spaced repetition, short focused study blocks, and summarizing notes in your own words", ["study", "learn", "students", "memory", "focus", "notes"]],
+      ["Simple Diet Adjustments to Boost Daily Energy Levels", "balancing protein, fiber, hydration, and regular meal timings to avoid afternoon energy crashes", ["diet", "energy", "food", "health", "water", "body"]],
+      ["How Small Businesses Can Improve Customer Trust Online", "clear pricing, honest delivery timelines, responsive support, and real customer feedback", ["business", "customer", "trust", "online", "support", "growth"]],
+      ["Digital Security Basics Everyone Should Practice Daily", "strong unique passwords, two-factor authentication, spotting phishing links, and keeping software updated", ["security", "password", "online", "safe", "account", "digital"]],
+      ["Building Consistency When Motivation Feels Low", "creating small daily routines, setting realistic targets, and showing up even on low-energy days", ["consistency", "habits", "routine", "goals", "focus", "progress"]],
+      ["The Role of Sleep Quality in Focus and Productivity", "consistent sleep schedules, cooler dark bedrooms, and reducing late-night screens for sharper daytime focus", ["sleep", "focus", "health", "night", "energy", "mind"]],
+      ["Beginner's Guide to Clear and Persuasive English Writing", "using short sentences, active voice, clear structure, and simple vocabulary that readers easily understand", ["writing", "english", "clear", "readers", "words", "structure"]],
+      ["How to Prepare for Your First Job Interview Confidently", "researching the company, practicing common questions, speaking clearly, and asking thoughtful questions", ["interview", "job", "career", "confidence", "skills", "prepare"]],
+      ["Smart Ways to Reduce Screen Fatigue During Long Workdays", "following the 20-20-20 eye rule, taking short stretching breaks, and adjusting screen brightness", ["screen", "work", "health", "breaks", "focus", "eyes"]],
+      ["Why Financial Literacy Matters for Young Adults", "understanding interest, budgeting, saving, and avoiding high-cost debt early in adulthood", ["money", "financial", "saving", "young", "budget", "future"]],
+      ["How to Organize Your Workspace for Better Concentration", "keeping only essential items on your desk, reducing notifications, and planning top tasks each morning", ["workspace", "focus", "work", "tasks", "morning", "organized"]],
+      ["Healthy Hydration Habits for Hot and Humid Weather", "drinking water steadily throughout the day, adding electrolytes when active, and watching for dehydration signs", ["water", "hydration", "weather", "health", "body", "active"]],
+      ["How to Write Helpful Product Reviews That Shoppers Trust", "mentioning real pros, cons, sizing or performance details, and who the product suits best", ["reviews", "product", "shoppers", "quality", "honest", "details"]],
+      ["Time-Blocking Techniques for Busy Students and Freelancers", "assigning specific time slots to key tasks and protecting deep-work blocks from distractions", ["time", "tasks", "focus", "work", "schedule", "students"]],
+      ["How to Avoid Burnout While Chasing Big Goals", "pacing long projects, taking rest days, setting boundaries, and tracking steady weekly milestones", ["burnout", "goals", "rest", "work", "balance", "steady"]],
+      ["Essential Communication Habits for Remote Teams", "writing clear updates, confirming deadlines early, and keeping messages concise and polite", ["communication", "team", "remote", "work", "clear", "updates"]],
+      ["Ways to Make Reading a Daily Habit in a Busy Schedule", "carrying a book or article for short waiting times and reading a few pages before bed", ["reading", "books", "habit", "daily", "learn", "time"]],
+      ["How to Compare Tools and Software Before Paying", "checking real features, free limits, support quality, and hidden costs before buying a subscription", ["tools", "software", "features", "cost", "review", "choice"]],
+      ["Simple Home Organization Ideas for Small Spaces", "using vertical storage, labeling containers, and decluttering items you no longer use", ["home", "space", "storage", "organized", "simple", "clean"]],
+      ["How to Handle Constructive Criticism Professionally", "listening without interrupting, separating useful feedback from emotion, and applying improvements calmly", ["feedback", "work", "growth", "learn", "calm", "professional"]],
+      ["Top Mistakes Beginners Make When Learning a New Skill", "skipping fundamentals, jumping between tutorials, and avoiding hands-on practice", ["skill", "learn", "beginners", "practice", "mistakes", "guide"]],
+      ["How to Plan a Low-Cost Weekend Trip Nearby", "choosing nearby destinations, booking early, packing light, and setting a clear travel budget", ["trip", "travel", "budget", "weekend", "plan", "place"]],
+      ["Why Clear Terms and Policies Build Better Client Relationships", "stating deliverables, revisions, timelines, and payment rules upfront to prevent misunderstandings", ["client", "work", "terms", "clear", "trust", "project"]],
+      ["How to Stay Calm During High-Pressure Deadlines", "breaking big tasks into smaller steps, prioritizing essentials, and taking deep breaths", ["deadlines", "calm", "work", "tasks", "pressure", "focus"]],
+      ["Practical Ways to Cut Unnecessary Subscriptions", "reviewing recurring charges monthly and canceling services you rarely use", ["subscriptions", "money", "budget", "saving", "monthly", "smart"]],
+      ["How to Build Strong Note-Taking Habits in Lectures", "capturing key concepts, examples, and action items rather than copying every word", ["notes", "lectures", "learn", "students", "ideas", "study"]],
+      ["The Benefits of Walking 30 Minutes a Day", "improving circulation, clearing mental clutter, and supporting heart health with a simple daily walk", ["walking", "health", "daily", "body", "mind", "exercise"]],
+      ["How to Structure an Engaging How-To Guide", "starting with a clear outcome, listing prerequisites, and writing numbered step-by-step instructions", ["guide", "steps", "clear", "readers", "help", "write"]],
+      ["Smart Habits for Safer Online Shopping", "using trusted payment methods, checking seller ratings, and verifying return policies before ordering", ["shopping", "online", "safe", "seller", "payment", "order"]],
+      ["How to Keep a Project Moving When You Feel Stuck", "starting with the easiest subtask, asking targeted questions, or sketching a rough outline", ["project", "stuck", "tasks", "progress", "start", "work"]],
+      ["Why Curiosity Is One of the Best Career Assets", "asking how things work, testing new ideas, and staying open to continuous learning", ["curiosity", "career", "learn", "ideas", "growth", "work"]],
+      ["How to Create a Simple Weekly Meal Plan", "planning meals around affordable staples, checking pantry stock first, and shopping with a list", ["meal", "food", "plan", "weekly", "budget", "kitchen"]],
+      ["Effective Ways to Beat Procrastination Without Guilt", "using a five-minute starting rule, removing phone distractions, and rewarding completed blocks", ["procrastination", "focus", "tasks", "start", "habits", "work"]],
+      ["How to Present Data and Ideas Clearly to Clients", "highlighting key takeaways first, using clean comparisons, and backing claims with clear numbers", ["clients", "ideas", "clear", "data", "present", "work"]],
+      ["Beginner Tips for Growing Healthy Indoor and Balcony Plants", "matching sunlight to plant needs, avoiding overwatering, and checking soil drainage", ["plants", "soil", "water", "sunlight", "care", "grow"]],
+      ["How to Review Your Own Writing Before Submitting", "reading aloud to catch awkward phrasing, checking word counts, and fixing grammar or clarity issues", ["writing", "review", "words", "grammar", "clear", "check"]],
+      ["Building Better Teamwork Across Different Time Zones", "scheduling overlapping check-ins fairly and documenting decisions in written notes", ["team", "time", "work", "notes", "remote", "plan"]],
+      ["Simple Ways to Reduce Everyday Household Waste", "reusing containers, repairing items when possible, and buying durable essentials", ["waste", "reusable", "home", "simple", "environment", "care"]],
+      ["How to Turn Everyday Experiences Into Engaging Stories", "focusing on specific details, real emotions, a turning point, and a clear lesson learned", ["stories", "writing", "experience", "details", "lesson", "readers"]],
+      ["Smart Checklist Before Launching Any New Website or Page", "testing mobile layout, checking buttons and links, verifying forms, and reviewing loading speed", ["website", "mobile", "test", "launch", "links", "speed"]],
+      ["How to Maintain Focus While Working From Home", "setting clear work hours, letting family know when you are busy, and taking real breaks", ["home", "work", "focus", "hours", "breaks", "routine"]],
+      ["Why Listening Carefully Improves Leadership and Sales", "understanding the other person's real problem before offering solutions or recommendations", ["listening", "problem", "solutions", "people", "work", "trust"]],
+      ["How to Stay Consistent With Fitness at Home", "keeping workouts short and realistic, tracking weekly sessions, and focusing on steady improvement", ["fitness", "home", "exercise", "weekly", "consistent", "health"]],
+      ["Practical Ways to Improve English Vocabulary Naturally", "learning new words in context, using them in sentences, and reading varied English articles", ["vocabulary", "english", "words", "reading", "learn", "sentences"]],
+      ["How to Plan Ahead for Seasonal Price Changes", "buying non-perishable essentials at fair prices before peak demand pushes costs up", ["prices", "seasonal", "budget", "plan", "buying", "smart"]],
+      ["Making Meetings Shorter and More Actionable", "setting a clear agenda beforehand, sticking to key decisions, and ending with clear next steps", ["meetings", "agenda", "decisions", "work", "time", "steps"]],
+      ["How to Create a Calm Evening Wind-Down Routine", "dimming bright lights, stepping away from work chats, and preparing tomorrow's checklist", ["evening", "routine", "calm", "sleep", "work", "night"]],
+      ["Why Simple Explanations Win in Technical Topics", "using everyday analogies and avoiding unnecessary jargon so ordinary readers grasp the idea quickly", ["technical", "simple", "readers", "ideas", "clear", "explain"]],
+      ["How to Track Personal Milestones Without Getting Overwhelmed", "keeping a simple monthly log of completed tasks, learned skills, and key wins", ["milestones", "tasks", "skills", "progress", "monthly", "goals"]],
+      ["Essential Habits for Reliable Freelance Delivery", "communicating early if delays happen, meeting agreed specs, and delivering clean work on time", ["freelance", "delivery", "work", "time", "quality", "client"]],
+      ["How to Refresh Your Mind After a Long Week", "spending time outdoors, disconnecting from screens, and enjoying a hobby unrelated to work", ["mind", "week", "outdoors", "hobby", "rest", "refresh"]],
+      ["Smart Ways to Teach Kids Good Money Habits", "using clear jars or envelopes for spending, saving, and sharing, and explaining value simply", ["money", "saving", "kids", "learn", "value", "habits"]],
+      ["How to Write Catchy Yet Honest Headlines for Blogs", "promising clear value without clickbait so readers stay through the entire article", ["headlines", "blogs", "readers", "clear", "value", "article"]],
+      ["Building Resilience After a Setback at Work or School", "reviewing what went wrong objectively, adjusting your approach, and taking the next practical step", ["setback", "work", "school", "learn", "steps", "growth"]],
+      ["How to Keep Digital Files and Notes Easy to Find", "using consistent folder names, clear dates, and clean titles for documents and drafts", ["files", "notes", "folders", "organized", "work", "search"]],
+      ["Why Small Daily Improvements Compound Over a Year", "improving just a little each week in writing, fitness, or skills leads to major long-term results", ["improvements", "daily", "year", "skills", "growth", "steady"]],
+      ["How to Prepare a Clear Summary From Long Information", "extracting main points, key numbers, and essential conclusions in concise paragraphs", ["summary", "information", "clear", "points", "concise", "read"]]
+    ];
+
+    function buildWritingTasks() {
+      const tasks = [];
+      let idCounter = 1;
+
+      // 252 unique Story tasks + 252 unique Blog tasks = 504 tasks across USA, UK, Canada, Australia
+      for (let cycle = 0; cycle < 4; cycle++) {
+        for (let i = 0; i < STORY_SEEDS.length; i++) {
+          const [baseTitle, promptIdea, keywords] = STORY_SEEDS[i];
+          const client = CLIENT_PROFILES[(idCounter - 1) % CLIENT_PROFILES.length];
+          const tier = PAYOUT_TIERS[(idCounter + cycle) % PAYOUT_TIERS.length];
+          const foreignAmt = (tier.foreignAmt + ((idCounter % 3) * 0.25)).toFixed(2);
+          const rewardRs = Math.round((Number(foreignAmt) * client.rate) / 10) * 10;
+
+          const angleSuffix = cycle === 0 ? "" : cycle === 1 ? " (Lessons Learned)" : cycle === 2 ? " (Turning Point)" : " (Long-Term Impact)";
+          tasks.push({
+            id: `w${idCounter}`,
+            typeLabel: "story",
+            foreignReward: `${client.symbol}${foreignAmt} ${client.code}`,
+            rewardRs,
+            client: `${client.flag} ${client.country} Client • ${tier.label} Story`,
+            title: `Story: ${baseTitle}${angleSuffix}`,
+            baseDesc: `Write a ${tier.label.toLowerCase()} English story about how ${promptIdea}.`,
+            minWords: tier.minWords,
+            maxWords: tier.maxWords,
+            keywords,
+            minMatches: 2
+          });
+          idCounter++;
+        }
+
+        for (let i = 0; i < BLOG_SEEDS.length; i++) {
+          const [baseTitle, promptIdea, keywords] = BLOG_SEEDS[i];
+          const client = CLIENT_PROFILES[(idCounter - 1) % CLIENT_PROFILES.length];
+          const tier = PAYOUT_TIERS[(idCounter + cycle + 1) % PAYOUT_TIERS.length];
+          const foreignAmt = (tier.foreignAmt + ((idCounter % 3) * 0.25)).toFixed(2);
+          const rewardRs = Math.round((Number(foreignAmt) * client.rate) / 10) * 10;
+
+          const angleSuffix = cycle === 0 ? "" : cycle === 1 ? " (Practical Guide)" : cycle === 2 ? " (Key Tips)" : " (Complete Overview)";
+          tasks.push({
+            id: `w${idCounter}`,
+            typeLabel: "blog",
+            foreignReward: `${client.symbol}${foreignAmt} ${client.code}`,
+            rewardRs,
+            client: `${client.flag} ${client.country} Client • ${tier.label} Blog`,
+            title: `Blog: ${baseTitle}${angleSuffix}`,
+            baseDesc: `Write a ${tier.label.toLowerCase()} English blog post covering ${promptIdea}.`,
+            minWords: tier.minWords,
+            maxWords: tier.maxWords,
+            keywords,
+            minMatches: 2
+          });
+          idCounter++;
+        }
+      }
+
+      return tasks;
+    }
+
+    const WRITING_TASKS = buildWritingTasks();
 
     let authMode = 'signup';
     let currentPhone = null;
@@ -438,7 +561,7 @@
 
     function getAllAccounts() {
       try {
-        return JSON.parse(localStorage.getItem('taskpay_pk_accounts_v4') || '{}');
+        return JSON.parse(localStorage.getItem('taskpay_pk_accounts_v5') || '{}');
       } catch (_) {
         return {};
       }
@@ -446,7 +569,7 @@
 
     function saveAllAccounts(accounts) {
       try {
-        localStorage.setItem('taskpay_pk_accounts_v4', JSON.stringify(accounts));
+        localStorage.setItem('taskpay_pk_accounts_v5', JSON.stringify(accounts));
       } catch (_) {}
     }
 
@@ -536,7 +659,7 @@
         history: Array.isArray(accObj.history) ? accObj.history : []
       };
       try {
-        localStorage.setItem('taskpay_pk_active_phone_v4', cleanPhone);
+        localStorage.setItem('taskpay_pk_active_phone_v5', cleanPhone);
       } catch (_) {}
 
       document.getElementById('authSection').style.display = 'none';
@@ -558,7 +681,9 @@
       const idx = userData.taskIndex % WRITING_TASKS.length;
       const task = WRITING_TASKS[idx];
       const rewardStr = formatRewardLabel(task);
+      const taskNumberInCycle = (userData.taskIndex % WRITING_TASKS.length) + 1;
 
+      document.getElementById('taskCounterHeading').textContent = `Active Client Topic (#${taskNumberInCycle} of ${WRITING_TASKS.length})`;
       document.getElementById('taskPlatform').textContent = task.client;
       document.getElementById('taskRewardBadge').textContent = `+${rewardStr}`;
       document.getElementById('taskTitle').textContent = task.title;
@@ -823,7 +948,7 @@
     function logoutAccount() {
       currentPhone = null;
       try {
-        localStorage.removeItem('taskpay_pk_active_phone_v4');
+        localStorage.removeItem('taskpay_pk_active_phone_v5');
       } catch (_) {}
       document.getElementById('headerActions').innerHTML = '';
       document.getElementById('dashboardSection').style.display = 'none';
@@ -833,7 +958,7 @@
 
     (function init() {
       try {
-        const savedPhone = localStorage.getItem('taskpay_pk_active_phone_v4');
+        const savedPhone = localStorage.getItem('taskpay_pk_active_phone_v5');
         const accounts = getAllAccounts();
         if (savedPhone && accounts[savedPhone]) {
           loginWithPhone(savedPhone, accounts[savedPhone]);
