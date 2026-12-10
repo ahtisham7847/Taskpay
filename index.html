@@ -8,7 +8,6 @@
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
     body { background: #090d16; color: #f8fafc; line-height: 1.5; min-height: 100vh; }
 
-    /* Header */
     header {
       display: flex; justify-content: space-between; align-items: center;
       padding: 14px 20px; background: rgba(15, 23, 42, 0.9);
@@ -29,10 +28,8 @@
       padding: 6px 12px; border-radius: 8px; font-size: 12px; font-weight: 600; cursor: pointer;
     }
 
-    /* Container */
     .container { max-width: 520px; margin: 0 auto; padding: 20px 16px 60px; }
 
-    /* Auth Card */
     .auth-card {
       background: #111827; border: 1px solid #1f2937; border-radius: 20px;
       padding: 24px 20px; margin-top: 24px; box-shadow: 0 20px 40px rgba(0,0,0,0.45);
@@ -77,7 +74,6 @@
       background: linear-gradient(135deg, #10b981, #059669); color: #fff;
       font-size: 15px; font-weight: 800; cursor: pointer; margin-top: 4px;
     }
-    .btn-main:hover { opacity: 0.95; }
     .btn-main:disabled { opacity: 0.6; cursor: not-allowed; }
 
     .msg-error {
@@ -89,11 +85,10 @@
       color: #6ee7b7; padding: 10px 12px; border-radius: 10px; font-size: 13px; font-weight: 700; margin-bottom: 14px; text-align: center;
     }
 
-    /* Dashboard */
     .wallet-banner {
       background: linear-gradient(135deg, #065f46, #047857, #0f172a);
       border: 1px solid rgba(52, 211, 153, 0.35); border-radius: 20px;
-      padding: 22px; margin-bottom: 18px; position: relative; overflow: hidden;
+      padding: 22px; margin-bottom: 18px;
     }
     .wallet-top { display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: #a7f3d0; }
     .wallet-amount { font-size: 42px; font-weight: 900; color: #fff; margin: 6px 0; letter-spacing: -1px; }
@@ -103,7 +98,6 @@
       border-radius: 8px; font-weight: 800; font-size: 12px; cursor: pointer;
     }
 
-    /* Active Task Card */
     .section-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
     .section-head h2 { font-size: 16px; font-weight: 800; }
     .live-pill {
@@ -113,7 +107,7 @@
 
     .task-card {
       background: #111827; border: 1px solid #1f2937; border-radius: 18px;
-      padding: 20px; margin-bottom: 16px; transition: transform 0.2s;
+      padding: 20px; margin-bottom: 16px;
     }
     .task-type-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
     .task-platform {
@@ -128,40 +122,30 @@
     .task-desc { font-size: 13px; color: #94a3b8; margin-bottom: 16px; }
 
     .btn-task {
-      width: 100%; padding: 13px; border-radius: 12px; border: none;
-      background: #2563eb; color: #fff; font-size: 14px; font-weight: 800; cursor: pointer;
+      display: block; width: 100%; padding: 13px; border-radius: 12px; border: none;
+      background: #2563eb; color: #fff; font-size: 14px; font-weight: 800;
+      cursor: pointer; text-align: center; text-decoration: none;
     }
     .btn-task:hover { background: #1d4ed8; }
     .btn-claim {
       width: 100%; padding: 13px; border-radius: 12px; border: none;
       background: linear-gradient(135deg, #f59e0b, #d97706); color: #fff;
-      font-size: 14px; font-weight: 800; cursor: pointer; display: none;
+      font-size: 14px; font-weight: 800; cursor: pointer; display: none; margin-top: 8px;
     }
-
     .task-status-note {
       font-size: 12px; color: #fbbf24; text-align: center; margin-top: 10px; display: none; font-weight: 600;
     }
 
-    /* Queue Preview */
-    .up-next {
+    .up-next, .history-box {
       background: #111827; border: 1px solid #1f2937; border-radius: 14px; padding: 14px; margin-bottom: 16px;
     }
     .up-next-title { font-size: 12px; color: #94a3b8; font-weight: 700; margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.5px; }
-    .queue-item {
+    .queue-item, .hist-item {
       display: flex; justify-content: space-between; align-items: center;
       padding: 8px 0; border-bottom: 1px solid #1f2937; font-size: 13px;
     }
-    .queue-item:last-child { border-bottom: none; }
+    .queue-item:last-child, .hist-item:last-child { border-bottom: none; }
 
-    /* History */
-    .history-box { background: #111827; border: 1px solid #1f2937; border-radius: 14px; padding: 14px; }
-    .hist-item {
-      display: flex; justify-content: space-between; align-items: center;
-      padding: 8px 0; border-bottom: 1px solid #1f2937; font-size: 12px;
-    }
-    .hist-item:last-child { border-bottom: none; }
-
-    /* Withdraw Modal */
     .modal-bg {
       display: none; position: fixed; inset: 0; background: rgba(2, 6, 23, 0.85);
       z-index: 50; align-items: center; justify-content: center; padding: 16px;
@@ -184,7 +168,6 @@
   </header>
 
   <div class="container">
-    <!-- Auth Screen -->
     <div class="auth-card" id="authSection">
       <div class="hero-tag">Instant $1.00 Reward Per Task</div>
       <h1>Complete Simple Tasks & Earn Dollars</h1>
@@ -218,14 +201,14 @@
       <button class="btn-main" id="authBtn" onclick="handleAuthSubmit()">Create Account & Start Earning</button>
     </div>
 
-    <!-- Dashboard Screen -->
     <div id="dashboardSection" style="display:none;">
       <div class="msg-success" id="rewardToast"></div>
+      <div class="msg-error" id="dbErrorBox"></div>
 
       <div class="wallet-banner">
         <div class="wallet-top">
           <span id="userDisplayPhone">📱 +92 3000000000</span>
-          <span>Cloud Synced ✓</span>
+          <span id="syncStatus">Cloud Synced ✓</span>
         </div>
         <div class="wallet-amount" id="balanceDisplay">$0.00</div>
         <div style="font-size:12px; color:#a7f3d0;">Available Balance (Safe across all your devices)</div>
@@ -242,15 +225,19 @@
 
       <div class="task-card" id="activeTaskCard">
         <div class="task-type-row">
-          <span class="task-platform" id="taskPlatform">👤 Social Follow</span>
+          <span class="task-platform" id="taskPlatform">🎵 TikTok Follow</span>
           <span class="task-reward">+$1.00</span>
         </div>
         <div class="task-title" id="taskTitle">Follow Creator on TikTok</div>
-        <div class="task-desc" id="taskDesc">Click the button below, follow the profile, and return to this page to collect your $1.00 reward.</div>
+        <div class="task-desc" id="taskDesc">Tap the button below to open TikTok, follow the profile, and come back to claim $1.00.</div>
 
-        <button class="btn-task" id="startTaskBtn" onclick="startCurrentTask()">Open Link & Follow (+$1.00)</button>
-        <button class="btn-claim" id="claimTaskBtn" onclick="claimTaskReward()">✓ I Have Followed — Collect $1.00</button>
-        <div class="task-status-note" id="taskWaitNote">Checking task visit... Come back here after completing the action to collect $1.00!</div>
+        <!-- Direct link so mobile/desktop never blocks popup -->
+        <a class="btn-task" id="startTaskLink" href="https://www.tiktok.com/" target="_blank" rel="noopener noreferrer" onclick="markTaskStarted()">
+          Open TikTok & Follow (+$1.00)
+        </a>
+
+        <button class="btn-claim" id="claimTaskBtn" onclick="claimTaskReward()">✓ I Have Done It — Collect $1.00</button>
+        <div class="task-status-note" id="taskWaitNote">Link opened! Complete the action, return here, and tap "Collect $1.00".</div>
       </div>
 
       <div class="up-next">
@@ -267,7 +254,6 @@
     </div>
   </div>
 
-  <!-- Withdraw Modal -->
   <div class="modal-bg" id="withdrawModal">
     <div class="modal-box">
       <button class="modal-close" onclick="closeWithdrawModal()">✕</button>
@@ -326,21 +312,19 @@
     const auth = getAuth(app);
     const db = getDatabase(app);
 
-    // Dynamic Rotating Task Pool ($1.00 each)
     const TASK_POOL = [
-      { id: "t1", platform: "🎵 TikTok Follow", title: "Follow Official Creator Account", desc: "Tap below to open the profile, hit Follow, and come back to claim $1.00.", btn: "Follow User (+$1.00)", url: "https://www.tiktok.com" },
-      { id: "t2", platform: "▶️ YouTube Watch", title: "Watch Featured Video (15 Seconds)", desc: "Open the video link, watch for a few seconds, and return here for $1.00.", btn: "Watch Video (+$1.00)", url: "https://www.youtube.com" },
-      { id: "t3", platform: "📸 Instagram Follow", title: "Follow Partner Brand Page", desc: "Visit the Instagram page, press Follow, then return to collect $1.00.", btn: "Follow Page (+$1.00)", url: "https://www.instagram.com" },
-      { id: "t4", platform: "👍 Facebook Like", title: "Like & Follow Community Page", desc: "Open the Facebook page, tap Like/Follow, and return to add $1.00.", btn: "Like & Follow (+$1.00)", url: "https://www.facebook.com" },
-      { id: "t5", platform: "▶️ YouTube Subscribe", title: "Subscribe to Trending Channel", desc: "Click below, press Subscribe on the channel, and come back for $1.00.", btn: "Subscribe (+$1.00)", url: "https://www.youtube.com" },
-      { id: "t6", platform: "🎵 TikTok Video", title: "Watch & Like Short Reel", desc: "Open the short video, tap Like, and return here to receive $1.00.", btn: "Watch & Like (+$1.00)", url: "https://www.tiktok.com" },
-      { id: "t7", platform: "𝕏 Social Follow", title: "Follow Verified Profile", desc: "Open the profile link, click Follow, and come back to collect $1.00.", btn: "Follow Profile (+$1.00)", url: "https://x.com" }
+      { id: "t1", platform: "🎵 TikTok Follow", title: "Follow Official Creator Account", desc: "Tap below to open TikTok, follow the profile, and come back to claim $1.00.", btn: "Open TikTok & Follow (+$1.00)", url: "https://www.tiktok.com/" },
+      { id: "t2", platform: "▶️ YouTube Watch", title: "Watch Featured Video (15 Seconds)", desc: "Open YouTube, watch a short clip, and return here for $1.00.", btn: "Open YouTube & Watch (+$1.00)", url: "https://www.youtube.com/" },
+      { id: "t3", platform: "📸 Instagram Follow", title: "Follow Partner Brand Page", desc: "Visit Instagram, press Follow, then return to collect $1.00.", btn: "Open Instagram & Follow (+$1.00)", url: "https://www.instagram.com/" },
+      { id: "t4", platform: "👍 Facebook Like", title: "Like & Follow Community Page", desc: "Open Facebook, tap Like/Follow, and return to add $1.00.", btn: "Open Facebook & Like (+$1.00)", url: "https://www.facebook.com/" },
+      { id: "t5", platform: "▶️ YouTube Subscribe", title: "Subscribe to Trending Channel", desc: "Click below, press Subscribe on YouTube, and come back for $1.00.", btn: "Open YouTube & Subscribe (+$1.00)", url: "https://www.youtube.com/" },
+      { id: "t6", platform: "🎵 TikTok Video", title: "Watch & Like Short Reel", desc: "Open TikTok, tap Like on a video, and return here to receive $1.00.", btn: "Open TikTok & Like (+$1.00)", url: "https://www.tiktok.com/" }
     ];
 
     let authMode = 'signup';
     let currentUser = null;
     let userData = { balance: 0, completedCount: 0, taskIndex: 0, history: [] };
-    let taskOpenedAt = null;
+    let taskStarted = false;
     let unsubscribeUser = null;
 
     function normalizePhone(raw) {
@@ -352,6 +336,12 @@
 
     function phoneToInternalEmail(cleanPhone) {
       return `pk_${cleanPhone}@taskpay.local`;
+    }
+
+    function showDbError(text) {
+      const box = document.getElementById('dbErrorBox');
+      box.textContent = text;
+      box.style.display = 'block';
     }
 
     function setAuthMode(mode) {
@@ -398,14 +388,18 @@
       try {
         if (authMode === 'signup') {
           const cred = await createUserWithEmailAndPassword(auth, internalEmail, password);
-          await set(ref(db, `users/${cred.user.uid}`), {
-            name: name,
-            phone: `+92${cleanPhone}`,
-            balance: 0,
-            completedCount: 0,
-            taskIndex: 0,
-            history: []
-          });
+          try {
+            await set(ref(db, `users/${cred.user.uid}`), {
+              name: name,
+              phone: `+92${cleanPhone}`,
+              balance: 0,
+              completedCount: 0,
+              taskIndex: 0,
+              history: []
+            });
+          } catch (dbErr) {
+            console.warn('Initial DB write issue:', dbErr);
+          }
         } else {
           await signInWithEmailAndPassword(auth, internalEmail, password);
         }
@@ -434,33 +428,39 @@
         currentUser = user;
         document.getElementById('authSection').style.display = 'none';
         document.getElementById('dashboardSection').style.display = 'block';
+        document.getElementById('dbErrorBox').style.display = 'none';
 
         const userRef = ref(db, `users/${user.uid}`);
-        const snap = await get(userRef);
-        if (!snap.exists()) {
-          const fallbackPhone = user.email ? user.email.replace('pk_', '+92').replace('@taskpay.local', '') : 'User';
-          await set(userRef, {
-            name: 'Member',
-            phone: fallbackPhone,
-            balance: 0,
-            completedCount: 0,
-            taskIndex: 0,
-            history: []
-          });
-        }
+        try {
+          const snap = await get(userRef);
+          if (!snap.exists()) {
+            const fallbackPhone = user.email ? user.email.replace('pk_', '+92').replace('@taskpay.local', '') : 'User';
+            await set(userRef, {
+              name: 'Member',
+              phone: fallbackPhone,
+              balance: 0,
+              completedCount: 0,
+              taskIndex: 0,
+              history: []
+            });
+          }
 
-        unsubscribeUser = onValue(userRef, (snapshot) => {
-          const val = snapshot.val() || {};
-          userData = {
-            name: val.name || 'Member',
-            phone: val.phone || '',
-            balance: Number(val.balance || 0),
-            completedCount: Number(val.completedCount || 0),
-            taskIndex: Number(val.taskIndex || 0),
-            history: Array.isArray(val.history) ? val.history : []
-          };
+          unsubscribeUser = onValue(userRef, (snapshot) => {
+            const val = snapshot.val() || {};
+            userData = {
+              name: val.name || 'Member',
+              phone: val.phone || '',
+              balance: Number(val.balance || 0),
+              completedCount: Number(val.completedCount || 0),
+              taskIndex: Number(val.taskIndex || 0),
+              history: Array.isArray(val.history) ? val.history : []
+            };
+            renderDashboard();
+          });
+        } catch (err) {
+          showDbError('Firebase Realtime Database is not enabled yet. Go to Firebase Console -> Build -> Realtime Database -> Create Database (Test Mode).');
           renderDashboard();
-        });
+        }
       } else {
         currentUser = null;
         document.getElementById('authSection').style.display = 'block';
@@ -480,15 +480,16 @@
         <button class="btn-logout" onclick="logoutAccount()">Log Out</button>
       `;
 
-      // Render active rotating task
       const idx = userData.taskIndex % TASK_POOL.length;
       const task = TASK_POOL[idx];
       document.getElementById('taskPlatform').textContent = task.platform;
       document.getElementById('taskTitle').textContent = task.title;
       document.getElementById('taskDesc').textContent = task.desc;
-      document.getElementById('startTaskBtn').textContent = task.btn;
 
-      // Render upcoming 2 tasks
+      const linkEl = document.getElementById('startTaskLink');
+      linkEl.href = task.url;
+      linkEl.textContent = task.btn;
+
       const next1 = TASK_POOL[(idx + 1) % TASK_POOL.length];
       const next2 = TASK_POOL[(idx + 2) % TASK_POOL.length];
       document.getElementById('upcomingList').innerHTML = `
@@ -502,7 +503,6 @@
         </div>
       `;
 
-      // Render history
       const histBox = document.getElementById('historyList');
       if (userData.history.length > 0) {
         histBox.innerHTML = userData.history.slice().reverse().slice(0, 8).map(item => `
@@ -517,21 +517,14 @@
       }
     }
 
-    function startCurrentTask() {
-      const idx = userData.taskIndex % TASK_POOL.length;
-      const task = TASK_POOL[idx];
-      taskOpenedAt = Date.now();
-
-      window.open(task.url, '_blank');
-
+    function markTaskStarted() {
+      taskStarted = true;
       document.getElementById('taskWaitNote').style.display = 'block';
-      document.getElementById('startTaskBtn').style.display = 'none';
       document.getElementById('claimTaskBtn').style.display = 'block';
     }
 
-    // Automatically reveal claim button when user returns to tab
     document.addEventListener('visibilitychange', () => {
-      if (!document.hidden && taskOpenedAt) {
+      if (!document.hidden && taskStarted) {
         document.getElementById('claimTaskBtn').style.display = 'block';
       }
     });
@@ -545,7 +538,7 @@
       claimBtn.disabled = true;
       claimBtn.textContent = 'Adding $1.00 to your wallet...';
 
-      const newBalance = userData.balance + 1;
+      const newBalance = Number((userData.balance + 1).toFixed(2));
       const newCount = userData.completedCount + 1;
       const newIndex = userData.taskIndex + 1;
       const nowStr = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
@@ -563,20 +556,20 @@
           history: updatedHistory
         });
 
-        taskOpenedAt = null;
+        taskStarted = false;
+        document.getElementById('dbErrorBox').style.display = 'none';
         document.getElementById('taskWaitNote').style.display = 'none';
         document.getElementById('claimTaskBtn').style.display = 'none';
-        document.getElementById('startTaskBtn').style.display = 'block';
 
         const toast = document.getElementById('rewardToast');
-        toast.textContent = `🎉 +$1.00 added! Your new balance is $${newBalance.toFixed(2)}. Next task loaded!`;
+        toast.textContent = `🎉 +$1.00 added! New balance: $${newBalance.toFixed(2)}. Next task loaded!`;
         toast.style.display = 'block';
         setTimeout(() => { toast.style.display = 'none'; }, 3500);
       } catch (e) {
-        alert('Could not save balance. Make sure Firebase Realtime Database is enabled in Test Mode.');
+        showDbError('Balance save nahi ho saka: ' + e.message + ' — Firebase Console mein Realtime Database (Test Mode) on karein.');
       } finally {
         claimBtn.disabled = false;
-        claimBtn.textContent = '✓ I Have Followed — Collect $1.00';
+        claimBtn.textContent = '✓ I Have Done It — Collect $1.00';
       }
     }
 
@@ -623,7 +616,7 @@
 
     window.setAuthMode = setAuthMode;
     window.handleAuthSubmit = handleAuthSubmit;
-    window.startCurrentTask = startCurrentTask;
+    window.markTaskStarted = markTaskStarted;
     window.claimTaskReward = claimTaskReward;
     window.openWithdrawModal = openWithdrawModal;
     window.closeWithdrawModal = closeWithdrawModal;
@@ -632,4 +625,3 @@
   </script>
 </body>
 </html>
-
