@@ -81,8 +81,8 @@
       color: #fca5a5; padding: 11px 12px; border-radius: 10px; font-size: 12px; font-weight: 600; margin-bottom: 12px; line-height: 1.45;
     }
     .msg-success {
-      display: none; background: rgba(16, 185, 129, 0.18); border: 1px solid #10b981;
-      color: #6ee7b7; padding: 13px 14px; border-radius: 12px; font-size: 13px; font-weight: 800; margin-bottom: 14px; text-align: center; line-height: 1.5;
+      display: none; background: rgba(16, 185, 129, 0.22); border: 1px solid #10b981;
+      color: #6ee7b7; padding: 13px 14px; border-radius: 12px; font-size: 13px; font-weight: 800; margin-bottom: 14px; text-align: center; line-height: 1.5; cursor: pointer;
     }
 
     .wallet-banner {
@@ -133,7 +133,7 @@
     }
     .btn-copy-desc {
       background: #1e293b; border: 1px solid #3b82f6; color: #93c5fd;
-      padding: 6px 12px; border-radius: 8px; font-size: 12px; font-weight: 700;
+      padding: 6px 14px; border-radius: 8px; font-size: 12px; font-weight: 700;
       cursor: pointer; white-space: nowrap;
     }
     .btn-copy-desc:hover { background: #2563eb; color: #fff; }
@@ -172,10 +172,13 @@
     .btn-verify:disabled { opacity: 0.65; cursor: not-allowed; }
 
     .verify-box {
-      display: none; margin-top: 12px; padding: 11px 12px; border-radius: 10px; font-size: 12px; font-weight: 600; line-height: 1.45;
+      display: none; margin-top: 12px; padding: 11px 12px; border-radius: 10px; font-size: 12px; font-weight: 700; line-height: 1.45;
     }
     .verify-box.checking {
       display: block; background: rgba(59, 130, 246, 0.14); border: 1px solid #3b82f6; color: #93c5fd;
+    }
+    .verify-box.verified {
+      display: block; background: rgba(16, 185, 129, 0.18); border: 1px solid #10b981; color: #6ee7b7;
     }
     .verify-box.failed {
       display: block; background: rgba(239, 68, 68, 0.14); border: 1px solid #ef4444; color: #fca5a5;
@@ -249,7 +252,7 @@
 
     <!-- Dashboard -->
     <div id="dashboardSection" style="display:none;">
-      <div class="msg-success" id="rewardToast"></div>
+      <div class="msg-success" id="rewardToast" onclick="this.style.display='none'"></div>
 
       <div class="wallet-banner">
         <div class="wallet-top">
@@ -280,7 +283,7 @@
         <div class="desc-box">
           <div class="task-desc" id="taskDesc"></div>
           <div class="desc-footer">
-            <button type="button" class="btn-copy-desc" id="copyDescBtn" onclick="copyDescriptionForAI(event)">📋 Copy Description for AI</button>
+            <button type="button" class="btn-copy-desc" id="copyDescBtn" onclick="copyDescriptionForAI(event)">📋 Copy</button>
           </div>
         </div>
 
@@ -417,6 +420,7 @@
     let authMode = 'signup';
     let currentPhone = null;
     let userData = { name: '', phone: '', password: '', balance: 0, completedCount: 0, taskIndex: 0, history: [] };
+    let toastTimer = null;
 
     function getFullDescription(task) {
       return `${task.baseDesc} Reward: ${task.rewardRs} Rs. Keep the ${task.typeLabel} within ${task.maxWords} words (between ${task.minWords} and ${task.maxWords} words, strictly under 1,000 words).`;
@@ -551,7 +555,7 @@
       document.getElementById('submitVerifyBtn').textContent = `Verify & Submit (+${task.rewardRs} Rs)`;
 
       const copyBtn = document.getElementById('copyDescBtn');
-      copyBtn.textContent = '📋 Copy Description for AI';
+      copyBtn.textContent = '📋 Copy';
       copyBtn.classList.remove('copied');
 
       const hintTags = task.keywords.slice(0, 6).map(k => `<span>${k}</span>`).join('');
@@ -600,10 +604,10 @@
       }
 
       const btn = e ? e.currentTarget : document.getElementById('copyDescBtn');
-      btn.textContent = '✓ Copied for AI!';
+      btn.textContent = '✓ Copied';
       btn.classList.add('copied');
       setTimeout(() => {
-        btn.textContent = '📋 Copy Description for AI';
+        btn.textContent = '📋 Copy';
         btn.classList.remove('copied');
       }, 1800);
     }
@@ -740,17 +744,25 @@
         saveAllAccounts(accounts);
 
         document.getElementById('storyInput').value = '';
-        statusBox.style.display = 'none';
-        statusBox.className = 'verify-box';
         btn.disabled = false;
 
         renderDashboard();
 
+        const verifiedMsg = `✓ Your ${task.typeLabel} has been verified! ${task.rewardRs} Rs has been added to your account.`;
+
+        statusBox.className = 'verify-box verified';
+        statusBox.textContent = `${verifiedMsg} (Total Balance: ${userData.balance.toLocaleString()} Rs)`;
+
         const toast = document.getElementById('rewardToast');
-        toast.textContent = `✓ Your ${task.typeLabel} has been verified! ${task.rewardRs} Rs has been added to your account. (Total Balance: ${userData.balance.toLocaleString()} Rs)`;
+        toast.textContent = `${verifiedMsg} (Total Balance: ${userData.balance.toLocaleString()} Rs)`;
         toast.style.display = 'block';
-        setTimeout(() => { toast.style.display = 'none'; }, 4500);
-      }, 800);
+        toast.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toast.style.display = 'none';
+        }, 8000);
+      }, 700);
     }
 
     function openWithdrawModal() {
